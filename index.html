@@ -156,7 +156,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.75rem;line-height:1.8}
   <section id="secSectors">
     <h2>族群溫度計 <span class="cnt" id="secCnt"></span></h2>
     <div class="legend">
-      <span><span class="dot hot"></span>亮燈＝3 天內 <span id="hotTh">?</span> 則以上新聞點名（噴出）</span>
+      <span><span class="dot hot"></span>亮燈＝<span id="newsDays">5</span> 天內 <span id="hotTh">?</span> 則以上新聞點名（噴出）</span>
       <span><span class="dot cross"></span>黃色＝與 EBC 參照源交叉重疊</span>
     </div>
     <div class="chips" id="sectorChips"></div>
@@ -197,7 +197,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.75rem;line-height:1.8}
   </section>
 
   <footer>
-    資料來源：Yahoo 股市 RSS（熱門族群）、TWSE／TPEx 公開 API（注意股、處置股、每日行情）、EBC 新聞監測參照源。<br>
+    資料來源：時報新聞《熱門族群》（經 Google News RSS 鎖定旺得富／富聯網）、鉅亨網 API（〈熱門股〉〈焦點股〉）、TWSE／TPEx 公開 API（注意股、處置股、每日行情）、EBC 新聞監測參照源。<br>
     🔥 標記存在本機瀏覽器，不跨裝置同步。本頁為自動產生，僅供個人研究參考，非投資建議。
   </footer>
 </div>
@@ -212,6 +212,7 @@ const crossSet = new Set(DATA.sectors.filter(s=>s.cross).map(s=>s.name));
 
 $('#updated').textContent = '更新：' + DATA.generated_at;
 $('#hotTh').textContent = DATA.hot_threshold;
+if ($('#newsDays')) $('#newsDays').textContent = DATA.news_days || 5;
 
 /* ---- 主題 ---- */
 const root = document.documentElement;

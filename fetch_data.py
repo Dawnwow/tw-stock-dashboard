@@ -19,62 +19,112 @@ def roc_to_iso(s):
     if not m: return None
     return f"{int(m.group(1))+1911}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
 
-# ---------- 1. Google News RSS「熱門族群」新聞 ----------
-# 2026-07-06 Yahoo RSS 的 q= 搜尋參數失效（回空殼頻道），改抓 Google News RSS，
-# 只查「熱門族群」一個關鍵字（鳳梨拍板），主要命中富聯網（三竹）轉載的時報《熱門族群》系列。
+# ---------- 1. 新聞源 A＋B：時報《熱門族群》＋鉅亨網〈熱門股〉〈焦點股〉 ----------
+# 2026-12-12 鳳梨拍板 A＋B 抓法：
+#   A（主力）：Google News RSS 鎖定 chinatimes.com＋money-link.com.tw 的時報《熱門族群》系列（跟三竹新聞同源）
+#   B（補強）：鉅亨網公開 JSON API（tw_stock）的〈熱門股〉與〈焦點股〉，不靠 Google、兼作備援
+import html as html_lib
 from urllib.parse import quote
 from email.utils import parsedate_to_datetime
 
-SECTORS = ['軍工','無人機','矽光子','CPO','光通訊','記憶體','DRAM','HBM','AI伺服器','伺服器','散熱','液冷','重電','機器人',
-           'PCB','載板','玻璃基板','銅箔基板','CCL','被動元件','半導體','封測','IC設計','晶圓代工','面板','網通','電源',
-           '航運','貨櫃','散裝','航空','塑化','紡織','鋼鐵','水泥','生技','製藥','觀光','餐飲','營建','資產','金融','證券',
-           '電動車','汽車零組件','太陽能','儲能','風電','電池','低軌衛星','蘋概','綠能','遊戲','銅纜','高速傳輸','車用',
-           '矽智財','IP','先進封裝','CoWoS','ETF','東協','內需','醫材','隱形眼鏡','油價','原物料','航太','造船']
-# 註：SECTORS 已不拿去查詢，只用於第 5 節比對新聞內文貼族群標籤。
+NEWS_DAYS = 5  # 近 5 天（跨週末也穩穩涵蓋 3 個交易日）
 
-def fetch_rss(kw):
+SECTORS = ['軍工','無人機','矽光子','CPO','光通訊','光通','記憶體','DRAM','HBM','AI伺服器','伺服器','散熱','液冷','重電','機器人',
+           'PCB','載板','玻璃基板','銅箔基板','CCL','玻纖布','鑽針','被動元件','半導體','封測','IC設計','晶圓代工','面板','網通','電源','BBU',
+           '航運','貨櫃','散裝','航空','塑化','紡織','鋼鐵','水泥','生技','製藥','觀光','餐飲','營建','資產','金融','證券','電信',
+           '電動車','汽車零組件','太陽能','儲能','風電','電池','低軌衛星','蘋概','綠能','遊戲','銅纜','高速傳輸','車用',
+           '矽智財','IP','ASIC','先進封裝','CoWoS','PQC','資安','工業電腦','千金股','ETF','東協','內需','醫材','隱形眼鏡','油價','原物料','航太','造船']
+# 註：SECTORS 用於第 5 節比對新聞標題／摘要貼族群標籤。
+
+def clean_title(title, source=''):
+    t = html_lib.unescape(title or '').strip()
+    if source and t.endswith(' - ' + source):
+        t = t[:-len(' - ' + source)].strip()
+    # 去掉中時／旺得富常見的頻道尾巴（如「- 上市櫃」「- 財經」「- 證券」）
+    t = re.sub(r'\s*-\s*(?:上市櫃|財經|證券|科技|焦點|即時|旺得富理財網|富聯網|中時新聞網)$', '', t).strip()
+    return t
+
+def norm_key(title):
+    return re.sub(r'[\s\u3000]+', '', title)
+
+def fetch_gnews_hot_sectors(site, days=NEWS_DAYS):
     try:
-        url = ('https://news.google.com/rss/search?q=' + quote(f'"{kw}" when:3d') +
-               '&hl=zh-TW&gl=TW&ceid=TW:zh-Hant')
+        q = f'site:{site} "熱門族群" when:{days}d'
+        url = f'https://news.google.com/rss/search?q={quote(q)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant'
         raw = fetch(url)
         items = []
         for item in ET.fromstring(raw).iter('item'):
-            title = (item.findtext('title') or '').strip()
             source = (item.findtext('source') or '').strip()
-            # Google News 標題尾巴帶「 - 來源名」，去掉
-            if source and title.endswith(' - ' + source):
-                title = title[:-len(' - ' + source)].strip()
+            title = clean_title(item.findtext('title') or '', source)
+            if '熱門族群》' not in title:
+                continue
+            desc = html_lib.unescape(re.sub(r'<[^>]+>', '', item.findtext('description') or '')).strip()[:200]
+            try:
+                dt = parsedate_to_datetime((item.findtext('pubDate') or '').strip())
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=TPE)
+                else:
+                    dt = dt.astimezone(TPE)
+            except Exception:
+                dt = NOW
             items.append({
                 'title': title,
                 'link': (item.findtext('link') or '').strip(),
-                'pubDate': (item.findtext('pubDate') or '').strip(),
-                'desc': re.sub(r'<[^>]+>', '', item.findtext('description') or '').strip()[:200],
-                'q': kw,
+                'pubDate': dt.isoformat(),
+                'desc': desc,
+                'src': source or site,
+                '_dt': dt,
             })
         return items
     except Exception as e:
-        print('RSS 失敗:', kw, e)
+        print('Google News RSS 失敗:', site, e)
         return []
 
-news_by_link = {}
-for it in fetch_rss('熱門族群'):
-    news_by_link.setdefault(it['title'], it)  # 同稿多站轉載，用標題去重
+def fetch_cnyes_hot_stocks(pages=2, days=NEWS_DAYS):
+    cutoff_ts = (NOW - timedelta(days=days)).timestamp()
+    items = []
+    for page in range(1, pages + 1):
+        try:
+            url = f'https://api.cnyes.com/media/api/v1/newslist/category/tw_stock?limit=50&page={page}'
+            data = json.loads(fetch(url))
+            rows = (data.get('items') or {}).get('data') or []
+            if not rows:
+                break
+            for r in rows:
+                ts = r.get('publishAt') or 0
+                if ts < cutoff_ts:
+                    continue
+                title = html_lib.unescape((r.get('title') or '').strip())
+                if not any(tag in title for tag in ('〈熱門股〉', '〈焦點股〉')):
+                    continue
+                dt = datetime.fromtimestamp(ts, tz=TPE)
+                summary = html_lib.unescape(re.sub(r'<[^>]+>', '', r.get('summary') or '')).strip()[:200]
+                items.append({
+                    'title': title,
+                    'link': f"https://news.cnyes.com/news/id/{r.get('newsId')}",
+                    'pubDate': dt.isoformat(),
+                    'desc': summary,
+                    'src': '鉅亨網',
+                    '_dt': dt,
+                })
+        except Exception as e:
+            print('鉅亨網 API 失敗:', page, e)
+            break
+    return items
 
-cutoff = NOW - timedelta(days=3)
-news = []
-for e in news_by_link.values():
-    try:
-        dt = parsedate_to_datetime(e['pubDate'])
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=TPE)
-    except Exception:
-        dt = NOW
-    if dt >= cutoff:
-        e['_dt'] = dt
-        news.append(e)
+news_by_key = {}
+src_a_items = fetch_gnews_hot_sectors('chinatimes.com') + fetch_gnews_hot_sectors('money-link.com.tw')
+src_b_items = fetch_cnyes_hot_stocks(pages=2)
+for it in src_a_items + src_b_items:
+    news_by_key.setdefault(norm_key(it['title']), it)  # 同稿跨站轉載，正規化標題去重
+
+cutoff = NOW - timedelta(days=NEWS_DAYS)
+news = [e for e in news_by_key.values() if e['_dt'] >= cutoff]
 # 《熱門族群》系列（時報稿）排最前，其餘照時間新→舊
 news.sort(key=lambda x: ('熱門族群》' not in x['title'], -x['_dt'].timestamp()))
-print('Google News RSS 熱門族群新聞（去重、3 天內）:', len(news))
+cnt_a = sum(1 for n in news if '熱門族群》' in n['title'])
+cnt_b = len(news) - cnt_a
+print(f'新聞總計（去重、近 {NEWS_DAYS} 天）: {len(news)} 則（時報《熱門族群》{cnt_a} 則＋鉅亨網熱門/焦點股 {cnt_b} 則）')
 
 # ---------- 2. EBC 參照資料 ----------
 ebc = json.loads(fetch('https://pub-e13dde58e2134b369fa04c9c56ead9f5.r2.dev/data.json'))
@@ -170,7 +220,7 @@ for n in news:
 ebc_sectors = set(find_sectors(ebc_text_all))
 news_stock_codes = set(c for n in news for c in n['stocks'])
 
-HOT_TH = 25  # 3 天內 >=25 則新聞 = 亮燈（很紅）；2026-07-07 鳳梨拍板，配逐關鍵字抓法的新聞量
+HOT_TH = 3  # 近 5 天 >=3 則新聞 = 亮燈（很紅）；2026-12-12 換 A＋B 後暫設 3，待鳳梨線上驗收微調
 sectors_out = []
 for s, cnt in sorted(sector_count.items(), key=lambda x: -x[1]):
     sectors_out.append({'name': s, 'count': cnt, 'hot': cnt >= HOT_TH, 'cross': s in ebc_sectors})
@@ -215,6 +265,7 @@ OUT = {
     'picked': picked,
     'dropped': dropped,
     'hot_threshold': HOT_TH,
+    'news_days': NEWS_DAYS,
 }
 import os
 here = os.path.dirname(os.path.abspath(__file__))
