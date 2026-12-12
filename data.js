@@ -1,112 +1,362 @@
 const DATA = {
- "generated_at": "2026-12-12 20:22",
+ "generated_at": "2026-12-12 21:12",
  "quote_date": "前一交易日",
- "sectors": [
+ "hot_groups": [
   {
    "name": "資安",
    "count": 4,
-   "hot": true,
-   "cross": true
+   "days": 3,
+   "dates": [
+    "12/08",
+    "12/09",
+    "12/12"
+   ],
+   "cross": true,
+   "stocks": [
+    {
+     "code": "6590",
+     "name": "普鴻"
+    },
+    {
+     "code": "3529",
+     "name": "力旺"
+    },
+    {
+     "code": "7765",
+     "name": "中華資安"
+    }
+   ],
+   "news": [
+    {
+     "title": "〈熱門股〉普鴻周漲近60%創新高價 成資安大飆股",
+     "link": "https://news.cnyes.com/news/id/6691213",
+     "pubDate": "2026-12-12T11:30:07+08:00",
+     "src": "鉅亨網"
+    },
+    {
+     "title": "《熱門族群》資安燒不停！PQC當紅力旺月噴5成、2檔飛天",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXT0t2SXVYZWdJS2tqRVdzTExpQ3hiejJ2LUktcjN1VnJIektVZ0ZjOC1KR2FFakdGQkNZR1hvZW04U0cySnhJVTlOWVZtTEZBbHAtdXQ1LUdwVHc3VHFDSkFDa20zUUQ5d2c?oc=5",
+     "pubDate": "2026-12-09T11:31:27+08:00",
+     "src": "旺得富理財網"
+    },
+    {
+     "title": "《熱門族群》AI加速PQC導入 硬體資安成標配 IP業啖商機",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZW8xbmhVaHhhNWZIV3JTSU4tazM4dUIzMkpOMEF5djU3WmxLelVoUDNtdWVRek9MVnZ1RnM1U09IUFJxTHZvUFNZU2lYUlZoOThJVE5FOVUyMm53MEJCNEZXdVdhSHFYSTFrbDhFam5taEdCRGh3S0JhbXdOU1BzSmpsTjU0UnBK?oc=5",
+     "pubDate": "2026-12-09T07:48:00+08:00",
+     "src": "富聯網"
+    },
+    {
+     "title": "《熱門族群》資安股冰火兩極！偉康、普鴻亮紅燈中華資安摜跌停",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBLUFFYN1A2dWM2WlRoQmsyV0lNSDlFeENkWk5DMjk3NVFYMU5jaEl1VDBwTEM4eTBtNm1ZcXhhNkN2ZXMzdzNVMVhBQkN6dFVkSll5djQ1RldvNDlqTHloSWVrRVNPbE5ReHc?oc=5",
+     "pubDate": "2026-12-08T11:22:05+08:00",
+     "src": "旺得富理財網"
+    }
+   ]
+  },
+  {
+   "name": "機器人",
+   "count": 3,
+   "days": 3,
+   "dates": [
+    "12/08",
+    "12/10",
+    "12/11"
+   ],
+   "cross": true,
+   "stocks": [
+    {
+     "code": "2359",
+     "name": "所羅門"
+    },
+    {
+     "code": "8234",
+     "name": "新漢"
+    }
+   ],
+   "news": [
+    {
+     "title": "《熱門族群》機器人、PQC孤軍奮戰 所羅門逆強 2檔噴飛、它月飆100%",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5xLTZERFEwNGt5eDNlZUhSd2R2Rnd6V0lKemFsdkc3OE4wSFR2WkJrMVZUUzVCVDBOeWRibmI1cG03U0ZkLThhUHhpZ3N3UGJFc3ZDaUNrY2p2LXVLa0tVTkJqRHR5QlZvSGc?oc=5",
+     "pubDate": "2026-12-11T11:24:54+08:00",
+     "src": "旺得富理財網"
+    },
+    {
+     "title": "《熱門族群》馬斯克盛讚！機器人來真的 10檔噴頂卡C位",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5vdktYbV9JN0pyaHhZZ3V3WUxkYnQ4ZE14aVJXTnJIOTFkQ09GWnVrSUR3OHNIeFRhQ0dseUNLcnQ3RklvQS0xNWs1bTV0MUJuMV9UM0xKY0FackNQcy1kaXpwMHZwVzhLUkE?oc=5",
+     "pubDate": "2026-12-10T11:48:55+08:00",
+     "src": "旺得富理財網"
+    },
+    {
+     "title": "《熱門族群》機器人滿血回歸！新漢、所羅門等7檔狂噴頂",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1teng0aFVHcThHb0NaN3ZXTmdOR2l4OTA4b3hFYTdJNzdZYWxCdkdpdnVnMWp4WVF1VmNuNUpWOE9HZ1R5bnRPQ1pyRUVfSUV3OUV5ZFVyNFJhcVZxbm10c2drdE9UTmVLdmc?oc=5",
+     "pubDate": "2026-12-08T12:18:28+08:00",
+     "src": "旺得富理財網"
+    }
+   ]
   },
   {
    "name": "ASIC",
    "count": 3,
-   "hot": true,
-   "cross": true
+   "days": 2,
+   "dates": [
+    "12/08",
+    "12/12"
+   ],
+   "cross": true,
+   "stocks": [
+    {
+     "code": "2454",
+     "name": "聯發科"
+    }
+   ],
+   "news": [
+    {
+     "title": "《熱門族群》迎量產 ASIC三雄海外籌銀彈",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNW4zZnI0YWlHSE5hemppQUN2aHVhc0RLbHhTZVc5dXp0SmNreU5LOXhac3dUMk5IYU8wQ3RtVDNTVmtxZ0tvMkZBNnBVNVU1ZDhKbHplc2I2ZEJ3bU1GYmxxLVc0alRBQWhYd3UyZWdCWTVvbVI1MU95QlZ3elAwSXVBb0d6X3du?oc=5",
+     "pubDate": "2026-12-12T13:36:00+08:00",
+     "src": "富聯網"
+    },
+    {
+     "title": "《熱門族群》融資斷頭浮額清洗！台股翻紅ASIC指標領軍 聯發科漲近2％",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWHgwMW1mbnJ6aTJRdHpZckdBQ3QwZmU3WDZrUVJzd2g0V2x5Q1FZS09IVDNUYUxfaEgxMzA5Y1dzb3lCQmFHQ2x6WlhiNWVaWFBMZ2Z6eURuUng1WDhOYVhHb1dxN0NWX1RXS0V3dkxRWWVWbVBOQ1RUU2J0VDNCMi04LXgtdFNV?oc=5",
+     "pubDate": "2026-12-08T11:03:00+08:00",
+     "src": "富聯網"
+    },
+    {
+     "title": "《熱門族群》美BIS新規 ASIC台鏈營收承壓",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPS01LMDBpN0ZOd19OdkFSZ2NnMU9KMTJ0SnZ3YlV0Z05yN3Q4ZERxYnNfNHIxTTQ5MnFHbzhMeWEwUlR1RDcxZWZvR2txdXNtQVVQeDJLcDVGUk5sQmpZMk5uSXUxank0b0NKa2JYVUFrclRMcnIxdTZPQmU3WlpFUGdJREVGM3h6?oc=5",
+     "pubDate": "2026-12-08T07:44:00+08:00",
+     "src": "富聯網"
+    }
+   ]
   },
   {
    "name": "PQC",
    "count": 3,
+   "days": 2,
+   "dates": [
+    "12/09",
+    "12/11"
+   ],
+   "cross": true,
+   "stocks": [
+    {
+     "code": "2359",
+     "name": "所羅門"
+    },
+    {
+     "code": "3529",
+     "name": "力旺"
+    }
+   ],
+   "news": [
+    {
+     "title": "《熱門族群》機器人、PQC孤軍奮戰 所羅門逆強 2檔噴飛、它月飆100%",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5xLTZERFEwNGt5eDNlZUhSd2R2Rnd6V0lKemFsdkc3OE4wSFR2WkJrMVZUUzVCVDBOeWRibmI1cG03U0ZkLThhUHhpZ3N3UGJFc3ZDaUNrY2p2LXVLa0tVTkJqRHR5QlZvSGc?oc=5",
+     "pubDate": "2026-12-11T11:24:54+08:00",
+     "src": "旺得富理財網"
+    },
+    {
+     "title": "《熱門族群》資安燒不停！PQC當紅力旺月噴5成、2檔飛天",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXT0t2SXVYZWdJS2tqRVdzTExpQ3hiejJ2LUktcjN1VnJIektVZ0ZjOC1KR2FFakdGQkNZR1hvZW04U0cySnhJVTlOWVZtTEZBbHAtdXQ1LUdwVHc3VHFDSkFDa20zUUQ5d2c?oc=5",
+     "pubDate": "2026-12-09T11:31:27+08:00",
+     "src": "旺得富理財網"
+    },
+    {
+     "title": "《熱門族群》AI加速PQC導入 硬體資安成標配 IP業啖商機",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZW8xbmhVaHhhNWZIV3JTSU4tazM4dUIzMkpOMEF5djU3WmxLelVoUDNtdWVRek9MVnZ1RnM1U09IUFJxTHZvUFNZU2lYUlZoOThJVE5FOVUyMm53MEJCNEZXdVdhSHFYSTFrbDhFam5taEdCRGh3S0JhbXdOU1BzSmpsTjU0UnBK?oc=5",
+     "pubDate": "2026-12-09T07:48:00+08:00",
+     "src": "富聯網"
+    }
+   ]
+  }
+ ],
+ "sectors": [
+  {
+   "name": "資安",
+   "count": 4,
+   "days": 3,
+   "dates": [
+    "12/08",
+    "12/09",
+    "12/12"
+   ],
    "hot": true,
    "cross": true
   },
   {
    "name": "機器人",
    "count": 3,
+   "days": 3,
+   "dates": [
+    "12/08",
+    "12/10",
+    "12/11"
+   ],
    "hot": true,
    "cross": true
   },
   {
-   "name": "電信",
-   "count": 2,
-   "hot": false,
-   "cross": false
+   "name": "ASIC",
+   "count": 3,
+   "days": 2,
+   "dates": [
+    "12/08",
+    "12/12"
+   ],
+   "hot": true,
+   "cross": true
+  },
+  {
+   "name": "PQC",
+   "count": 3,
+   "days": 2,
+   "dates": [
+    "12/09",
+    "12/11"
+   ],
+   "hot": true,
+   "cross": true
   },
   {
    "name": "低軌衛星",
    "count": 2,
+   "days": 2,
+   "dates": [
+    "12/08",
+    "12/10"
+   ],
    "hot": false,
    "cross": true
   },
   {
    "name": "半導體",
    "count": 2,
+   "days": 2,
+   "dates": [
+    "12/08",
+    "12/12"
+   ],
    "hot": false,
    "cross": true
   },
   {
+   "name": "電信",
+   "count": 2,
+   "days": 1,
+   "dates": [
+    "12/11"
+   ],
+   "hot": false,
+   "cross": false
+  },
+  {
    "name": "千金股",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/11"
+   ],
    "hot": false,
    "cross": true
   },
   {
    "name": "載板",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/11"
+   ],
    "hot": false,
    "cross": true
   },
   {
    "name": "玻纖布",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/10"
+   ],
    "hot": false,
    "cross": true
   },
   {
    "name": "散熱",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/10"
+   ],
    "hot": false,
    "cross": true
   },
   {
    "name": "生技",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/09"
+   ],
    "hot": false,
    "cross": false
   },
   {
    "name": "被動元件",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/09"
+   ],
    "hot": false,
    "cross": false
   },
   {
    "name": "IC設計",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/09"
+   ],
    "hot": false,
    "cross": false
   },
   {
    "name": "IP",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/09"
+   ],
    "hot": false,
    "cross": false
   },
   {
    "name": "工業電腦",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/08"
+   ],
    "hot": false,
    "cross": false
   },
   {
    "name": "光通",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/12"
+   ],
    "hot": false,
    "cross": false
   },
   {
    "name": "光通訊",
    "count": 1,
+   "days": 1,
+   "dates": [
+    "12/12"
+   ],
    "hot": false,
    "cross": false
   }
@@ -200,8 +450,6 @@ const DATA = {
     "電信"
    ],
    "stocks": [
-    "1603",
-    "2204",
     "2412",
     "3045"
    ]
@@ -226,7 +474,6 @@ const DATA = {
    "src": "富聯網",
    "sectors": [],
    "stocks": [
-    "1459",
     "2454",
     "3529"
    ]
@@ -255,8 +502,8 @@ const DATA = {
     "低軌衛星"
    ],
    "stocks": [
-    "3305",
-    "4916"
+    "4916",
+    "3305"
    ]
   },
   {
@@ -341,8 +588,8 @@ const DATA = {
     "IC設計"
    ],
    "stocks": [
-    "3443",
-    "3661"
+    "3661",
+    "3443"
    ]
   },
   {
@@ -353,8 +600,7 @@ const DATA = {
    "src": "旺得富理財網",
    "sectors": [],
    "stocks": [
-    "3008",
-    "4716"
+    "3008"
    ]
   },
   {
@@ -441,7 +687,6 @@ const DATA = {
     "資安"
    ],
    "stocks": [
-    "2204",
     "7765",
     "6590"
    ]
@@ -469,7 +714,6 @@ const DATA = {
     "ASIC"
    ],
    "stocks": [
-    "1459",
     "2454"
    ]
   },
@@ -2288,6 +2532,7 @@ const DATA = {
    "drop_reason": "未上族群新聞"
   }
  ],
+ "hot_min_days": 2,
  "hot_threshold": 3,
  "news_days": 5
 };

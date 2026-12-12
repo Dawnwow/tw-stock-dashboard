@@ -52,21 +52,47 @@ h2 .cnt{color:var(--muted);font-weight:400;font-size:.85rem}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .dot.hot{background:var(--hot);box-shadow:0 0 6px var(--hot)}
 .dot.cross{background:var(--cross)}
-/* 族群 chips */
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{
-  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;
-  background:var(--chip-bg);border:1px solid var(--border);border-radius:999px;
-  font-size:.95rem;color:var(--text);
+/* 火熱族群卡（合併溫度計＋新聞，只顯示特別火熱） */
+.hotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
+.hcard{
+  background:linear-gradient(180deg,var(--hot-bg),var(--surface) 90px);
+  border:1px solid var(--hot-border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:10px;
 }
-.chip .n{font-weight:600}
-.chip .c{font-size:.8rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:0 8px;line-height:1.5}
-.chip.hot{background:var(--hot-bg);border-color:var(--hot-border);box-shadow:0 0 10px var(--hot-bg)}
-.chip.hot .flame{color:var(--hot)}
-.chip.hot .tag{font-size:.75rem;color:var(--hot);font-weight:700;letter-spacing:.05em}
-.chip.cross{background:var(--cross-bg);border-color:var(--cross-border)}
-.chip.hot.cross{background:linear-gradient(100deg,var(--hot-bg),var(--cross-bg));border-color:var(--cross-border)}
-.chip.cross .ydot{width:9px;height:9px;border-radius:50%;background:var(--cross)}
+.hcard.cross{border-color:var(--cross-border);background:linear-gradient(150deg,var(--hot-bg),var(--cross-bg) 45%,var(--surface) 110px)}
+.hcard .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hcard .secname{font-size:1.18rem;font-weight:800;letter-spacing:.02em}
+.hcard .hbadge{
+  font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;
+  background:var(--hot-bg);color:var(--hot);border:1px solid var(--hot-border);
+}
+.hcard .cbadge{
+  font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:var(--cross-bg);color:var(--cross);border:1px solid var(--cross-border);
+}
+.hcard .dates{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
+.hcard .stks{display:flex;gap:6px;flex-wrap:wrap}
+.hcard .stklink{
+  font-size:.8rem;padding:2px 9px;border-radius:999px;
+  background:var(--chip-bg);border:1px solid var(--border);color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+.hcard .stklink:hover{border-color:var(--link);text-decoration:none}
+.hcard .nlist{list-style:none;border-top:1px dashed var(--border);padding-top:8px;display:flex;flex-direction:column;gap:8px}
+.hcard .nrow{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;line-height:1.45}
+.hcard .nrow.fired .ntitle{color:var(--hot);font-weight:700}
+.hcard .ndate{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums;flex:0 0 auto;padding-top:2px}
+.hcard .ntitle{color:var(--text);flex:1 1 auto}
+.hcard .nsrc{
+  font-size:.7rem;color:var(--muted);background:var(--chip-bg);border:1px solid var(--border);
+  border-radius:6px;padding:1px 6px;flex:0 0 auto;margin-top:2px;
+}
+.hcard .altlink{
+  font-size:.72rem;color:var(--muted);border:1px solid var(--border);border-radius:6px;
+  padding:1px 6px;flex:0 0 auto;margin-top:1px;
+}
+.hcard .altlink:hover{color:var(--link);border-color:var(--link);text-decoration:none}
+.hcard .firebtn{min-width:34px;min-height:28px;font-size:.82rem;border-radius:8px;margin-left:0;flex:0 0 auto}
 /* 精選卡片 */
 .stockgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
 .scard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -135,7 +161,7 @@ details .inner{padding:0 16px 14px;border-top:1px solid var(--border)}
 footer{margin-top:40px;color:var(--muted);font-size:.75rem;line-height:1.8}
 @media (max-width:480px){
   .wrap{padding:12px 12px 56px}
-  .newsgrid,.stockgrid{grid-template-columns:1fr}
+  .hotgrid,.newsgrid,.stockgrid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -153,34 +179,24 @@ footer{margin-top:40px;color:var(--muted);font-size:.75rem;line-height:1.8}
     </button>
   </header>
 
-  <section id="secSectors">
-    <h2>族群溫度計 <span class="cnt" id="secCnt"></span></h2>
+  <section id="secHotGroups">
+    <h2>火熱族群 <span class="cnt" id="secCnt"></span></h2>
     <div class="legend">
-      <span><span class="dot hot"></span>亮燈＝<span id="newsDays">5</span> 天內 <span id="hotTh">?</span> 則以上新聞點名（噴出）</span>
-      <span><span class="dot cross"></span>黃色＝與 EBC 參照源交叉重疊</span>
+      <span><span class="dot hot"></span>只顯示近 <span id="newsDays">5</span> 天內跨 <span id="hotDays">2</span> 天以上、且 <span id="hotTh">3</span> 則以上新聞的特別火熱族群（沒熱度不顯示）</span>
+      <span><span class="dot cross"></span>黃色＝東森財經（EBC）盤中字幕也有提到</span>
     </div>
-    <div class="chips" id="sectorChips"></div>
+    <div class="hotgrid" id="hotGrid"></div>
   </section>
 
   <section id="secPicked">
     <h2>精選名單 <span class="cnt" id="pickCnt"></span></h2>
-    <p class="hint">注意／處置股 ∩ 族群新聞命中，已剔除量 &lt; 1 萬張、價 &lt; 20 元（熱門族群豁免）。行情為最近交易日收盤。</p>
+    <p class="hint">注意／處置股 ∩ 族群新聞或 EBC 命中，已剔除量 &lt; 1 萬張、價 &lt; 20 元（火熱族群豁免）。行情為最近交易日收盤。</p>
     <div class="stockgrid" id="pickGrid"></div>
-  </section>
-
-  <section id="secNews">
-    <h2>熱門族群新聞 <span class="cnt" id="newsCnt"></span></h2>
-    <div class="toolbar">
-      <button class="btn" data-sort="new">新 → 舊</button>
-      <button class="btn" data-sort="old">舊 → 新</button>
-      <button class="btn" data-sort="fire">🔥 優先</button>
-    </div>
-    <div class="newsgrid" id="newsGrid"></div>
   </section>
 
   <section>
     <details id="ebcBox">
-      <summary>EBC 參照源（盤中即時訊息）<span class="cnt" id="ebcCnt"></span>
+      <summary>EBC 參照源（東森財經盤中字幕）<span class="cnt" id="ebcCnt"></span>
         <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="inner" id="ebcList"></div>
@@ -212,6 +228,7 @@ const crossSet = new Set(DATA.sectors.filter(s=>s.cross).map(s=>s.name));
 
 $('#updated').textContent = '更新：' + DATA.generated_at;
 $('#hotTh').textContent = DATA.hot_threshold;
+if ($('#hotDays')) $('#hotDays').textContent = DATA.hot_min_days || 2;
 if ($('#newsDays')) $('#newsDays').textContent = DATA.news_days || 5;
 
 /* ---- 主題 ---- */
@@ -226,16 +243,47 @@ function applyTheme(t){
 applyTheme(localStorage.getItem('dash-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
 $('#themeBtn').onclick = () => applyTheme(root.dataset.theme==='dark' ? 'light' : 'dark');
 
-/* ---- 族群溫度計 ---- */
-$('#secCnt').textContent = DATA.sectors.length ? `今日命中 ${DATA.sectors.length} 個族群` : '';
-$('#sectorChips').innerHTML = DATA.sectors.map(s => `
-  <span class="chip ${s.hot?'hot':''} ${s.cross?'cross':''}" tabindex="0"
-        title="${esc(s.name)}：${s.count} 則新聞${s.cross?'，與 EBC 重疊':''}${s.hot?'，已亮燈':''}">
-    ${s.hot?'<svg class="flame" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 23c-4.97 0-8-3.58-8-8 0-3.07 1.64-5.64 3.9-7.66C9.7 5.73 11 3.6 11 1c3 2 7 6.42 7 11 .74-.63 1.6-1.7 2-3 .66 1.5 1 3.36 1 5 0 4.42-4.03 9-9 9z"/></svg>':''}
-    ${s.cross&&!s.hot?'<span class="ydot"></span>':''}
-    <span class="n">${esc(s.name)}</span><span class="c">${s.count} 則</span>
-    ${s.hot?'<span class="tag">噴出</span>':''}
-  </span>`).join('') || '<div class="empty">今日新聞未命中任何族群關鍵字</div>';
+/* ---- 火熱族群卡（只顯示特別火熱，同族群收成一組） ---- */
+const fires = new Set(JSON.parse(localStorage.getItem('dash-fires') || '[]'));
+function fmtShortDate(pubDate){
+  const d = new Date(pubDate);
+  return isNaN(d) ? '' : d.toLocaleString('zh-Hant-TW', {timeZone:'Asia/Taipei', month:'2-digit', day:'2-digit'});
+}
+function googleSearchUrl(title){
+  return 'https://www.google.com/search?q=' + encodeURIComponent(title);
+}
+function renderHotGroups(){
+  const groups = DATA.hot_groups || [];
+  const totalNews = groups.reduce((acc, g) => acc + g.news.length, 0);
+  $('#secCnt').textContent = groups.length ? `共 ${groups.length} 組特別火熱（已過濾冷門新聞）` : '目前無達門檻族群';
+  $('#hotGrid').innerHTML = groups.map(g => `
+    <article class="hcard ${g.cross?'cross':''}">
+      <div class="head">
+        <span class="secname">${esc(g.name)}</span>
+        <span class="hbadge">跨 ${g.days} 天・${g.count} 則</span>
+        ${g.cross?'<span class="cbadge">EBC 重疊</span>':''}
+      </div>
+      <div class="dates">出現日期：${g.dates.map(esc).join('、')}</div>
+      ${g.stocks.length ? `<div class="stks">${g.stocks.map(s=>`<a class="stklink" href="https://tw.stock.yahoo.com/quote/${esc(s.code)}" target="_blank" rel="noopener">${esc(s.code)} ${esc(s.name)}</a>`).join('')}</div>` : ''}
+      <ul class="nlist">
+        ${g.news.map(n => `
+          <li class="nrow ${fires.has(n.link)?'fired':''}">
+            <span class="ndate">${fmtShortDate(n.pubDate)}</span>
+            <a class="ntitle" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>
+            ${n.src?`<span class="nsrc">${esc(n.src)}</span>`:''}
+            <a class="altlink" href="${googleSearchUrl(n.title)}" target="_blank" rel="noopener" title="原連結打不開時用 Google 找原文">搜</a>
+            <button class="firebtn ${fires.has(n.link)?'on':''}" data-link="${esc(n.link)}" aria-label="標記重要新聞" aria-pressed="${fires.has(n.link)}">🔥</button>
+          </li>`).join('')}
+      </ul>
+    </article>`).join('') || `<div class="empty">近 ${DATA.news_days || 5} 天內沒有跨 ${DATA.hot_min_days || 2} 天以上且達 ${DATA.hot_threshold} 則的特別火熱族群</div>`;
+  document.querySelectorAll('.firebtn').forEach(b => b.onclick = () => {
+    const k = b.dataset.link;
+    fires.has(k) ? fires.delete(k) : fires.add(k);
+    localStorage.setItem('dash-fires', JSON.stringify([...fires]));
+    renderHotGroups();
+  });
+}
+renderHotGroups();
 
 /* ---- 精選名單 ---- */
 $('#pickCnt').textContent = `${DATA.picked.length} 檔（原始 ${DATA.picked.length + DATA.dropped.length} 檔）`;
@@ -247,7 +295,7 @@ $('#pickGrid').innerHTML = DATA.picked.map(e => `
       <span class="name">${esc(e.name)}</span>
       <span class="mkt">${esc(e.market)}</span>
       ${e.kinds.map(k=>`<span class="badge ${k==='處置'?'punish':'notice'}">${k}</span>`).join('')}
-      ${e.exempt?'<span class="badge exempt">熱門豁免</span>':''}
+      ${e.exempt?'<span class="badge exempt">火熱豁免</span>':''}
     </div>
     <div class="nums">
       <span><span class="lb">收盤</span><span class="v">${e.close ?? '—'}</span></span>
@@ -258,42 +306,6 @@ $('#pickGrid').innerHTML = DATA.picked.map(e => `
     ${e.sectors.length?`<div class="secchips">${e.sectors.map(s=>`<span class="mini ${hotSet.has(s)?'hot':''}">${esc(s)}</span>`).join('')}</div>`:''}
     ${e.news.length?`<div class="newslinks">${e.news.map(n=>`<a href="${esc(n.link)}" target="_blank" rel="noopener" title="${esc(n.title)}">↗ ${esc(n.title)}</a>`).join('')}</div>`:''}
   </div>`).join('') || '<div class="empty">今日沒有股票通過篩選條件</div>';
-
-/* ---- 新聞卡片 ---- */
-const fires = new Set(JSON.parse(localStorage.getItem('dash-fires') || '[]'));
-let sortMode = 'new';
-function newsTime(n){ const d = new Date(n.pubDate); return isNaN(d) ? 0 : d.getTime(); }
-function fmtTime(n){
-  const d = new Date(n.pubDate);
-  return isNaN(d) ? '' : d.toLocaleString('zh-Hant-TW', {timeZone:'Asia/Taipei', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false});
-}
-function renderNews(){
-  const list = [...DATA.news];
-  if (sortMode==='new') list.sort((a,b)=>newsTime(b)-newsTime(a));
-  if (sortMode==='old') list.sort((a,b)=>newsTime(a)-newsTime(b));
-  if (sortMode==='fire') list.sort((a,b)=>(fires.has(b.link)-fires.has(a.link)) || newsTime(b)-newsTime(a));
-  $('#newsCnt').textContent = `${list.length} 則`;
-  $('#newsGrid').innerHTML = list.map(n => `
-    <article class="ncard ${fires.has(n.link)?'fired':''}">
-      <div class="meta"><span>${fmtTime(n)}</span>
-        <button class="firebtn ${fires.has(n.link)?'on':''}" data-link="${esc(n.link)}" aria-label="標記重要新聞" aria-pressed="${fires.has(n.link)}">🔥</button>
-      </div>
-      <h3><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a></h3>
-      ${n.desc?`<p class="desc">${esc(n.desc)}</p>`:''}
-      <div class="foot">
-        ${n.sectors.map(s=>`<span class="mini sec ${hotSet.has(s)?'hot':''} ${crossSet.has(s)?'cross':''}">${esc(s)}</span>`).join('')}
-        ${n.stocks.slice(0,6).map(c=>`<span class="mini stk">${esc(c)}</span>`).join('')}
-      </div>
-    </article>`).join('');
-  document.querySelectorAll('.firebtn').forEach(b => b.onclick = () => {
-    const k = b.dataset.link;
-    fires.has(k) ? fires.delete(k) : fires.add(k);
-    localStorage.setItem('dash-fires', JSON.stringify([...fires]));
-    renderNews();
-  });
-}
-document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { sortMode = b.dataset.sort; renderNews(); });
-renderNews();
 
 /* ---- EBC 參照 ---- */
 $('#ebcCnt').textContent = `${DATA.ebc.length} 則`;

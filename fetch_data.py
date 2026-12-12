@@ -28,6 +28,8 @@ from urllib.parse import quote
 from email.utils import parsedate_to_datetime
 
 NEWS_DAYS = 5  # 近 5 天（跨週末也穩穩涵蓋 3 個交易日）
+HOT_MIN_DAYS = 2  # 特別火熱條件：近 5 天內至少出現在 2 個不同日期
+HOT_MIN_COUNT = 3  # 特別火熱條件：且總計 >= 3 則新聞
 
 SECTORS = ['軍工','無人機','矽光子','CPO','光通訊','光通','記憶體','DRAM','HBM','AI伺服器','伺服器','散熱','液冷','重電','機器人',
            'PCB','載板','玻璃基板','銅箔基板','CCL','玻纖布','鑽針','被動元件','半導體','封測','IC設計','晶圓代工','面板','網通','電源','BBU',
@@ -46,6 +48,45 @@ def clean_title(title, source=''):
 
 def norm_key(title):
     return re.sub(r'[\s\u3000]+', '', title)
+
+def fetch_chinatimes_direct(pages=2):
+    """直接抓中時新聞網搜尋頁，取得不經 Google 轉址的直連 URL，降低 404 風險。"""
+    items = []
+    for page in range(1, pages + 1):
+        try:
+            url = f'https://www.chinatimes.com/search/{quote("熱門族群")}?page={page}'
+            raw = fetch(url).decode('utf-8', errors='ignore')
+            blocks = re.findall(r'<li[^>]*>(.*?)</li>', raw, re.S)
+            for blk in blocks:
+                m_link = re.search(r'<h3[^>]*class="title"[^>]*>\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', blk, re.S)
+                if not m_link:
+                    continue
+                href, raw_title = m_link.group(1), m_link.group(2)
+                title = clean_title(re.sub(r'<[^>]+>', '', raw_title))
+                if '熱門族群》' not in title:
+                    continue
+                if href.startswith('/'):
+                    href = 'https://www.chinatimes.com' + href
+                m_time = re.search(r'datetime="(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2})"', blk)
+                if m_time:
+                    dt = datetime.strptime(m_time.group(1).replace('T', ' '), '%Y-%m-%d %H:%M').replace(tzinfo=TPE)
+                else:
+                    m_d = re.search(r'/(\d{4})(\d{2})(\d{2})\d+-', href)
+                    dt = datetime(int(m_d.group(1)), int(m_d.group(2)), int(m_d.group(3)), 12, 0, tzinfo=TPE) if m_d else NOW
+                m_intro = re.search(r'<p[^>]*class="intro"[^>]*>(.*?)</p>', blk, re.S)
+                desc = html_lib.unescape(re.sub(r'<[^>]+>', '', m_intro.group(1))).strip()[:200] if m_intro else ''
+                items.append({
+                    'title': title,
+                    'link': href,
+                    'pubDate': dt.isoformat(),
+                    'desc': desc,
+                    'src': '中時直連',
+                    '_dt': dt,
+                })
+        except Exception as e:
+            print('中時直連抓取失敗:', page, e)
+            break
+    return items
 
 def fetch_gnews_hot_sectors(site, days=NEWS_DAYS):
     try:
@@ -113,7 +154,12 @@ def fetch_cnyes_hot_stocks(pages=2, days=NEWS_DAYS):
     return items
 
 news_by_key = {}
-src_a_items = fetch_gnews_hot_sectors('chinatimes.com') + fetch_gnews_hot_sectors('money-link.com.tw')
+# 優先順序：中時直連（不經 Google 跳轉） > Google News 中時／旺得富 > Google News 富聯網 > 鉅亨網
+src_a_items = (
+    fetch_chinatimes_direct(pages=2)
+    + fetch_gnews_hot_sectors('chinatimes.com')
+    + fetch_gnews_hot_sectors('money-link.com.tw')
+)
 src_b_items = fetch_cnyes_hot_stocks(pages=2)
 for it in src_a_items + src_b_items:
     news_by_key.setdefault(norm_key(it['title']), it)  # 同稿跨站轉載，正規化標題去重
@@ -199,33 +245,76 @@ for r in (((tpex_punish.get('tables') or [{}])[0]).get('data') or []):
         add_watch(r[2], r[3], '上櫃', '處置', f"第{r[4]}次處置 {s[5:]}~{e[5:]}")
 print('注意＋處置(原始):', len(watch))
 
-# ---------- 5. 族群關鍵字與比對 ----------
+# ---------- 5. 族群關鍵字與比對（含連燒天數計算） ----------
 def find_sectors(text):
     return [s for s in SECTORS if s in text]
 
+name_to_code_sorted = sorted(name_to_code.items(), key=lambda x: -len(x[0]))
 def find_stocks(text):
+    """由長股名往短股名比對並遮罩已命中字串，避免「中華電」誤配「中華／華電」。"""
     hits = []
-    for name, code in name_to_code.items():
-        if name in text: hits.append(code)
+    masked = text
+    for name, code in name_to_code_sorted:
+        if name in masked:
+            hits.append(code)
+            masked = masked.replace(name, ' ')
     return hits
 
-sector_count = {}
+sector_news = {}  # sector -> list of news items
 for n in news:
     text = n['title'] + ' ' + n['desc']
     n['sectors'] = sorted(set(find_sectors(text)))
     n['stocks'] = find_stocks(text)
     for s in n['sectors']:
-        sector_count[s] = sector_count.get(s, 0) + 1
+        sector_news.setdefault(s, []).append(n)
 
 ebc_sectors = set(find_sectors(ebc_text_all))
 news_stock_codes = set(c for n in news for c in n['stocks'])
 
-HOT_TH = 3  # 近 5 天 >=3 則新聞 = 亮燈（很紅）；2026-12-12 換 A＋B 後暫設 3，待鳳梨線上驗收微調
 sectors_out = []
-for s, cnt in sorted(sector_count.items(), key=lambda x: -x[1]):
-    sectors_out.append({'name': s, 'count': cnt, 'hot': cnt >= HOT_TH, 'cross': s in ebc_sectors})
+hot_groups = []
+for s, items in sector_news.items():
+    day_set = sorted({it['pubDate'][:10] for it in items})
+    cnt = len(items)
+    days_cnt = len(day_set)
+    is_hot = (days_cnt >= HOT_MIN_DAYS) and (cnt >= HOT_MIN_COUNT)
+    is_cross = s in ebc_sectors
+    sectors_out.append({
+        'name': s,
+        'count': cnt,
+        'days': days_cnt,
+        'dates': [d[5:].replace('-', '/') for d in day_set],
+        'hot': is_hot,
+        'cross': is_cross,
+    })
+    if is_hot:
+        grp_items = sorted(items, key=lambda x: x['pubDate'], reverse=True)
+        seen_stks = {}
+        for it in grp_items:
+            for c in it['stocks']:
+                if c not in seen_stks:
+                    seen_stks[c] = quotes.get(c, {}).get('name', '')
+        hot_groups.append({
+            'name': s,
+            'count': cnt,
+            'days': days_cnt,
+            'dates': [d[5:].replace('-', '/') for d in day_set],
+            'cross': is_cross,
+            'stocks': [{'code': c, 'name': nm} for c, nm in seen_stks.items()],
+            'news': [
+                {
+                    'title': it['title'],
+                    'link': it['link'],
+                    'pubDate': it['pubDate'],
+                    'src': it.get('src', ''),
+                }
+                for it in grp_items
+            ],
+        })
 
-hot_sectors = {s['name'] for s in sectors_out if s['hot']}
+sectors_out.sort(key=lambda x: (-x['days'], -x['count'], not x['cross']))
+hot_groups.sort(key=lambda x: (-x['days'], -x['count'], not x['cross']))
+hot_sectors = {g['name'] for g in hot_groups}
 
 # ---------- 6. 精選名單篩選 ----------
 picked, dropped = [], []
@@ -256,6 +345,7 @@ for n in news:
 OUT = {
     'generated_at': NOW.strftime('%Y-%m-%d %H:%M'),
     'quote_date': '前一交易日' ,
+    'hot_groups': hot_groups,
     'sectors': sectors_out,
     'news': news[:200],
     'ebc': [{'ts': r.get('ts'), 'label': r.get('label'), 'text': r.get('text'),
@@ -264,7 +354,8 @@ OUT = {
             for r in ebc_today[:40]],
     'picked': picked,
     'dropped': dropped,
-    'hot_threshold': HOT_TH,
+    'hot_min_days': HOT_MIN_DAYS,
+    'hot_threshold': HOT_MIN_COUNT,
     'news_days': NEWS_DAYS,
 }
 import os
@@ -273,6 +364,6 @@ with open(os.path.join(here, 'data.js'), 'w') as f:
     f.write('const DATA = ')
     json.dump(OUT, f, ensure_ascii=False, indent=1)
     f.write(';\n')
-print('已輸出 data.js')
+print(f'已輸出 data.js（特別火熱族群：{len(hot_groups)} 組）')
 for s in sectors_out[:12]:
-    print(('🔥' if s['hot'] else '  ') + ('🟡' if s['cross'] else '  '), s['name'], s['count'])
+    print(('🔥' if s['hot'] else '  ') + ('🟡' if s['cross'] else '  '), s['name'], f"跨{s['days']}天/{s['count']}則", s['dates'])
