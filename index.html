@@ -3,22 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>台股選股儀表板</title>
+<title>台股選股儀表板｜1 趴賺錢</title>
 <style>
 :root[data-theme="dark"]{
   --bg:#0d1117; --surface:#161b22; --surface2:#1c2430; --border:#30363d;
   --text:#e6edf3; --muted:#9aa4b2; --link:#79b8ff;
-  --up:#ff7b72; --down:#3fb950;
-  --hot:#f0883e; --hot-bg:rgba(240,136,62,.13); --hot-border:rgba(240,136,62,.55);
+  --up:#ff7b72; --up-bg:rgba(255,123,114,.14); --up-border:rgba(255,123,114,.45);
+  --down:#3fb950; --down-bg:rgba(63,185,80,.14); --down-border:rgba(63,185,80,.45);
+  --hot:#f0883e; --hot-bg:rgba(240,136,62,.14); --hot-border:rgba(240,136,62,.55);
   --cross:#f2cc60; --cross-bg:rgba(210,153,34,.16); --cross-border:rgba(210,153,34,.6);
+  --story:#a5d6ff; --story-bg:rgba(56,139,253,.18); --story-border:rgba(88,166,255,.55);
+  --ok:#3fb950; --warn:#f0883e;
   --chip-bg:#21262d; --shadow:0 1px 8px rgba(0,0,0,.4);
 }
 :root[data-theme="light"]{
   --bg:#f6f8fa; --surface:#ffffff; --surface2:#f0f3f6; --border:#d0d7de;
   --text:#1f2328; --muted:#59636e; --link:#0969da;
-  --up:#d1242f; --down:#1a7f37;
+  --up:#d1242f; --up-bg:rgba(209,36,47,.09); --up-border:rgba(209,36,47,.4);
+  --down:#1a7f37; --down-bg:rgba(26,127,55,.09); --down-border:rgba(26,127,55,.4);
   --hot:#bc4c00; --hot-bg:rgba(188,76,0,.08); --hot-border:rgba(188,76,0,.45);
   --cross:#9a6700; --cross-bg:rgba(212,167,44,.15); --cross-border:rgba(154,103,0,.5);
+  --story:#0550ae; --story-bg:rgba(9,105,218,.1); --story-border:rgba(9,105,218,.4);
+  --ok:#1a7f37; --warn:#bc4c00;
   --chip-bg:#eff2f5; --shadow:0 1px 6px rgba(31,35,40,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -30,29 +36,129 @@ body{
 }
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 64px}
-header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 4px}
-header.top h1{font-size:1.35rem;font-weight:700;letter-spacing:.02em}
-.updated{color:var(--muted);font-size:.85rem}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 16px 64px}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 6px}
+header.top h1{font-size:1.35rem;font-weight:800;letter-spacing:.02em}
+.updated{color:var(--muted);font-size:.84rem;font-variant-numeric:tabular-nums}
 .spacer{flex:1}
 button{font-family:inherit;cursor:pointer}
 .btn{
-  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;
+  display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;
   background:var(--surface);border:1px solid var(--border);border-radius:10px;
-  color:var(--text);font-size:.9rem;transition:background .2s,border-color .2s;
+  color:var(--text);font-size:.88rem;transition:background .2s,border-color .2s;
 }
 .btn:hover{border-color:var(--muted)}
-.btn:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-section{margin-top:28px}
-h2{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:4px}
-h2 .cnt{color:var(--muted);font-weight:400;font-size:.85rem}
-.hint{color:var(--muted);font-size:.8rem;margin-bottom:12px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin:6px 0 12px}
+.btn:focus-visible,.tabbtn:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+
+/* 頁首盤面氣象台 */
+.weather{
+  margin-top:10px;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:10px;
+}
+.weather.strong{border-color:var(--up-border);background:linear-gradient(135deg,var(--up-bg),var(--surface) 55%)}
+.weather.go{border-color:var(--hot-border);background:linear-gradient(135deg,var(--hot-bg),var(--surface) 55%)}
+.weather.stop{border-color:var(--down-border);background:linear-gradient(135deg,var(--down-bg),var(--surface) 55%)}
+.w-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.w-pill{
+  font-size:.88rem;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:.04em;
+  border:1px solid var(--border);
+}
+.weather.strong .w-pill{background:var(--up-bg);color:var(--up);border-color:var(--up-border)}
+.weather.go .w-pill{background:var(--hot-bg);color:var(--hot);border-color:var(--hot-border)}
+.weather.stop .w-pill{background:var(--down-bg);color:var(--down);border-color:var(--down-border)}
+.w-desc{font-size:.92rem;font-weight:600}
+.w-metrics{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:.88rem;font-variant-numeric:tabular-nums}
+.w-m{display:flex;align-items:baseline;gap:6px}
+.w-m .lb{color:var(--muted);font-size:.8rem}
+.w-m .v{font-weight:700}
+.w-bar-wrap{display:flex;align-items:center;gap:10px}
+.w-bar{
+  flex:1;height:10px;border-radius:999px;overflow:hidden;
+  background:var(--chip-bg);display:flex;border:1px solid var(--border);
+}
+.w-bar .seg-up{background:var(--up);height:100%}
+.w-bar .seg-flat{background:var(--muted);opacity:.45;height:100%}
+.w-bar .seg-down{background:var(--down);height:100%}
+.w-note{color:var(--muted);font-size:.77rem;line-height:1.5}
+.w-warn{color:var(--cross);font-weight:600}
+
+/* 雙分頁籤 */
+.tabs{
+  display:flex;gap:8px;margin-top:18px;border-bottom:1px solid var(--border);padding-bottom:10px;
+}
+.tabbtn{
+  display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 18px;
+  border-radius:10px;border:1px solid var(--border);background:var(--surface);
+  color:var(--muted);font-size:.95rem;font-weight:700;transition:all .15s;
+}
+.tabbtn:hover{color:var(--text);border-color:var(--muted)}
+.tabbtn.active{
+  background:var(--surface2);color:var(--text);border-color:var(--link);
+  box-shadow:0 0 0 1px var(--link) inset;
+}
+.tabcnt{
+  font-size:.76rem;padding:1px 8px;border-radius:999px;
+  background:var(--chip-bg);color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;
+}
+.tabbtn.active .tabcnt{background:var(--story-bg);color:var(--story)}
+.tabpanel{display:none}
+.tabpanel.active{display:block}
+
+section{margin-top:24px}
+h2{font-size:1.06rem;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+h2 .cnt{color:var(--muted);font-weight:500;font-size:.84rem}
+.hint{color:var(--muted);font-size:.81rem;margin-bottom:12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin:4px 0 12px}
 .legend span{display:inline-flex;align-items:center;gap:5px}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.dot.hot{background:var(--hot);box-shadow:0 0 6px var(--hot)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.hot{background:var(--hot)}
 .dot.cross{background:var(--cross)}
-/* 火熱族群卡（合併溫度計＋新聞，只顯示特別火熱） */
+.dot.story{background:var(--story)}
+
+/* 帶量漲停 × 主詞新聞卡片 */
+.lugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.lucard{
+  background:var(--surface);border:1px solid var(--border);border-radius:15px;
+  padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;
+}
+.lucard.has-story{border-color:var(--story-border);background:linear-gradient(180deg,var(--story-bg),var(--surface) 78px)}
+.lucard .row1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lucard .code{font-weight:800;font-size:1.08rem;font-variant-numeric:tabular-nums}
+.lucard .name{font-weight:800;font-size:1.08rem}
+.lucard .mkt{color:var(--muted);font-size:.76rem}
+.lucard .pcttag{margin-left:auto;font-weight:800;font-size:.96rem;color:var(--up);font-variant-numeric:tabular-nums}
+.nums4{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;
+  font-variant-numeric:tabular-nums;
+}
+.nums4 .lb{color:var(--muted);font-size:.7rem;display:block}
+.nums4 .v{font-size:.9rem;font-weight:700}
+.risk-ok{color:var(--ok)}
+.risk-high{color:var(--warn)}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;letter-spacing:.03em;border:1px solid var(--border)}
+.badge.story{background:var(--story-bg);color:var(--story);border-color:var(--story-border)}
+.badge.trend-ok{background:var(--down-bg);color:var(--ok);border-color:var(--down-border)}
+.badge.trend-bad{background:var(--chip-bg);color:var(--muted)}
+.badge.notice{background:var(--cross-bg);color:var(--cross);border-color:var(--cross-border)}
+.badge.punish{background:var(--up-bg);color:var(--up);border-color:var(--up-border)}
+.badge.exempt{background:var(--hot-bg);color:var(--hot);border-color:var(--hot-border)}
+.badge.sec{background:var(--chip-bg);color:var(--text);font-weight:600}
+.badge.sec.hot{background:var(--hot-bg);color:var(--hot);border-color:var(--hot-border)}
+.nlist-mini{list-style:none;border-top:1px dashed var(--border);padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.nlist-mini li{display:flex;align-items:flex-start;gap:6px;font-size:.86rem;line-height:1.45}
+.nlist-mini .ndate{color:var(--muted);font-size:.74rem;flex:0 0 auto;padding-top:2px;font-variant-numeric:tabular-nums}
+.nlist-mini .ntitle{color:var(--text);flex:1 1 auto}
+.altlink{
+  font-size:.72rem;color:var(--muted);border:1px solid var(--border);border-radius:6px;
+  padding:1px 6px;flex:0 0 auto;margin-top:1px;
+}
+.altlink:hover{color:var(--link);border-color:var(--link);text-decoration:none}
+.nonews{color:var(--muted);font-size:.82rem;border-top:1px dashed var(--border);padding-top:8px;display:flex;align-items:center;gap:8px}
+
+/* 火熱族群卡 */
 .hotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
 .hcard{
   background:linear-gradient(180deg,var(--hot-bg),var(--surface) 90px);
@@ -61,88 +167,76 @@ h2 .cnt{color:var(--muted);font-weight:400;font-size:.85rem}
 }
 .hcard.cross{border-color:var(--cross-border);background:linear-gradient(150deg,var(--hot-bg),var(--cross-bg) 45%,var(--surface) 110px)}
 .hcard .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.hcard .secname{font-size:1.18rem;font-weight:800;letter-spacing:.02em}
+.hcard .secname{font-size:1.15rem;font-weight:800}
 .hcard .hbadge{
-  font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;
+  font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;
   background:var(--hot-bg);color:var(--hot);border:1px solid var(--hot-border);
 }
 .hcard .cbadge{
-  font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;
+  font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;
   background:var(--cross-bg);color:var(--cross);border:1px solid var(--cross-border);
 }
-.hcard .dates{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
+.hcard .dates{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
 .hcard .stks{display:flex;gap:6px;flex-wrap:wrap}
-.hcard .stklink{
-  font-size:.8rem;padding:2px 9px;border-radius:999px;
+.stklink{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.8rem;padding:3px 9px;border-radius:999px;
   background:var(--chip-bg);border:1px solid var(--border);color:var(--text);
   font-variant-numeric:tabular-nums;
 }
-.hcard .stklink:hover{border-color:var(--link);text-decoration:none}
+.stklink:hover{border-color:var(--link);text-decoration:none}
+.stklink.lowvol{opacity:.58}
+.stklink.leader{border-color:var(--up-border);background:var(--up-bg)}
+.stklink .svol{color:var(--muted);font-size:.73rem}
 .hcard .nlist{list-style:none;border-top:1px dashed var(--border);padding-top:8px;display:flex;flex-direction:column;gap:8px}
-.hcard .nrow{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;line-height:1.45}
+.hcard .nrow{display:flex;align-items:flex-start;gap:8px;font-size:.9rem;line-height:1.45}
 .hcard .nrow.fired .ntitle{color:var(--hot);font-weight:700}
-.hcard .ndate{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums;flex:0 0 auto;padding-top:2px}
+.hcard .ndate{color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums;flex:0 0 auto;padding-top:2px}
 .hcard .ntitle{color:var(--text);flex:1 1 auto}
 .hcard .nsrc{
-  font-size:.7rem;color:var(--muted);background:var(--chip-bg);border:1px solid var(--border);
+  font-size:.69rem;color:var(--muted);background:var(--chip-bg);border:1px solid var(--border);
   border-radius:6px;padding:1px 6px;flex:0 0 auto;margin-top:2px;
 }
-.hcard .altlink{
-  font-size:.72rem;color:var(--muted);border:1px solid var(--border);border-radius:6px;
-  padding:1px 6px;flex:0 0 auto;margin-top:1px;
+.firebtn{
+  min-width:34px;min-height:28px;font-size:.8rem;border-radius:8px;flex:0 0 auto;
+  border:1px solid var(--border);background:var(--chip-bg);color:var(--muted);
 }
-.hcard .altlink:hover{color:var(--link);border-color:var(--link);text-decoration:none}
-.hcard .firebtn{min-width:34px;min-height:28px;font-size:.82rem;border-radius:8px;margin-left:0;flex:0 0 auto}
-/* 精選卡片 */
+.firebtn.on{color:var(--hot);border-color:var(--hot-border);background:var(--hot-bg)}
+
+/* 注意／處置精選卡片 */
 .stockgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
 .scard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
 .scard .row1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.scard .code{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
-.scard .name{font-weight:700;font-size:1.05rem}
-.scard .mkt{color:var(--muted);font-size:.78rem}
-.badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;letter-spacing:.05em}
-.badge.notice{background:rgba(210,153,34,.18);color:var(--cross);border:1px solid var(--cross-border)}
-.badge.punish{background:rgba(248,81,73,.15);color:var(--up);border:1px solid rgba(248,81,73,.4)}
-.badge.hit{background:var(--chip-bg);color:var(--muted);border:1px solid var(--border);font-weight:500}
-.badge.exempt{background:var(--hot-bg);color:var(--hot);border:1px solid var(--hot-border)}
-.scard .nums{display:flex;gap:18px;margin:8px 0 4px;font-variant-numeric:tabular-nums}
-.scard .nums .lb{color:var(--muted);font-size:.75rem;display:block}
-.scard .nums .v{font-size:1.02rem;font-weight:600}
-.scard .detail{color:var(--muted);font-size:.8rem;margin-top:2px}
-.scard .newslinks{margin-top:8px;font-size:.85rem;border-top:1px dashed var(--border);padding-top:8px}
-.scard .newslinks a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 0}
+.scard .code,.scard .name{font-weight:700;font-size:1.02rem;font-variant-numeric:tabular-nums}
+.scard .mkt{color:var(--muted);font-size:.76rem}
+.scard .nums{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.scard .nums .lb{color:var(--muted);font-size:.72rem;display:block}
+.scard .nums .v{font-size:.95rem;font-weight:700}
+.scard .detail{color:var(--muted);font-size:.79rem;margin-top:4px}
+.scard .newslinks{margin-top:8px;font-size:.83rem;border-top:1px dashed var(--border);padding-top:8px}
+.scard .newslinks a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0}
 .scard .secchips{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
-.scard .secchips .mini{font-size:.75rem;padding:1px 8px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--border);color:var(--muted)}
+.scard .secchips .mini{font-size:.74rem;padding:1px 8px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--border);color:var(--muted)}
 .scard .secchips .mini.hot{color:var(--hot);border-color:var(--hot-border);background:var(--hot-bg)}
-/* 新聞卡片 */
-.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.newsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
-.ncard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
-.ncard.fired{border-color:var(--hot-border);background:linear-gradient(180deg,var(--hot-bg),var(--surface) 55%)}
-.ncard .meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.78rem}
-.ncard h3{font-size:.98rem;font-weight:600;line-height:1.5}
-.ncard h3 a{color:var(--text)}
-.ncard .desc{color:var(--muted);font-size:.83rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ncard .foot{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;margin-top:auto}
-.ncard .mini{font-size:.75rem;padding:1px 8px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--border);color:var(--muted)}
-.ncard .mini.sec{color:var(--text)}
-.ncard .mini.sec.hot{color:var(--hot);border-color:var(--hot-border);background:var(--hot-bg)}
-.ncard .mini.sec.cross{color:var(--cross);border-color:var(--cross-border);background:var(--cross-bg)}
-.ncard .mini.stk{font-variant-numeric:tabular-nums}
-.firebtn{
-  margin-left:auto;min-width:44px;min-height:36px;border-radius:10px;border:1px solid var(--border);
-  background:var(--chip-bg);color:var(--muted);font-size:.9rem;transition:transform .15s;
+
+/* 大事情報頁：第二波預留卡位 */
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.plancard{
+  background:var(--surface);border:1px dashed var(--border);border-radius:14px;
+  padding:14px 16px;display:flex;flex-direction:column;gap:6px;
 }
-.firebtn:active{transform:scale(.94)}
-.firebtn.on{color:var(--hot);border-color:var(--hot-border);background:var(--hot-bg)}
-/* EBC 與剔除 摺疊區 */
-details{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.plancard .ptitle{font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:8px}
+.plancard .ptag{font-size:.7rem;padding:1px 7px;border-radius:999px;background:var(--chip-bg);color:var(--muted);border:1px solid var(--border)}
+.plancard p{color:var(--muted);font-size:.82rem;line-height:1.5}
+
+/* 摺疊區 */
+details{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:14px}
 details summary{
   cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
-  padding:14px 16px;font-weight:700;min-height:48px;user-select:none;
+  padding:13px 16px;font-weight:700;min-height:46px;user-select:none;font-size:.94rem;
 }
 details summary::-webkit-details-marker{display:none}
-details summary .cnt{color:var(--muted);font-weight:400;font-size:.85rem}
+details summary .cnt{color:var(--muted);font-weight:400;font-size:.83rem}
 details summary .arrow{margin-left:auto;transition:transform .2s;color:var(--muted)}
 details[open] summary .arrow{transform:rotate(180deg)}
 details .inner{padding:0 16px 14px;border-top:1px solid var(--border)}
@@ -152,18 +246,18 @@ details .inner{padding:0 16px 14px;border-top:1px solid var(--border)}
 .ebcitem .lb{font-size:.72rem;padding:1px 7px;border-radius:6px;background:var(--chip-bg);border:1px solid var(--border);color:var(--muted);flex:0 0 auto}
 .ebcitem .tx{flex:1 1 240px}
 .ebcitem .q{font-variant-numeric:tabular-nums;font-size:.8rem}
-.pct-up{color:var(--up);font-weight:600}
-.pct-down{color:var(--down);font-weight:600}
+.pct-up{color:var(--up);font-weight:700}
+.pct-down{color:var(--down);font-weight:700}
 .droprow{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:.85rem;flex-wrap:wrap;align-items:baseline}
 .droprow:last-child{border-bottom:none}
 .droprow .why{color:var(--muted);font-size:.78rem;margin-left:auto}
-.empty{color:var(--muted);padding:20px;text-align:center;background:var(--surface);border:1px dashed var(--border);border-radius:14px}
+.empty{color:var(--muted);padding:20px;text-align:center;background:var(--surface);border:1px dashed var(--border);border-radius:14px;font-size:.9rem}
 footer{margin-top:40px;color:var(--muted);font-size:.75rem;line-height:1.8}
-@media (max-width:480px){
+@media (max-width:520px){
   .wrap{padding:12px 12px 56px}
-  .hotgrid,.newsgrid,.stockgrid{grid-template-columns:1fr}
+  .hotgrid,.lugrid,.stockgrid,.plan-grid{grid-template-columns:1fr}
+  .nums4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -179,72 +273,116 @@ footer{margin-top:40px;color:var(--muted);font-size:.75rem;line-height:1.8}
     </button>
   </header>
 
-  <section id="secHotGroups">
-    <h2>火熱族群 <span class="cnt" id="secCnt"></span></h2>
-    <div class="legend">
-      <span><span class="dot hot"></span>只顯示近 <span id="newsDays">5</span> 天內跨 <span id="hotDays">2</span> 天以上、且 <span id="hotTh">3</span> 則以上新聞的特別火熱族群（沒熱度不顯示）</span>
-      <span><span class="dot cross"></span>黃色＝東森財經（EBC）盤中字幕也有提到</span>
-    </div>
-    <div class="hotgrid" id="hotGrid"></div>
-  </section>
+  <!-- 頁首固定：盤面氣象台 -->
+  <div id="weatherBox" class="weather"></div>
 
-  <section id="secPicked">
-    <h2>精選名單 <span class="cnt" id="pickCnt"></span></h2>
-    <p class="hint">注意／處置股 ∩ 族群新聞或 EBC 命中，已剔除量 &lt; 1 萬張、價 &lt; 20 元（火熱族群豁免）。行情為最近交易日收盤。</p>
-    <div class="stockgrid" id="pickGrid"></div>
-  </section>
+  <!-- 雙分頁切換 -->
+  <nav class="tabs" role="tablist" aria-label="儀表板分頁">
+    <button class="tabbtn active" id="tabBtnPick" role="tab" aria-selected="true" data-tab="pick">
+      今日選股 <span class="tabcnt" id="tabPickCnt"></span>
+    </button>
+    <button class="tabbtn" id="tabBtnIntel" role="tab" aria-selected="false" data-tab="intel">
+      大事情報 <span class="tabcnt" id="tabIntelCnt"></span>
+    </button>
+  </nav>
 
-  <section>
-    <details id="ebcBox">
-      <summary>EBC 參照源（東森財經盤中字幕）<span class="cnt" id="ebcCnt"></span>
-        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </summary>
-      <div class="inner" id="ebcList"></div>
-    </details>
-  </section>
+  <!-- 分頁 1：今日選股 -->
+  <div id="panel-pick" class="tabpanel active" role="tabpanel">
+    <section id="secLimitUp">
+      <h2>今日帶量漲停 × 找一件事 <span class="cnt" id="luCnt"></span></h2>
+      <div class="legend">
+        <span><span class="dot story"></span>藍色標籤＝標題／摘要命中「從無到有」關鍵字（轉型、擴廠、買地、新單等）</span>
+        <span>條件：漲停 ＋ 成交量 ≥ 1 萬張 ＋ 站上季線且季線上揚；新聞只抓標題直接點名該公司（主詞）</span>
+      </div>
+      <div class="lugrid" id="luGrid"></div>
+      <details id="luWeakBox" style="display:none">
+        <summary>被季線濾掉的帶量漲停股（季線下彎或在季線下）<span class="cnt" id="luWeakCnt"></span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="inner" id="luWeakList"></div>
+      </details>
+    </section>
 
-  <section>
-    <details>
-      <summary>被剔除的注意／處置股 <span class="cnt" id="dropCnt"></span>
-        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </summary>
-      <div class="inner" id="dropList"></div>
-    </details>
-  </section>
+    <section id="secHotGroups">
+      <h2>火熱族群 <span class="cnt" id="secCnt"></span></h2>
+      <div class="legend">
+        <span><span class="dot hot"></span>近 <span id="newsDays">5</span> 天跨 <span id="hotDays">2</span> 天以上且達 <span id="hotTh">3</span> 則新聞；個股依漲幅由強到弱排（量 &lt; 1 萬張自動淡化）</span>
+        <span><span class="dot cross"></span>黃色＝東森財經（EBC）盤中字幕重疊</span>
+      </div>
+      <div class="hotgrid" id="hotGrid"></div>
+    </section>
+
+    <section id="secPicked">
+      <h2>注意／處置精選名單（次要參考）<span class="cnt" id="pickCnt"></span></h2>
+      <p class="hint">注意／處置股 ∩ 族群新聞或 EBC 命中，剔除量 &lt; 1 萬張、價 &lt; 20 元（火熱族群豁免）。處置股流動性受限，留意不硬追。</p>
+      <div class="stockgrid" id="pickGrid"></div>
+    </section>
+  </div>
+
+  <!-- 分頁 2：大事情報 -->
+  <div id="panel-intel" class="tabpanel" role="tabpanel">
+    <section>
+      <h2>第二波即將接進的情報模組</h2>
+      <p class="hint">方案 A 先上線「今日選股」核心流程，確認順手後接著把以下三塊資料源與自動排程接進本頁：</p>
+      <div class="plan-grid">
+        <div class="plancard">
+          <div class="ptitle">早盤全球大事 <span class="ptag">第二波</span></div>
+          <p>美股熱門焦點、國際大廠新產品／新訂單與漲價缺貨動向，每天開盤前 2 分鐘抓趨勢主線。</p>
+        </div>
+        <div class="plancard">
+          <div class="ptitle">公司大動靜（MOPS 重訊）<span class="ptag">第二波</span></div>
+          <p>自動掃描買地、擴廠、取得不動產、大額資本支出與重要簽約，有動靜才跳出卡片。</p>
+        </div>
+        <div class="plancard">
+          <div class="ptitle">龍頭法說會追蹤 <span class="ptag">第二波</span></div>
+          <p>台積電、大立光等龍頭法說會重點與點名供應鏈摘要，免翻長文直接抓受惠主詞。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <details id="ebcBox" open>
+        <summary>EBC 參照源（東森財經盤中字幕）<span class="cnt" id="ebcCnt"></span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="inner" id="ebcList"></div>
+      </details>
+
+      <details>
+        <summary>被剔除的注意／處置股 <span class="cnt" id="dropCnt"></span>
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="inner" id="dropList"></div>
+      </details>
+    </section>
+  </div>
 
   <footer>
-    資料來源：時報新聞《熱門族群》（經 Google News RSS 鎖定旺得富／富聯網）、鉅亨網 API（〈熱門股〉〈焦點股〉）、TWSE／TPEx 公開 API（注意股、處置股、每日行情）、EBC 新聞監測參照源。<br>
-    🔥 標記存在本機瀏覽器，不跨裝置同步。本頁為自動產生，僅供個人研究參考，非投資建議。
+    資料來源：TWSE／TPEx 公開行情與注意處置 API、Yahoo Finance 歷史日收盤（5MA／60MA）、時報《熱門族群》（中時直連＋Google News RSS）、鉅亨網 API、Google News 標題主詞反查、EBC 盤中字幕。<br>
+    標記存在本機瀏覽器，不跨裝置同步。本頁為自動產生，僅供個人研究參考，非投資建議。
   </footer>
 </div>
 
 <script src="data.js"></script>
 <script>
-
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const hotSet = new Set(DATA.sectors.filter(s=>s.hot).map(s=>s.name));
-const crossSet = new Set(DATA.sectors.filter(s=>s.cross).map(s=>s.name));
+const hotSet = new Set((DATA.sectors || []).filter(s => s.hot).map(s => s.name));
 
-$('#updated').textContent = '更新：' + DATA.generated_at;
+$('#updated').textContent = `更新：${DATA.generated_at}（行情：${DATA.quote_date || '最近交易日'}）`;
 $('#hotTh').textContent = DATA.hot_threshold;
-if ($('#hotDays')) $('#hotDays').textContent = DATA.hot_min_days || 2;
-if ($('#newsDays')) $('#newsDays').textContent = DATA.news_days || 5;
+$('#hotDays').textContent = DATA.hot_min_days || 2;
+$('#newsDays').textContent = DATA.news_days || 5;
 
-/* ---- 主題 ---- */
-const root = document.documentElement;
-function applyTheme(t){
-  root.dataset.theme = t;
-  $('#iconMoon').style.display = t==='dark' ? '' : 'none';
-  $('#iconSun').style.display  = t==='dark' ? 'none' : '';
-  $('#themeLabel').textContent = t==='dark' ? '淺色' : '深色';
-  localStorage.setItem('dash-theme', t);
+function fmtVol(v){ return v == null ? '—' : v.toLocaleString('zh-Hant-TW'); }
+function fmtVolWan(v){
+  if (v == null) return '';
+  return v >= 10000 ? (v / 10000).toFixed(1) + '萬張' : v.toLocaleString('zh-Hant-TW') + '張';
 }
-applyTheme(localStorage.getItem('dash-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
-$('#themeBtn').onclick = () => applyTheme(root.dataset.theme==='dark' ? 'light' : 'dark');
-
-/* ---- 火熱族群卡（只顯示特別火熱，同族群收成一組） ---- */
-const fires = new Set(JSON.parse(localStorage.getItem('dash-fires') || '[]'));
+function fmtPct(p){
+  if (p == null) return '';
+  return (p > 0 ? '+' : '') + p.toFixed(2).replace(/\.00$/, '') + '%';
+}
 function fmtShortDate(pubDate){
   const d = new Date(pubDate);
   return isNaN(d) ? '' : d.toLocaleString('zh-Hant-TW', {timeZone:'Asia/Taipei', month:'2-digit', day:'2-digit'});
@@ -252,30 +390,167 @@ function fmtShortDate(pubDate){
 function googleSearchUrl(title){
   return 'https://www.google.com/search?q=' + encodeURIComponent(title);
 }
+
+/* ---- 主題 ---- */
+const root = document.documentElement;
+function applyTheme(t){
+  root.dataset.theme = t;
+  $('#iconMoon').style.display = t === 'dark' ? '' : 'none';
+  $('#iconSun').style.display  = t === 'dark' ? 'none' : '';
+  $('#themeLabel').textContent = t === 'dark' ? '淺色' : '深色';
+  localStorage.setItem('dash-theme', t);
+}
+applyTheme(localStorage.getItem('dash-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+$('#themeBtn').onclick = () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ---- 分頁切換 ---- */
+document.querySelectorAll('.tabbtn').forEach(btn => {
+  btn.onclick = () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('.tabbtn').forEach(b => {
+      const on = b.dataset.tab === target;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tabpanel').forEach(p => {
+      p.classList.toggle('active', p.id === 'panel-' + target);
+    });
+  };
+});
+
+/* ---- 頁首盤面氣象台 ---- */
+(function renderWeather(){
+  const w = DATA.weather || {};
+  const box = $('#weatherBox');
+  box.className = 'weather ' + (w.level || 'stop');
+  const total = Math.max(1, w.top_n || 100);
+  const upW = (w.up || 0) / total * 100;
+  const flatW = (w.flat || 0) / total * 100;
+  const downW = (w.down || 0) / total * 100;
+  const invWarn = (w.inverse_etf_up && w.inverse_etf_up.length)
+    ? `｜<span class="w-warn">注意：反向 ETF 上漲（${w.inverse_etf_up.map(esc).join('、')}）</span>` : '';
+  const mixWarn = w.mixed_dates
+    ? `｜<span class="w-warn">上市與上櫃更新日期不同（${esc(w.quote_date)}），待 18:30／08:00 同步後即一致</span>` : '';
+  box.innerHTML = `
+    <div class="w-top">
+      <span class="w-pill">${esc(w.label || '盤面檢視')}</span>
+      <span class="w-desc">${esc(w.desc || '')}</span>
+    </div>
+    <div class="w-metrics">
+      <span class="w-m"><span class="lb">成值前 ${total} 檔</span><span class="v"><span class="pct-up">${w.up ?? 0} 漲</span> / <span class="pct-down">${w.down ?? 0} 跌</span> / ${w.flat ?? 0} 平</span></span>
+      <span class="w-m"><span class="lb">帶量漲停（≥1 萬張）</span><span class="v pct-up">${w.limit_up_vol ?? 0} 家</span><span class="lb">（全市場 ${w.limit_up_all ?? 0} 家）</span></span>
+    </div>
+    <div class="w-bar-wrap">
+      <div class="w-bar" aria-label="成值前 100 檔漲跌比例">
+        <div class="seg-up" style="width:${upW}%"></div>
+        <div class="seg-flat" style="width:${flatW}%"></div>
+        <div class="seg-down" style="width:${downW}%"></div>
+      </div>
+    </div>
+    <div class="w-note">收盤定案數據（${esc(w.quote_date || '最近交易日')}），供盤後選股與隔日規劃；09:15 開盤即時氣象請以三竹 App「成值排行」為準${invWarn}${mixWarn}</div>
+  `;
+})();
+
+/* ---- 今日帶量漲停 × 找一件事 ---- */
+(function renderLimitUp(){
+  const list = DATA.limit_up || [];
+  const weak = DATA.limit_up_filtered || [];
+  $('#luCnt').textContent = `合格 ${list.length} 檔（季線濾除 ${weak.length} 檔）`;
+
+  $('#luGrid').innerHTML = list.map(s => {
+    const dist = s.dist_ma5_pct;
+    const riskCls = dist == null ? '' : (dist <= 8 ? 'risk-ok' : 'risk-high');
+    const riskTxt = dist == null ? '—' : `-${dist}%`;
+    const trendBadge = s.trend_ok === true
+      ? '<span class="badge trend-ok">季線上揚</span>'
+      : '<span class="badge trend-bad">均線資料未取得</span>';
+    const storyBadges = (s.story_tags || []).map(k => `<span class="badge story">新故事：${esc(k)}</span>`).join('');
+    const watchBadges = (s.watch_kinds || []).map(k => `<span class="badge ${k==='處置'?'punish':'notice'}">${esc(k)}</span>`).join('');
+    const secBadges = (s.sectors || []).map(sec => `<span class="badge sec ${hotSet.has(sec)?'hot':''}">${esc(sec)}</span>`).join('');
+    const newsHtml = (s.news && s.news.length)
+      ? `<ul class="nlist-mini">${s.news.map(n => `
+          <li>
+            <span class="ndate">${fmtShortDate(n.pubDate)}</span>
+            <a class="ntitle" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>
+            <a class="altlink" href="${googleSearchUrl(n.title)}" target="_blank" rel="noopener" title="用 Google 找原文">搜</a>
+          </li>`).join('')}</ul>`
+      : `<div class="nonews">近 3 天查無標題直接點名新聞 <a class="altlink" href="${googleSearchUrl(s.name + ' 漲停 新聞')}" target="_blank" rel="noopener">Google 查原因</a></div>`;
+
+    return `
+      <article class="lucard ${(s.story_tags && s.story_tags.length) ? 'has-story' : ''}">
+        <div class="row1">
+          <a class="code" href="https://tw.stock.yahoo.com/quote/${esc(s.code)}" target="_blank" rel="noopener">${esc(s.code)}</a>
+          <span class="name">${esc(s.name)}</span>
+          <span class="mkt">${esc(s.market)}</span>
+          <span class="pcttag">${fmtPct(s.pct)}</span>
+        </div>
+        <div class="nums4">
+          <div><span class="lb">收盤</span><span class="v">${s.close ?? '—'}</span></div>
+          <div><span class="lb">成交量</span><span class="v">${fmtVolWan(s.vol)}</span></div>
+          <div><span class="lb">5MA 防守</span><span class="v">${s.ma5 ?? '—'}</span></div>
+          <div><span class="lb">距 5MA 風險</span><span class="v ${riskCls}">${riskTxt}</span></div>
+        </div>
+        <div class="tagrow">
+          ${trendBadge}
+          ${watchBadges}
+          ${storyBadges}
+          ${secBadges}
+        </div>
+        ${newsHtml}
+      </article>
+    `;
+  }).join('') || '<div class="empty">今日沒有同時符合「漲停 ＋ 成交量 ≥ 1 萬張 ＋ 季線上揚」的股票</div>';
+
+  if (weak.length){
+    $('#luWeakBox').style.display = '';
+    $('#luWeakCnt').textContent = `${weak.length} 檔`;
+    $('#luWeakList').innerHTML = weak.map(s => {
+      const reason = s.above_ma60 === false ? '股價仍在季線下' : '季線下彎';
+      return `
+        <div class="droprow">
+          <a style="font-weight:700;font-variant-numeric:tabular-nums" href="https://tw.stock.yahoo.com/quote/${esc(s.code)}" target="_blank" rel="noopener">${esc(s.code)}</a>
+          <span style="font-weight:600">${esc(s.name)}</span>
+          <span class="pct-up">${fmtPct(s.pct)}</span>
+          <span style="color:var(--muted);font-size:.82rem">${fmtVolWan(s.vol)}｜收 ${s.close}｜60MA ${s.ma60 ?? '—'}</span>
+          <span class="why">${reason}</span>
+        </div>`;
+    }).join('');
+  }
+})();
+
+/* ---- 火熱族群卡（個股含漲幅與成交量，強者排前） ---- */
+const fires = new Set(JSON.parse(localStorage.getItem('dash-fires') || '[]'));
 function renderHotGroups(){
   const groups = DATA.hot_groups || [];
-  const totalNews = groups.reduce((acc, g) => acc + g.news.length, 0);
-  $('#secCnt').textContent = groups.length ? `共 ${groups.length} 組特別火熱（已過濾冷門新聞）` : '目前無達門檻族群';
+  $('#secCnt').textContent = groups.length ? `共 ${groups.length} 組特別火熱` : '目前無達門檻族群';
   $('#hotGrid').innerHTML = groups.map(g => `
-    <article class="hcard ${g.cross?'cross':''}">
+    <article class="hcard ${g.cross ? 'cross' : ''}">
       <div class="head">
         <span class="secname">${esc(g.name)}</span>
         <span class="hbadge">跨 ${g.days} 天・${g.count} 則</span>
-        ${g.cross?'<span class="cbadge">EBC 重疊</span>':''}
+        ${g.cross ? '<span class="cbadge">EBC 重疊</span>' : ''}
       </div>
       <div class="dates">出現日期：${g.dates.map(esc).join('、')}</div>
-      ${g.stocks.length ? `<div class="stks">${g.stocks.map(s=>`<a class="stklink" href="https://tw.stock.yahoo.com/quote/${esc(s.code)}" target="_blank" rel="noopener">${esc(s.code)} ${esc(s.name)}</a>`).join('')}</div>` : ''}
+      ${g.stocks.length ? `<div class="stks">${g.stocks.map((s, idx) => {
+        const lowVol = s.vol != null && s.vol < 10000;
+        const isLeader = idx === 0 && s.pct != null && s.pct > 0 && !lowVol;
+        const pCls = s.pct > 0 ? 'pct-up' : (s.pct < 0 ? 'pct-down' : '');
+        const pTxt = s.pct != null ? `<span class="${pCls}">${fmtPct(s.pct)}</span>` : '';
+        const vTxt = s.vol != null ? `<span class="svol">${fmtVolWan(s.vol)}</span>` : '';
+        return `<a class="stklink ${lowVol?'lowvol':''} ${isLeader?'leader':''}" href="https://tw.stock.yahoo.com/quote/${esc(s.code)}" target="_blank" rel="noopener">${esc(s.code)} ${esc(s.name)} ${pTxt} ${vTxt}</a>`;
+      }).join('')}</div>` : ''}
       <ul class="nlist">
         ${g.news.map(n => `
-          <li class="nrow ${fires.has(n.link)?'fired':''}">
+          <li class="nrow ${fires.has(n.link) ? 'fired' : ''}">
             <span class="ndate">${fmtShortDate(n.pubDate)}</span>
             <a class="ntitle" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>
-            ${n.src?`<span class="nsrc">${esc(n.src)}</span>`:''}
+            ${n.src ? `<span class="nsrc">${esc(n.src)}</span>` : ''}
             <a class="altlink" href="${googleSearchUrl(n.title)}" target="_blank" rel="noopener" title="原連結打不開時用 Google 找原文">搜</a>
-            <button class="firebtn ${fires.has(n.link)?'on':''}" data-link="${esc(n.link)}" aria-label="標記重要新聞" aria-pressed="${fires.has(n.link)}">🔥</button>
+            <button class="firebtn ${fires.has(n.link) ? 'on' : ''}" data-link="${esc(n.link)}" aria-label="標記重要新聞" aria-pressed="${fires.has(n.link)}">標</button>
           </li>`).join('')}
       </ul>
     </article>`).join('') || `<div class="empty">近 ${DATA.news_days || 5} 天內沒有跨 ${DATA.hot_min_days || 2} 天以上且達 ${DATA.hot_threshold} 則的特別火熱族群</div>`;
+
   document.querySelectorAll('.firebtn').forEach(b => b.onclick = () => {
     const k = b.dataset.link;
     fires.has(k) ? fires.delete(k) : fires.add(k);
@@ -285,51 +560,64 @@ function renderHotGroups(){
 }
 renderHotGroups();
 
-/* ---- 精選名單 ---- */
-$('#pickCnt').textContent = `${DATA.picked.length} 檔（原始 ${DATA.picked.length + DATA.dropped.length} 檔）`;
-function fmtVol(v){ return v==null?'—':v.toLocaleString('zh-Hant-TW'); }
-$('#pickGrid').innerHTML = DATA.picked.map(e => `
-  <div class="scard">
-    <div class="row1">
-      <a class="code" href="https://tw.stock.yahoo.com/quote/${esc(e.code)}" target="_blank" rel="noopener">${esc(e.code)}</a>
-      <span class="name">${esc(e.name)}</span>
-      <span class="mkt">${esc(e.market)}</span>
-      ${e.kinds.map(k=>`<span class="badge ${k==='處置'?'punish':'notice'}">${k}</span>`).join('')}
-      ${e.exempt?'<span class="badge exempt">火熱豁免</span>':''}
-    </div>
-    <div class="nums">
-      <span><span class="lb">收盤</span><span class="v">${e.close ?? '—'}</span></span>
-      <span><span class="lb">成交量（張）</span><span class="v">${fmtVol(e.vol)}</span></span>
-      <span><span class="lb">命中來源</span><span class="v" style="font-size:.85rem">${esc(e.hit||'—')}</span></span>
-    </div>
-    <div class="detail">${e.details.map(esc).join('；')}</div>
-    ${e.sectors.length?`<div class="secchips">${e.sectors.map(s=>`<span class="mini ${hotSet.has(s)?'hot':''}">${esc(s)}</span>`).join('')}</div>`:''}
-    ${e.news.length?`<div class="newslinks">${e.news.map(n=>`<a href="${esc(n.link)}" target="_blank" rel="noopener" title="${esc(n.title)}">↗ ${esc(n.title)}</a>`).join('')}</div>`:''}
-  </div>`).join('') || '<div class="empty">今日沒有股票通過篩選條件</div>';
+/* ---- 注意／處置精選名單 ---- */
+(function renderPicked(){
+  const picked = DATA.picked || [];
+  const dropped = DATA.dropped || [];
+  $('#pickCnt').textContent = `${picked.length} 檔（原始 ${picked.length + dropped.length} 檔）`;
+  $('#pickGrid').innerHTML = picked.map(e => {
+    const pCls = e.pct > 0 ? 'pct-up' : (e.pct < 0 ? 'pct-down' : '');
+    const dist = e.dist_ma5_pct;
+    const riskCls = dist == null ? '' : (dist <= 8 ? 'risk-ok' : 'risk-high');
+    const trendTxt = e.trend_ok === true ? '季線上揚' : (e.trend_ok === false ? '季線偏弱' : '');
+    return `
+      <div class="scard">
+        <div class="row1">
+          <a class="code" href="https://tw.stock.yahoo.com/quote/${esc(e.code)}" target="_blank" rel="noopener">${esc(e.code)}</a>
+          <span class="name">${esc(e.name)}</span>
+          <span class="mkt">${esc(e.market)}</span>
+          ${e.kinds.map(k => `<span class="badge ${k==='處置'?'punish':'notice'}">${esc(k)}</span>`).join('')}
+          ${e.exempt ? '<span class="badge exempt">火熱豁免</span>' : ''}
+          ${trendTxt ? `<span class="badge ${e.trend_ok?'trend-ok':'trend-bad'}">${trendTxt}</span>` : ''}
+        </div>
+        <div class="nums">
+          <span><span class="lb">收盤／漲跌</span><span class="v">${e.close ?? '—'} <span class="${pCls}">${fmtPct(e.pct)}</span></span></span>
+          <span><span class="lb">成交量</span><span class="v">${fmtVolWan(e.vol) || '—'}</span></span>
+          <span><span class="lb">5MA（風險）</span><span class="v">${e.ma5 ?? '—'} <span class="${riskCls}">${dist!=null?`(-${dist}%)`:''}</span></span></span>
+        </div>
+        <div class="detail">${e.details.map(esc).join('；')}｜命中：${esc(e.hit || '—')}</div>
+        ${e.sectors.length ? `<div class="secchips">${e.sectors.map(s => `<span class="mini ${hotSet.has(s)?'hot':''}">${esc(s)}</span>`).join('')}</div>` : ''}
+        ${e.news.length ? `<div class="newslinks">${e.news.map(n => `<a href="${esc(n.link)}" target="_blank" rel="noopener" title="${esc(n.title)}">↗ ${esc(n.title)}</a>`).join('')}</div>` : ''}
+      </div>`;
+  }).join('') || '<div class="empty">今日沒有注意／處置股通過篩選條件</div>';
+})();
 
-/* ---- EBC 參照 ---- */
-$('#ebcCnt').textContent = `${DATA.ebc.length} 則`;
-$('#ebcList').innerHTML = DATA.ebc.map(r => `
+/* ---- 大事情報：EBC 與剔除 ---- */
+$('#ebcCnt').textContent = `${(DATA.ebc || []).length} 則`;
+$('#ebcList').innerHTML = (DATA.ebc || []).map(r => `
   <div class="ebcitem">
-    <span class="ts">${esc(r.ts||'')}</span>
-    ${r.label?`<span class="lb">${esc(r.label)}</span>`:''}
-    <span class="tx">${esc(r.text||'')}</span>
-    <span class="q">${(r.codes||[]).map(c=>{
+    <span class="ts">${esc(r.ts || '')}</span>
+    ${r.label ? `<span class="lb">${esc(r.label)}</span>` : ''}
+    <span class="tx">${esc(r.text || '')}</span>
+    <span class="q">${(r.codes || []).map(c => {
       const p = c.pct;
-      const cls = p>0?'pct-up':(p<0?'pct-down':'');
+      const cls = p > 0 ? 'pct-up' : (p < 0 ? 'pct-down' : '');
       return `${esc(c.code)} ${esc(c.name)} <span class="${cls}">${p==null?'':(p>0?'+':'')+p+'%'}</span>`;
     }).join('　')}</span>
   </div>`).join('') || '<div class="empty">參照源今日無資料</div>';
 
-/* ---- 剔除清單 ---- */
-$('#dropCnt').textContent = `${DATA.dropped.length} 檔`;
-$('#dropList').innerHTML = DATA.dropped.map(e => `
+$('#dropCnt').textContent = `${(DATA.dropped || []).length} 檔`;
+$('#dropList').innerHTML = (DATA.dropped || []).map(e => `
   <div class="droprow">
     <span style="font-variant-numeric:tabular-nums;font-weight:600">${esc(e.code)}</span>
     <span>${esc(e.name)}</span>
     <span class="mkt" style="color:var(--muted);font-size:.78rem">${esc(e.market)}｜${e.kinds.join('＋')}</span>
     <span class="why">${esc(e.drop_reason)}</span>
   </div>`).join('');
+
+/* ---- 分頁徽章數字 ---- */
+$('#tabPickCnt').textContent = `${(DATA.limit_up || []).length} 漲停・${(DATA.hot_groups || []).length} 族群`;
+$('#tabIntelCnt').textContent = `EBC ${(DATA.ebc || []).length} 則`;
 </script>
 </body>
 </html>
