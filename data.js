@@ -1,5 +1,5 @@
 const DATA = {
- "generated_at": "2026-12-16 20:24",
+ "generated_at": "2026-12-16 20:39",
  "quote_date": "上市 12-15・上櫃 12-16",
  "weather": {
   "top_n": 100,
@@ -48,7 +48,7 @@ const DATA = {
     {
      "title": "資安、1.6T升級雙題材 瑞祺電通上看183元",
      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPZE9LSVFxcWoybjgtYnJlLVZXT0lQYXFiSy1xNnh4a3BZM19HRjItSnRKYU9wS21GVHlvMzNqTFFuU2FTLUl4bWF3XzlEdFAxVDVmcG9ZZFJCOHlseGctdlRNc2RhY0sya20zSEJKQmdHdnJ4ZzNUSGxRTFc3aGJiTlcwaU5KSlBNMW81bXc1N3BoUkpiVkt0NktHN0tLd2ZhRkNUclZxeHN2aVFib0xiZWJqSWNmRVNORVIxdk04cURLcHlZN1MxVktaMFlLcGw2S3VMMVVxUWY5Yl9lNWJ2SmJtRkl5Ql8wLVhHZG9yMDlfLWxXRHVTMGhnQ2traUFHd0I2R3k4elotM1c0ajFB?oc=5",
-     "pubDate": "2026-12-16T14:33:45+08:00",
+     "pubDate": "2026-12-16T14:34:32+08:00",
      "src": "台灣好新聞"
     },
     {
@@ -961,6 +961,675 @@ const DATA = {
    "sectors": [],
    "stocks": [
     "1519"
+   ]
+  }
+ ],
+ "global_intel": {
+  "bellwethers": [
+   {
+    "sym": "TSLA",
+    "name": "特斯拉",
+    "theme": "機器人/自駕",
+    "close": 362.57,
+    "pct": 3.84
+   },
+   {
+    "sym": "LITE",
+    "name": "Lumentum",
+    "theme": "矽光子/CPO",
+    "close": 575.05,
+    "pct": 0.05
+   },
+   {
+    "sym": "AVGO",
+    "name": "博通",
+    "theme": "ASIC/網通",
+    "close": 348.12,
+    "pct": -0.76
+   },
+   {
+    "sym": "GOOGL",
+    "name": "Google",
+    "theme": "AI模型",
+    "close": 266.59,
+    "pct": -0.84
+   },
+   {
+    "sym": "COHR",
+    "name": "Coherent",
+    "theme": "光通訊",
+    "close": 252.12,
+    "pct": -1.45
+   },
+   {
+    "sym": "AAPL",
+    "name": "蘋果",
+    "theme": "消費電子",
+    "close": 332.67,
+    "pct": -1.77
+   },
+   {
+    "sym": "MU",
+    "name": "美光",
+    "theme": "記憶體/HBM",
+    "close": 739.65,
+    "pct": -2.26
+   },
+   {
+    "sym": "TSM",
+    "name": "台積ADR",
+    "theme": "晶圓代工",
+    "close": 323.2,
+    "pct": -2.35
+   },
+   {
+    "sym": "MSFT",
+    "name": "微軟",
+    "theme": "雲端AI",
+    "close": 428.19,
+    "pct": -2.66
+   },
+   {
+    "sym": "AMD",
+    "name": "超微",
+    "theme": "AI/CPU",
+    "close": 408.5,
+    "pct": -2.8
+   },
+   {
+    "sym": "NVDA",
+    "name": "輝達",
+    "theme": "AI晶片",
+    "close": 123.62,
+    "pct": -3.07
+   },
+   {
+    "sym": "META",
+    "name": "Meta",
+    "theme": "AI算力",
+    "close": 659.14,
+    "pct": -4.1
+   }
+  ],
+  "news": [
+   {
+    "title": "美光財報前記憶體需求兩樣情！PC與手機買氣偏弱 大摩估HBM合約價翻倍",
+    "link": "https://news.cnyes.com/news/id/6694795",
+    "pubDate": "2026-12-16T20:30:04+08:00",
+    "src": "鉅亨美股",
+    "sectors": [
+     "DRAM",
+     "HBM",
+     "記憶體"
+    ]
+   },
+   {
+    "title": "是時候擔心中國經濟衰退？美銀睽違近11年重納「尾部風險」調查選項",
+    "link": "https://news.cnyes.com/news/id/6695069",
+    "pubDate": "2026-12-16T19:50:05+08:00",
+    "src": "鉅亨美股",
+    "sectors": []
+   },
+   {
+    "title": "財經名嘴：金髮女孩就是不再相信輝達了",
+    "link": "https://news.cnyes.com/news/id/6693861",
+    "pubDate": "2026-12-16T19:40:03+08:00",
+    "src": "鉅亨美股",
+    "sectors": []
+   },
+   {
+    "title": "亞馬遜下單還拿認股權！意法半導體接數十億美元訂單 潛在持股達4.3%",
+    "link": "https://news.cnyes.com/news/id/6695139",
+    "pubDate": "2026-12-16T19:31:44+08:00",
+    "src": "鉅亨美股",
+    "sectors": [
+     "半導體"
+    ]
+   },
+   {
+    "title": "三星HBM4E傳提前3個月量產！拚連兩代搶先SK海力士",
+    "link": "https://news.cnyes.com/news/id/6694786",
+    "pubDate": "2026-12-16T18:50:03+08:00",
+    "src": "鉅亨美股",
+    "sectors": [
+     "HBM"
+    ]
+   },
+   {
+    "title": "美國握有晶片、中國掌控機器人！北京布局下一個科技「卡脖子」領域",
+    "link": "https://news.cnyes.com/news/id/6694784",
+    "pubDate": "2026-12-16T18:10:02+08:00",
+    "src": "鉅亨美股",
+    "sectors": [
+     "光通",
+     "光通訊",
+     "太陽能",
+     "機器人",
+     "製藥",
+     "電池"
+    ]
+   },
+   {
+    "title": "AI行情瓦解！全球股市再跌不到1%就吐光今年漲幅 台日韓中港全陷熊市",
+    "link": "https://news.cnyes.com/news/id/6694796",
+    "pubDate": "2026-12-16T17:30:05+08:00",
+    "src": "鉅亨美股",
+    "sectors": []
+   },
+   {
+    "title": "「趁耶誕節多睡覺！」Anthropic共同創辦人：2027年AI發展節奏將達今年十倍　RSI時間表提前至明年",
+    "link": "https://news.cnyes.com/news/id/6695039",
+    "pubDate": "2026-12-16T17:00:12+08:00",
+    "src": "鉅亨美股",
+    "sectors": [
+     "機器人"
+    ]
+   },
+   {
+    "title": "G20峰會五大重點！川習四會談台灣與晶片 美中貿易休兵延長未拍板",
+    "link": "https://news.cnyes.com/news/id/6695085",
+    "pubDate": "2026-12-16T16:40:04+08:00",
+    "src": "鉅亨美股",
+    "sectors": []
+   },
+   {
+    "title": "輝達49個交易日跌掉一半 華爾街苦嘆只能「捏著鼻子繼續抱」",
+    "link": "https://news.cnyes.com/news/id/6694837",
+    "pubDate": "2026-12-16T16:20:04+08:00",
+    "src": "鉅亨美股",
+    "sectors": []
+   },
+   {
+    "title": "美晶片禁令現漏洞 字節跳動仍買進40億美元伺服器、包含輝達H20",
+    "link": "https://news.cnyes.com/news/id/6695079",
+    "pubDate": "2026-12-16T16:05:25+08:00",
+    "src": "鉅亨美股",
+    "sectors": [
+     "伺服器"
+    ]
+   },
+   {
+    "title": "知名投資人Niles出清輝達持股 稱AI獲利預估需調降",
+    "link": "https://news.cnyes.com/news/id/6695067",
+    "pubDate": "2026-12-16T15:50:03+08:00",
+    "src": "鉅亨美股",
+    "sectors": []
+   }
+  ]
+ },
+ "big_moves": {
+  "mops": [
+   {
+    "kind": "MOPS",
+    "code": "2547",
+    "name": "日勝生",
+    "market": "上市",
+    "date": "2026-12-15",
+    "title": "代子公司集順生活科技(股)公司公告簽署僑安案 三期工程第三次工程變更補充契約書",
+    "tags": [
+     "簽訂契約"
+    ],
+    "close": 8.72,
+    "pct": -1.13,
+    "vol": 996,
+    "link": "https://www.google.com/search?q=2547%20%E6%97%A5%E5%8B%9D%E7%94%9F%20%E4%BB%A3%E5%AD%90%E5%85%AC%E5%8F%B8%E9%9B%86%E9%A0%86%E7%94%9F%E6%B4%BB%E7%A7%91%E6%8A%80%28%E8%82%A1%29%E5%85%AC%E5%8F%B8%E5%85%AC%E5%91%8A%E7%B0%BD%E7%BD%B2%E5%83%91",
+    "src": "MOPS 重訊"
+   },
+   {
+    "kind": "MOPS",
+    "code": "6177",
+    "name": "達麗",
+    "market": "上市",
+    "date": "2026-12-15",
+    "title": "公告本公司台南市東區平實段新建工程發包予寶信營造(股)公司",
+    "tags": [
+     "簽訂契約"
+    ],
+    "close": 40.4,
+    "pct": 1.0,
+    "vol": 774,
+    "link": "https://www.google.com/search?q=6177%20%E9%81%94%E9%BA%97%20%E5%85%AC%E5%91%8A%E6%9C%AC%E5%85%AC%E5%8F%B8%E5%8F%B0%E5%8D%97%E5%B8%82%E6%9D%B1%E5%8D%80%E5%B9%B3%E5%AF%A6%E6%AE%B5%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E7%99%BC%E5%8C%85%E4%BA%88",
+    "src": "MOPS 重訊"
+   },
+   {
+    "kind": "MOPS",
+    "code": "2368",
+    "name": "金像電",
+    "market": "上市",
+    "date": "2026-12-15",
+    "title": "(更正資金來源)本公司董事會核准土地及資本支出預算案",
+    "tags": [
+     "建廠",
+     "資本支出",
+     "新廠"
+    ],
+    "close": 623.0,
+    "pct": -2.66,
+    "vol": 15136,
+    "link": "https://www.google.com/search?q=2368%20%E9%87%91%E5%83%8F%E9%9B%BB%20%28%E6%9B%B4%E6%AD%A3%E8%B3%87%E9%87%91%E4%BE%86%E6%BA%90%29%E6%9C%AC%E5%85%AC%E5%8F%B8%E8%91%A3%E4%BA%8B%E6%9C%83%E6%A0%B8%E5%87%86%E5%9C%9F%E5%9C%B0%E5%8F%8A%E8%B3%87",
+    "src": "MOPS 重訊"
+   },
+   {
+    "kind": "MOPS",
+    "code": "6727",
+    "name": "亞泰金屬",
+    "market": "上櫃",
+    "date": "2026-12-15",
+    "title": "代子公司Asia Metal Industries (Bangkok) Co., Ltd.公告取得不動產（土地及廠房）",
+    "tags": [
+     "取得不動產"
+    ],
+    "close": 251.5,
+    "pct": 1.41,
+    "vol": 1124,
+    "link": "https://www.google.com/search?q=6727%20%E4%BA%9E%E6%B3%B0%E9%87%91%E5%B1%AC%20%E4%BB%A3%E5%AD%90%E5%85%AC%E5%8F%B8Asia%20Metal%20Indus",
+    "src": "MOPS 重訊"
+   },
+   {
+    "kind": "MOPS",
+    "code": "6547",
+    "name": "高端疫苗",
+    "market": "上櫃",
+    "date": "2026-12-15",
+    "title": "本公司與美國Vaxart公司簽訂口服諾羅病毒疫苗 區域獨家授權、技術移轉及合作協議",
+    "tags": [
+     "合作協議"
+    ],
+    "close": 38.3,
+    "pct": 1.46,
+    "vol": 2089,
+    "link": "https://www.google.com/search?q=6547%20%E9%AB%98%E7%AB%AF%E7%96%AB%E8%8B%97%20%E6%9C%AC%E5%85%AC%E5%8F%B8%E8%88%87%E7%BE%8E%E5%9C%8BVaxart%E5%85%AC%E5%8F%B8%E7%B0%BD%E8%A8%82%E5%8F%A3%E6%9C%8D%E8%AB%BE%E7%BE%85",
+    "src": "MOPS 重訊"
+   }
+  ],
+  "news": [
+   {
+    "kind": "NEWS",
+    "date": "2026-12-16",
+    "pubDate": "2026-12-16T19:39:44+08:00",
+    "title": "AI需求推升買氣 台光電與大立光今年計砸137億元在台購地高達11筆",
+    "tags": [
+     "購地"
+    ],
+    "stocks": [
+     {
+      "code": "2383",
+      "name": "台光電",
+      "pct": -3.01
+     },
+     {
+      "code": "3008",
+      "name": "大立光",
+      "pct": -1.02
+     }
+    ],
+    "sectors": [],
+    "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLQ0JQc25jR2U0b2Z1Y2daSUxJbzh0VDRGY2FGVmlHdFJHTkVNYmxELXhOVDF2YU9NSU83dDI3Y3RfT2JGV0F4eWZWR1djZFk?oc=5",
+    "src": "鉅亨網"
+   },
+   {
+    "kind": "NEWS",
+    "date": "2026-12-16",
+    "pubDate": "2026-12-16T17:10:34+08:00",
+    "title": "奇鋐持續擴廠　再砸5.2億元取得越南土地建物",
+    "tags": [
+     "擴廠"
+    ],
+    "stocks": [
+     {
+      "code": "3017",
+      "name": "奇鋐",
+      "pct": -5.57
+     }
+    ],
+    "sectors": [],
+    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBOa3dpaG80NmZub3h3c2k4MUxpb2s2aWNLcDNDb2dFMWJYNWk5eTFjUi1pNWxLWWhVSExDSjB1Y0t5LU1vRFdQaHl2dThqUXlRVHRLQjlDcjlFYzNrUTJvVVRvNS1UT1NqNU9WajhDaUc4elZ3OGl4ZtIBX0FVX3lxTFBQQlhGMmExbGd0cWx6Ymo3a3lxang4RXhKSWVJLUx5Vjh6YXloTzRORnVJSTQ1eWJmU0o2am5UZXlFd2k4RjJMS3VQZW1yZ1F3OURjVXVZcU9tei1neWVr?oc=5",
+    "src": "經濟日報"
+   },
+   {
+    "kind": "NEWS",
+    "date": "2026-12-15",
+    "pubDate": "2026-12-15T22:01:29+08:00",
+    "title": "【即時新聞】中天私募募資1.77億元建廠，股價逆勢上漲爆出2489張大量",
+    "tags": [
+     "建廠"
+    ],
+    "stocks": [
+     {
+      "code": "3167",
+      "name": "大量",
+      "pct": -4.5
+     },
+     {
+      "code": "4128",
+      "name": "中天",
+      "pct": 5.08
+     }
+    ],
+    "sectors": [],
+    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLUNsUFNGeWRXRzZxeFN6c1NPUjFUUy1HaW5yYWtKQUduWHhSUFFUclc0MENra0lzN0tqdTRheU5ZSS1MSE83eVpFdUx5ek5BN0Etb0ZXRUMtdmZka2tDcGMxcWpjSmNuM3lDM09KOFZXVzFCZ1pzbnItZ2hhcUs3NGdnZ282UnEwdEVRQ1hsU2g?oc=5",
+    "src": "CMoney投資網誌"
+   },
+   {
+    "kind": "NEWS",
+    "date": "2026-12-15",
+    "pubDate": "2026-12-15T19:00:00+08:00",
+    "title": "台積電日月光砸逾千億擴廠！AI帶動工業地產 今年交易總額衝3千億創高",
+    "tags": [
+     "擴廠"
+    ],
+    "stocks": [
+     {
+      "code": "2330",
+      "name": "台積電",
+      "pct": -2.44
+     }
+    ],
+    "sectors": [],
+    "link": "https://news.google.com/rss/articles/CBMitgNBVV95cUxQSzhRcExMMUtkSV9XRDdTRDY5UFJqb0h1WHUydExhZF9FWjRVSU1UN0ZkaU90RE9BLUpCQUFvTzluUDZ1U2hiV1dhOTlMRFhjTEJCVzdnSUF6dXlMX0lrdTY2ZTZfbzVGRG96aHFuVGVVZzdMMUtvdWlGbGJvWUxueHBGcDFlbzJqT2dCXzdSRjBtZkFPOWUyOHdha2xITjAzR2Q4b0FIZzJSWXlfV3FLLUMyRDhOeS16NHV1eVFvcGplUmUzY1c0eWZpMjNmVlg3cHRsUGNmTW9Edmp1eEZHbjNEQzg4YW11U0F0TVZHbXRQTVdOdDlLNDZwd1o5UHBrZzM2Sm12ZUxucWc3NGR2Q0ZZREtaSzZSbGxaSVN2OHRpZ3U4TGlJNkF1QTVYaGFUZG1IR3RPLVYzcGljYXpPYi12MW5EZFoxZ2FndXpCVUI2NkhNZ2ZWX3NkWC1rS1JJVVBjVDNDUmtEbk56UExXQ0JsU196Ym44Z2xRU1RLLVJXNXp6NWpnMjZJdjI1Wkl2RERLZTBkR1ZLMlI0OUlpdWNJa0dpRUhsV2dqNnFHWHluZTVsbnc?oc=5",
+    "src": "Yahoo新聞"
+   },
+   {
+    "kind": "NEWS",
+    "date": "2026-12-14",
+    "pubDate": "2026-12-14T17:31:59+08:00",
+    "title": "日月光投控近兩個月三度擴廠 南科再租近1.7萬坪土地",
+    "tags": [
+     "擴廠"
+    ],
+    "stocks": [
+     {
+      "code": "3711",
+      "name": "日月光投控",
+      "pct": -4.27
+     }
+    ],
+    "sectors": [],
+    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE44ZExBdmp3Y29UNGtqa2d0YXMtZUllcFBfdFd4NEJPNW15OXo4SVdvbGxpYURWY2s3SW4xV1JDNkUtUXE1ZmlrM1M3SHBGZGw1ZVdEeVRyWUxJUzVTVnBZ0gFkQVVfeXFMUGNHS05XRTVRTGRIcFd6ZWYxWldZZHpUbHFmMTlIZE1IRFFPV1BveEVlYTBnNW5zM2FaTmZkYzhJY1h6SGJxTFd5VU5kaDQ5OE5vdENuOGJCb0Z6YVIyUWZPczRzbQ?oc=5",
+    "src": "自由財經"
+   },
+   {
+    "kind": "NEWS",
+    "date": "2026-12-14",
+    "pubDate": "2026-12-14T16:20:30+08:00",
+    "title": "友達華亞廠全數出售！元太砸27億元買地 估挹注逾17億元獲利",
+    "tags": [
+     "買地"
+    ],
+    "stocks": [
+     {
+      "code": "2409",
+      "name": "友達",
+      "pct": -5.76
+     },
+     {
+      "code": "8069",
+      "name": "元太",
+      "pct": -1.52
+     }
+    ],
+    "sectors": [],
+    "link": "https://news.google.com/rss/articles/CBMijgNBVV95cUxQM29LU3RacGQ5bE5DWlhjaUNmZ2RKcXdRQllUdXNkMTVtcFUzcThjY1lZX1hjVFhqME1uXzB2eC11V0U4RkdjdVpHMzJKR3UxRWRhNWFDLWtULUU4MW1RZkNtNWxWUHN5YzNXOWc2MzdKLVE1VDRqWWU5RXJvajc3M0k4NFBCOVRCeFlicTlXYkRpNF83SGZ0eG5FUGxfTDhuYjlkbWhjWFJvS1ZYaElhS3pWd0VFZWdNbUFfZ1E4c2JkSFE5MnJnclJBcFBSM2kxNFBIZE1pTTgwTFJsUGhadElQS3hTSVlGaHdWUDIzV0wzVXpSa05uTEhEdWlnenBjTnNCalN2OE9MR0l5Z24zOWxiYnk0U1lmQjR6NnMydGNyU0w4U0dYaUhobVNXR0w2cDQ1cVRXT0d3WHNnc284bS1fN1drZDFHT2oySE96OGp3bTJaSHY1eWxvcmc5QjVxbTJvTXRFa3BuUU5DZHgtbTVoSEZMWWh2WTRtUHB0NXRTd3JjeDdFNXktSWlsdw?oc=5",
+    "src": "Yahoo股市"
+   },
+   {
+    "kind": "NEWS",
+    "date": "2026-12-14",
+    "pubDate": "2026-12-14T15:41:04+08:00",
+    "title": "AI建廠潮帶旺工程雙雄！亞翔營收破千億　漢唐年增近6成",
+    "tags": [
+     "建廠"
+    ],
+    "stocks": [
+     {
+      "code": "2404",
+      "name": "漢唐",
+      "pct": 0.12
+     },
+     {
+      "code": "6139",
+      "name": "亞翔",
+      "pct": -1.73
+     }
+    ],
+    "sectors": [],
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5jbkJOYXFfZ0JoSDVGSVFtNmNwc0NrUHRMczhPVzU1R01ad0MtbGV2MjdsTk1ud3BWNUZObzJDOTVqWVQ5MnN3WFpLelV4NU5CYkHSAVJBVV95cUxOY25CTmFxX2dCaEg1RklRbTZjcHNDa1B0THM4T1c1NUdNWndDLWxldjI3bE5NbndwVjVGTm8yQzk1allUOTJzd1haS3pVeDVOQmJB?oc=5",
+    "src": "NOWnews今日新聞"
+   },
+   {
+    "kind": "NEWS",
+    "date": "2026-12-11",
+    "pubDate": "2026-12-11T16:59:53+08:00",
+    "title": "大立光砸13.8億元買地！今年8度購置不動產、累計投入約94.5億元",
+    "tags": [
+     "買地"
+    ],
+    "stocks": [
+     {
+      "code": "3008",
+      "name": "大立光",
+      "pct": -1.02
+     }
+    ],
+    "sectors": [],
+    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5tX2VyUzU2TDc5Y3VqQzNyYlp1QmZIam5HMDNiSzNzcG1oTldVYUhUUVQxQmRoUGtDaWJpekkzakZYVVZhUWQyeEdCQnrSAVJBVV95cUxNV2lkQnRoWHdKVEhENWstaVN2N3RDQkFXcFAzQ3lYU00wdmE1RlhhY1Vxdmx1bDRidUtlZGNvbmtPaHVOV1JIT1lBMUZObVlUd19n?oc=5",
+    "src": "NOWnews今日新聞"
+   }
+  ],
+  "mops_total_scanned": 224
+ },
+ "leader_earnings": [
+  {
+   "code": "2330",
+   "name": "台積電",
+   "close": 2000.0,
+   "pct": -2.44,
+   "vol": 36161,
+   "upcoming": null,
+   "sectors": [
+    "AI伺服器",
+    "ETF",
+    "伺服器",
+    "半導體",
+    "散熱",
+    "油價"
+   ],
+   "stocks": [
+    {
+     "code": "2308",
+     "name": "台達電",
+     "pct": -2.23
+    },
+    {
+     "code": "3017",
+     "name": "奇鋐",
+     "pct": -5.57
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "pct": -1.79
+    },
+    {
+     "code": "3324",
+     "name": "雙鴻",
+     "pct": 2.61
+    }
+   ],
+   "news": [
+    {
+     "title": "台積電法說遇輝達財報AI行情的關鍵48小時 MSCI半年度調整出爐AI伺服器供電散熱誰最強？緯穎台達電奇鋐雙鴻11月17至18日法說見真章中油油價連8凍漲｜投資早知道",
+     "link": "https://news.google.com/rss/articles/CBMigwdBVV95cUxQOXN2QXlmOEJLa2VBcEQ1SGtxRU0yOUNkUDRpQzZCMVRCWTdEVzZpVGNqTDJROFo5eC11Zy0tdGhnUFBvV1llZEwtbi1PQUdXZEdBOGJuTjhreGQxcVhwbjRHb2hOXzlFNVBtNkZVaC1YZmJGUmsxZ0xuUVhNS0JKT0tQaGlVRDlsNm5LdHdpR2lSeGpOWDI2S01hU1VMblBIR2JvX05vcWVucFotd1hBVHNRWlROZUhsTjZPdzdNMTI5M1BpYWFoSlV1dzRKNjZPQUNCY2FnS0VRSGtDYXhINFlmU1BMQ0dINklkckFRc28tVF9xT0xIOHZvUW1hV0NHWHFRX051UmpUQVhaVEp1OUN0Wk1teEpjVndCU19ZS2lDU2F2Qkcwdl80V0lSd1lpS3FHVzVZM1VqdFJzYWd4bjM4T2p0YkNDMW9ZZEJyVkhDQk5CY1dEdGRtRHpSWU1QVFcyTGV0eUhKS0F0dXVRNjUwY3RDOW9sUHJ4ZzNZOVBuVWUxUFotYXNBdmhjUVZicHFZZWJwVXRjOG1fYmpWS0ltN0lSb1VvM0NnNXNaODJFYndiZXFJTHpiRW0yT1NzdnpENTZpSnNON0R1SnhkUEhMcUV1UjNHclhvODVHNHFnSTdwU2pXaTFRQjB0WWxzaWJBblN6TjZZRVA2cGR5QUEwSmFJX3hlY1JyMFFhM2xTc0lpb0ppeHh1ZzE2Ty01SDczeC1YdWdLRmlYR3BuczFfVm5Ob1djMy1aN1gxWXk5UGFBZVVGM1g4bHA5Rzd5WHFQMS1FWFpnTFk1VWc4NkJQS3Bmb3V0X0sxSkVuTHhtTE1xU1U4NUFQX1QwckFFek5jU3B0bzh4ZmwxS3ZwTXE2WFBnOHZIdFYwUmFIRTdGTGdkMTlVM21qaHBzWGNvd3JIVmlFWmJEYm5sV2x6T3RCbDVBalozblQzckpLQ01NVEVNcDNiejYtaHd5NFpQTEx3RU1vQnlZSHRmTUxNMWVNSkFrdHptYTJsZ1ZfVGtNdmNoU0llNUdzbU9qbDVaNzVtcDBPY2k4YUh3OFlqYlliYV96SGJKdnlENVRMTnU4RU12Wms2UkFUTWlZaXUxQ21GVE5XS0NiZFF6eF9CZDI1XzFnQ0hlVjBQZUpQekRwNWtKeVduUXVHczh2R3I2TmlHRzhla2FYZWlYSmwxOWRZZw?oc=5",
+     "pubDate": "2026-11-14T16:00:00+08:00",
+     "src": "Yahoo股市",
+     "sectors": [
+      "AI伺服器",
+      "伺服器",
+      "散熱",
+      "油價"
+     ],
+     "stocks": [
+      {
+       "code": "2308",
+       "name": "台達電",
+       "pct": -2.23
+      },
+      {
+       "code": "3017",
+       "name": "奇鋐",
+       "pct": -5.57
+      },
+      {
+       "code": "6669",
+       "name": "緯穎",
+       "pct": -1.79
+      },
+      {
+       "code": "3324",
+       "name": "雙鴻",
+       "pct": 2.61
+      }
+     ]
+    },
+    {
+     "title": "專家看台積電法說「已確認訊號」！半導體晶片需求仍強 盤點「8檔ETF」規模、績效雙成長",
+     "link": "https://news.google.com/rss/articles/CBMikgNBVV95cUxObHNtd3JHbWFGRndnelB5ZXo1ZEhLRmZaZ3JubmYtWHdPVEpLRk5DYXk1T1RBdkNfS1pWS1k0NzlNaEctb0pnejQ4WXVpbzN6WDhhbE91aUJUV3RLWmFCQXhlYUgtQlRxRmtMemhHd2ttY2Z6a1IwRHkyaDZXRnlyWWlCWTFNcDFHbDdBbl9uWnlfc3gxZG1XUmFabERoNFlSVXVKaEpLZWlwNlo1Zjk3Smk0ejVUMDN3eHVuYXRaN0NVNWMtMEE2WU5teks4VjY1Zy1NVjN2RG9QU2pCMUZDaFo1WElZSzRvYXBJX01CcU0wRDhPNVNsR2FjRkd0NGpwdW80cVZGMmQxMUtiX2ZLU1NOQXdrQVN5MVFmdHdiSENYdlJVbU5GYzBNeWJXTHI2ZjVfa1R5YXJ5VlZrb1hDcVBab2VYNnI4aEhMNEhMdDZIMUtJWkpmVFlkSHBVNkdYVmhGYkJMb2VuVm5Pd0JNSndudkVJZXZkMEhaR3JndUN6OHFsLWF5RDJOMUdhdHBYbFE?oc=5",
+     "pubDate": "2026-10-22T15:00:00+08:00",
+     "src": "Yahoo股市",
+     "sectors": [
+      "ETF",
+      "半導體"
+     ],
+     "stocks": []
+    },
+    {
+     "title": "台積電法說會後首開紅盤 最高漲25元追齊ADR漲幅 分析師：本益比17倍真不貴",
+     "link": "https://news.google.com/rss/articles/CBMizwNBVV95cUxNSk1IOGVicU1oMzJWN3A0MDJkWHlHU3ZQLU5JbDRFVmYwUTNVaE8zYVB6Z09UYXV3Z3pJQnMwcjNTdVJHcjlUZmZYbWtXY0RyNzl5OGtpQkFud1hFVDN3WWJ3OTh3aFpWZXRiVkFLWUNxNEZFdEJzUEliWmZXRnlHYkR2a0FPLXhVQXpVX2pOeTJpY3B6UzZib2NmUGkwR25qMDBnNkJabFoybUxRZ3d2cC1waF9UX2xkcGFlMjh2S3FOLUc2Q1hqbnJWV2tnMkhtWmhWQ1lMX3lMV1VqRnRxQjFtTjUzbFh4MzBhODRqS3MtVldxTmVBNWNkY3AxZ24zUURsVmtCRWtfSVBxbUJ5ZlZCQU9fNk1vc2g2WlQ0Tm5PZVhqWnEtbFBpMk9UNGdESllfb0twNHRjcGJnVDl0M2M3M0t5cTJYMG9iTkdGWFlOX3FVc1pvR2N4d1FnM2dGMTJJNW9xUHgtNnRQal9fNUlGWi1ESW54b1lwOEdpVGZ4VTRvTGVNVXRaN0Q3dk1ObXdnWU5GdG1pY0U2c1Y5NXVyekxmaEExMGxVbHRQTmRjamxXUmRjQ2RsSTVVbUVmQ3RWXzc5RnNIRVNTUTln?oc=5",
+     "pubDate": "2026-10-20T15:00:00+08:00",
+     "src": "Yahoo股市",
+     "sectors": [],
+     "stocks": []
+    },
+    {
+     "title": "外資預估分歧！台積電法說後 「8大廠」法人最新評等",
+     "link": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxOUXNxT3M0aElaTVhWWVE3TnA3UGg0OGd5WnRTZTR1RnNzY2tVTHVpRVNVd25vX2JKeld5VWw3c1pnUWppNmlLUkl3QnFmZkFkQ1hJaGVzUkY0dllBd3V5V2FucHU5c05zSVlEZ0gxdnNKMGs0WHU5VzRHcEZNdXZmNE1QN21PZkR4LW5VUG5hRDdub3Y2TG1laTRyM2VybmJ5TUlPUDFlWWZ4RkVHcnoxS2h3TDlWanFvd3ZhV094dk5vVHZPSXRVSHlRRGFmc29UVzJGSXJ0YTZ3U2J1b0V2ai1VSGlSRjZDcnFhbmNudWZvY21PLW9OM283VVVqNWwxaGFNdGZfU0dUbTFObVJGWDV5S21GaFN2aEMtUXhBR1BKYjRzTXhpS2N3WjFVNElYNjcwVFZuOFFmNUdsTjdwRHlFU2JDRXJW?oc=5",
+     "pubDate": "2026-10-17T15:00:00+08:00",
+     "src": "Yahoo新聞",
+     "sectors": [],
+     "stocks": []
+    },
+    {
+     "title": "台積電法說會後為何平平淡淡？分析師曝原因但強調買點來了",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9NOWdkQzZOeG8taG5LNjlVR1h5elI4cTBQUS01MkxWd2kzTmpjcjE5ZjJHT0Z4WWxhZ2NEMnZfNjZfbWxTZkFwakJaX0tPUUh2VWJJZUw0R1ZqQdIBX0FVX3lxTFB4ZkNrVExHU1hCMDFrSjV3Q1JubjNva1Y3aWZNeWMwTXZrV3FEdWl4QVRvOGt4dU5mOTdtVE5yZGp6QXNneFJ1ejktM1lucjlIVGx1allXbFo2RnctSzYw?oc=5",
+     "pubDate": "2026-10-16T15:00:00+08:00",
+     "src": "經濟日報",
+     "sectors": [],
+     "stocks": []
+    }
+   ]
+  },
+  {
+   "code": "3008",
+   "name": "大立光",
+   "close": 3875.0,
+   "pct": -1.02,
+   "vol": 1105,
+   "upcoming": null,
+   "sectors": [
+    "CPO",
+    "光通",
+    "光通訊"
+   ],
+   "stocks": [
+    {
+     "code": "2409",
+     "name": "友達",
+     "pct": -5.76
+    },
+    {
+     "code": "3363",
+     "name": "上詮",
+     "pct": 4.66
+    }
+   ],
+   "news": [
+    {
+     "title": "大立光法說手機、光通訊各冷熱孕育中的CPO業務獲法人青睞| 雜誌",
+     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE96bFQ2Q3hNWUVraENJbmw3WVI3UVFMMEtTUlBMQkNGOWVXTEpDM2pybkhWTzRvUjlWeksxWVg0SUo5NzdMdTdjS2lMMjJicXA2?oc=5",
+     "pubDate": "2026-10-14T15:00:00+08:00",
+     "src": "UDN",
+     "sectors": [
+      "CPO",
+      "光通",
+      "光通訊"
+     ],
+     "stocks": []
+    },
+    {
+     "title": "大立光法說會重塑市場對光通訊的看法？從上詮、友達等談起 | 科技產業 | 產業",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBFQnZXcUpiOXRuWVdIZ3dWbHMzZUxuMzNGQ0tWa01IQWNxVUxIWENWZTRKZngzVEF2OFRUbmJyRlB0b21pV3JSWEtMaXUwdDYzNzdlOVBaRUFJSnM?oc=5",
+     "pubDate": "2026-10-13T15:00:00+08:00",
+     "src": "經濟日報",
+     "sectors": [
+      "光通",
+      "光通訊"
+     ],
+     "stocks": [
+      {
+       "code": "2409",
+       "name": "友達",
+       "pct": -5.76
+      },
+      {
+       "code": "3363",
+       "name": "上詮",
+       "pct": 4.66
+      }
+     ]
+    },
+    {
+     "title": "大立光開法說...友達、上詮變法會？高盛給看法目標價超炸裂：第3季「5原因」弱預期",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9CMFh1U1hHZDVqdFFZRmo4YjFrbEc2b1BkVTI3SGF4TXN2Mnp5VnlJcE1HWFN6Z0REMVA3OEhpSHVLUW5mU2g5QjRMNUJMbEdlRjJ3SzU0YXhranBxMkdFWUdSdk91SGVyanc?oc=5",
+     "pubDate": "2026-10-12T15:00:00+08:00",
+     "src": "旺得富理財網",
+     "sectors": [],
+     "stocks": [
+      {
+       "code": "2409",
+       "name": "友達",
+       "pct": -5.76
+      },
+      {
+       "code": "3363",
+       "name": "上詮",
+       "pct": 4.66
+      }
+     ]
+    },
+    {
+     "title": "大立光法說會後翻黑跌逾4%　本土投顧急喊「買進！目標價8200元」",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9sby0wUEE2SE15bVJSMGZ5RGFJNzIxTlhOaFBXamF1ZDg5ODdRcHVJUG1MUVJvUHh1Y0NsaFkwdVlsLWtqUGVSY2pGN0pQRktYbkHSAVBBVV95cUxPZnVjelFLZXg4Y0F0NmJvTnlwcTAxRjBVaWo4TllUT01tYUpwaEhaQWFxZWE0REVIYTJWVHpNNkxEbFBKTGlVWXYtYlpuYTF0Vg?oc=5",
+     "pubDate": "2026-10-12T15:00:00+08:00",
+     "src": "ETtoday財經雲",
+     "sectors": [],
+     "stocks": []
+    },
+    {
+     "title": "大立光法說談CPO引關注股價強攻漲停重返七千、友達遭波及走跌| 財經焦點",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4wYUdKZHR6THdSUUlBdW9qNGhMUTJBNzEtQzFxMEFPUGpXZzZzMFVWVF9pV0J4Vkg1R2syVUw0VktHYWtFd3FHdXVUeWE0Q1JlcWVMdkZzYTRxRGdo?oc=5",
+     "pubDate": "2026-10-12T15:00:00+08:00",
+     "src": "太報 TaiSounds",
+     "sectors": [
+      "CPO"
+     ],
+     "stocks": [
+      {
+       "code": "2409",
+       "name": "友達",
+       "pct": -5.76
+      }
+     ]
+    }
    ]
   }
  ],

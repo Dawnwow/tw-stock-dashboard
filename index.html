@@ -219,15 +219,49 @@ h2 .cnt{color:var(--muted);font-weight:500;font-size:.84rem}
 .scard .secchips .mini{font-size:.74rem;padding:1px 8px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--border);color:var(--muted)}
 .scard .secchips .mini.hot{color:var(--hot);border-color:var(--hot-border);background:var(--hot-bg)}
 
-/* 大事情報頁：第二波預留卡位 */
-.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.plancard{
-  background:var(--surface);border:1px dashed var(--border);border-radius:14px;
-  padding:14px 16px;display:flex;flex-direction:column;gap:6px;
+/* 大事情報頁：全球大事／公司大動靜／龍頭法說 */
+.us-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.uscard{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:10px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;
+  font-variant-numeric:tabular-nums;
 }
-.plancard .ptitle{font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:8px}
-.plancard .ptag{font-size:.7rem;padding:1px 7px;border-radius:999px;background:var(--chip-bg);color:var(--muted);border:1px solid var(--border)}
-.plancard p{color:var(--muted);font-size:.82rem;line-height:1.5}
+.uscard.up{border-color:var(--up-border);background:linear-gradient(180deg,var(--up-bg),var(--surface) 60%)}
+.uscard.down{border-color:var(--down-border);background:linear-gradient(180deg,var(--down-bg),var(--surface) 60%)}
+.uscard .u1{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.uscard .usym{font-weight:800;font-size:.92rem}
+.uscard .upct{font-weight:800;font-size:.9rem}
+.uscard .u2{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:.77rem;color:var(--muted)}
+.card-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+.glist{list-style:none;display:flex;flex-direction:column;gap:8px}
+.glist li{display:flex;align-items:flex-start;gap:8px;font-size:.9rem;line-height:1.45;padding-bottom:8px;border-bottom:1px dashed var(--border)}
+.glist li:last-child{padding-bottom:0;border-bottom:none}
+.glist .ndate{color:var(--muted);font-size:.76rem;flex:0 0 auto;padding-top:2px;font-variant-numeric:tabular-nums}
+.glist .gbody{flex:1 1 auto;display:flex;flex-direction:column;gap:4px}
+.glist .gtitle{color:var(--text);font-weight:600}
+.glist .gmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-bottom:12px}
+.bmcard{
+  background:var(--surface);border:1px solid var(--story-border);border-radius:14px;
+  padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;
+  background:linear-gradient(180deg,var(--story-bg),var(--surface) 70px);
+}
+.bmcard .bmhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bmcard .bmtitle{font-size:.9rem;font-weight:600;line-height:1.45}
+.leader-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
+.lcard{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;
+}
+.lcard .lhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lcard .lname{font-size:1.15rem;font-weight:800}
+.lcard .upcoming{
+  font-size:.82rem;font-weight:700;padding:6px 10px;border-radius:10px;
+  background:var(--hot-bg);color:var(--hot);border:1px solid var(--hot-border);
+}
 
 /* 摺疊區 */
 details{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:14px}
@@ -255,8 +289,9 @@ details .inner{padding:0 16px 14px;border-top:1px solid var(--border)}
 footer{margin-top:40px;color:var(--muted);font-size:.75rem;line-height:1.8}
 @media (max-width:520px){
   .wrap{padding:12px 12px 56px}
-  .hotgrid,.lugrid,.stockgrid,.plan-grid{grid-template-columns:1fr}
+  .hotgrid,.lugrid,.stockgrid,.bm-grid,.leader-grid{grid-template-columns:1fr}
   .nums4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .us-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -321,27 +356,32 @@ footer{margin-top:40px;color:var(--muted);font-size:.75rem;line-height:1.8}
 
   <!-- 分頁 2：大事情報 -->
   <div id="panel-intel" class="tabpanel" role="tabpanel">
-    <section>
-      <h2>第二波即將接進的情報模組</h2>
-      <p class="hint">方案 A 先上線「今日選股」核心流程，確認順手後接著把以下三塊資料源與自動排程接進本頁：</p>
-      <div class="plan-grid">
-        <div class="plancard">
-          <div class="ptitle">早盤全球大事 <span class="ptag">第二波</span></div>
-          <p>美股熱門焦點、國際大廠新產品／新訂單與漲價缺貨動向，每天開盤前 2 分鐘抓趨勢主線。</p>
-        </div>
-        <div class="plancard">
-          <div class="ptitle">公司大動靜（MOPS 重訊）<span class="ptag">第二波</span></div>
-          <p>自動掃描買地、擴廠、取得不動產、大額資本支出與重要簽約，有動靜才跳出卡片。</p>
-        </div>
-        <div class="plancard">
-          <div class="ptitle">龍頭法說會追蹤 <span class="ptag">第二波</span></div>
-          <p>台積電、大立光等龍頭法說會重點與點名供應鏈摘要，免翻長文直接抓受惠主詞。</p>
-        </div>
+    <section id="secGlobal">
+      <h2>早盤全球大事 × 國際風向球 <span class="cnt" id="globalCnt"></span></h2>
+      <p class="hint">先看美股 AI／半導體／光通訊風向球昨晚誰在衝（漲最多排最前），再掃近 3 天國際趨勢焦點新聞。</p>
+      <div class="us-strip" id="usStrip"></div>
+      <div class="card-box">
+        <ul class="glist" id="globalNewsList"></ul>
       </div>
     </section>
 
+    <section id="secBigMoves">
+      <h2>公司大動靜（買地・擴廠・取得不動產・大單）<span class="cnt" id="bmCnt"></span></h2>
+      <p class="hint">自動掃描上市櫃官方 MOPS 當日重大訊息（已排除單純租賃），搭配近 7 天擴廠／買地新聞補漏。</p>
+      <div class="bm-grid" id="bmMopsGrid"></div>
+      <div class="card-box" id="bmNewsBox" style="display:none">
+        <ul class="glist" id="bmNewsList"></ul>
+      </div>
+    </section>
+
+    <section id="secLeaders">
+      <h2>龍頭法說會追蹤（台積電・大立光）<span class="cnt" id="leaderCnt"></span></h2>
+      <p class="hint">監測 MOPS 最新法說會公告與近 90 天標題直指法說會的新聞，自動抓出點名的產業與台股供應鏈。</p>
+      <div class="leader-grid" id="leaderGrid"></div>
+    </section>
+
     <section>
-      <details id="ebcBox" open>
+      <details id="ebcBox">
         <summary>EBC 參照源（東森財經盤中字幕）<span class="cnt" id="ebcCnt"></span>
           <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
         </summary>
@@ -358,7 +398,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.75rem;line-height:1.8}
   </div>
 
   <footer>
-    資料來源：TWSE／TPEx 公開行情與注意處置 API、Yahoo Finance 歷史日收盤（5MA／60MA）、時報《熱門族群》（中時直連＋Google News RSS）、鉅亨網 API、Google News 標題主詞反查、EBC 盤中字幕。<br>
+    資料來源：TWSE／TPEx 公開行情、注意處置與 MOPS 重大訊息 OpenAPI、Yahoo Finance 歷史收盤與美股龍頭行情、時報《熱門族群》、鉅亨網台美股 API、Google News 精準反查、EBC 盤中字幕。<br>
     標記存在本機瀏覽器，不跨裝置同步。本頁為自動產生，僅供個人研究參考，非投資建議。
   </footer>
 </div>
@@ -592,6 +632,120 @@ renderHotGroups();
   }).join('') || '<div class="empty">今日沒有注意／處置股通過篩選條件</div>';
 })();
 
+/* ---- 大事情報：早盤全球大事 ---- */
+(function renderGlobal(){
+  const gi = DATA.global_intel || {};
+  const bells = gi.bellwethers || [];
+  const gnews = gi.news || [];
+  $('#globalCnt').textContent = `風向球 ${bells.length} 檔・焦點新聞 ${gnews.length} 則`;
+  $('#usStrip').innerHTML = bells.map(u => {
+    const cls = u.pct > 0 ? 'up' : (u.pct < 0 ? 'down' : '');
+    const pCls = u.pct > 0 ? 'pct-up' : (u.pct < 0 ? 'pct-down' : '');
+    return `
+      <a class="uscard ${cls}" href="https://finance.yahoo.com/quote/${esc(u.sym)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+        <div class="u1"><span class="usym">${esc(u.name)} <span style="color:var(--muted);font-weight:500;font-size:.76rem">${esc(u.sym)}</span></span><span class="upct ${pCls}">${fmtPct(u.pct)}</span></div>
+        <div class="u2"><span>${esc(u.theme)}</span><span>$${u.close}</span></div>
+      </a>`;
+  }).join('') || '<div class="empty">暫無美股風向球行情</div>';
+
+  $('#globalNewsList').innerHTML = gnews.map(n => `
+    <li>
+      <span class="ndate">${fmtShortDate(n.pubDate)}</span>
+      <div class="gbody">
+        <a class="gtitle" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>
+        <div class="gmeta">
+          <span class="badge sec">${esc(n.src || '國際')}</span>
+          ${(n.sectors || []).map(s => `<span class="badge sec ${hotSet.has(s)?'hot':''}">${esc(s)}</span>`).join('')}
+        </div>
+      </div>
+      <a class="altlink" href="${googleSearchUrl(n.title)}" target="_blank" rel="noopener">搜</a>
+    </li>`).join('') || '<li style="color:var(--muted)">近 3 天無符合趨勢關鍵字的國際焦點新聞</li>';
+})();
+
+/* ---- 大事情報：公司大動靜（MOPS＋近7天新聞） ---- */
+(function renderBigMoves(){
+  const bm = DATA.big_moves || {};
+  const mops = bm.mops || [];
+  const bnews = bm.news || [];
+  $('#bmCnt').textContent = `MOPS 重訊 ${mops.length} 筆（掃描 ${bm.mops_total_scanned || 0} 則）・近 7 天新聞 ${bnews.length} 則`;
+
+  $('#bmMopsGrid').innerHTML = mops.map(m => {
+    const pCls = m.pct > 0 ? 'pct-up' : (m.pct < 0 ? 'pct-down' : '');
+    return `
+      <article class="bmcard">
+        <div class="bmhead">
+          <a style="font-weight:800;font-size:1.02rem;font-variant-numeric:tabular-nums" href="https://tw.stock.yahoo.com/quote/${esc(m.code)}" target="_blank" rel="noopener">${esc(m.code)} ${esc(m.name)}</a>
+          <span style="color:var(--muted);font-size:.76rem">${esc(m.market)}｜${esc((m.date||'').slice(5))}</span>
+          ${m.pct != null ? `<span class="${pCls}" style="margin-left:auto;font-size:.88rem">${m.close} (${fmtPct(m.pct)})</span>` : ''}
+        </div>
+        <div class="bmtitle">${esc(m.title)}</div>
+        <div class="tagrow">
+          <span class="badge story">MOPS 重訊</span>
+          ${(m.tags || []).map(t => `<span class="badge story">${esc(t)}</span>`).join('')}
+          ${m.vol != null ? `<span style="color:var(--muted);font-size:.76rem;margin-left:auto">${fmtVolWan(m.vol)}</span>` : ''}
+          <a class="altlink" href="${esc(m.link)}" target="_blank" rel="noopener">查詳情</a>
+        </div>
+      </article>`;
+  }).join('') || '<div class="empty" style="margin-bottom:12px">今日上市櫃 MOPS 重訊無買地／擴廠／重大簽約公告</div>';
+
+  if (bnews.length){
+    $('#bmNewsBox').style.display = '';
+    $('#bmNewsList').innerHTML = bnews.map(n => `
+      <li>
+        <span class="ndate">${esc((n.date || '').slice(5))}</span>
+        <div class="gbody">
+          <a class="gtitle" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>
+          <div class="gmeta">
+            ${(n.tags || []).map(t => `<span class="badge story">${esc(t)}</span>`).join('')}
+            ${(n.stocks || []).map(s => {
+              const pCls = s.pct > 0 ? 'pct-up' : (s.pct < 0 ? 'pct-down' : '');
+              return `<a class="stklink" style="font-size:.74rem;padding:1px 7px" href="https://tw.stock.yahoo.com/quote/${esc(s.code)}" target="_blank" rel="noopener">${esc(s.code)} ${esc(s.name)} ${s.pct!=null?`<span class="${pCls}">${fmtPct(s.pct)}</span>`:''}</a>`;
+            }).join('')}
+            ${(n.sectors || []).map(sec => `<span class="badge sec ${hotSet.has(sec)?'hot':''}">${esc(sec)}</span>`).join('')}
+          </div>
+        </div>
+        <a class="altlink" href="${googleSearchUrl(n.title)}" target="_blank" rel="noopener">搜</a>
+      </li>`).join('');
+  }
+})();
+
+/* ---- 大事情報：龍頭法說會 ---- */
+(function renderLeaders(){
+  const leaders = DATA.leader_earnings || [];
+  const totalN = leaders.reduce((a, x) => a + (x.news || []).length, 0);
+  $('#leaderCnt').textContent = `追蹤 ${leaders.length} 家龍頭・近 90 天相關報導 ${totalN} 則`;
+  $('#leaderGrid').innerHTML = leaders.map(l => {
+    const pCls = l.pct > 0 ? 'pct-up' : (l.pct < 0 ? 'pct-down' : '');
+    const upHtml = l.upcoming
+      ? `<div class="upcoming">MOPS 法說預告（${esc(l.upcoming.date || '')}）：${esc(l.upcoming.title)}</div>` : '';
+    const stkHtml = (l.stocks && l.stocks.length)
+      ? `<div class="tagrow"><span style="color:var(--muted);font-size:.76rem">點名個股：</span>${l.stocks.map(s => `<a class="stklink" style="font-size:.75rem;padding:1px 7px" href="https://tw.stock.yahoo.com/quote/${esc(s.code)}" target="_blank" rel="noopener">${esc(s.code)} ${esc(s.name)} ${s.pct!=null?`<span class="${s.pct>0?'pct-up':'pct-down'}">${fmtPct(s.pct)}</span>`:''}</a>`).join('')}</div>` : '';
+    const secHtml = (l.sectors && l.sectors.length)
+      ? `<div class="tagrow"><span style="color:var(--muted);font-size:.76rem">點名產業：</span>${l.sectors.map(s => `<span class="badge sec ${hotSet.has(s)?'hot':''}">${esc(s)}</span>`).join('')}</div>` : '';
+    const newsHtml = (l.news && l.news.length)
+      ? `<ul class="nlist-mini">${l.news.map(n => `
+          <li>
+            <span class="ndate">${fmtShortDate(n.pubDate)}</span>
+            <a class="ntitle" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>
+            <a class="altlink" href="${googleSearchUrl(n.title)}" target="_blank" rel="noopener">搜</a>
+          </li>`).join('')}</ul>`
+      : '<div class="nonews">近 90 天查無標題直指法說會的新聞</div>';
+
+    return `
+      <article class="lcard">
+        <div class="lhead">
+          <a class="lname" href="https://tw.stock.yahoo.com/quote/${esc(l.code)}" target="_blank" rel="noopener">${esc(l.code)} ${esc(l.name)}</a>
+          ${l.close != null ? `<span style="font-weight:700;font-variant-numeric:tabular-nums">${l.close} <span class="${pCls}">${fmtPct(l.pct)}</span></span>` : ''}
+          ${l.vol != null ? `<span style="color:var(--muted);font-size:.78rem;margin-left:auto">${fmtVolWan(l.vol)}</span>` : ''}
+        </div>
+        ${upHtml}
+        ${secHtml}
+        ${stkHtml}
+        ${newsHtml}
+      </article>`;
+  }).join('');
+})();
+
 /* ---- 大事情報：EBC 與剔除 ---- */
 $('#ebcCnt').textContent = `${(DATA.ebc || []).length} 則`;
 $('#ebcList').innerHTML = (DATA.ebc || []).map(r => `
@@ -616,8 +770,10 @@ $('#dropList').innerHTML = (DATA.dropped || []).map(e => `
   </div>`).join('');
 
 /* ---- 分頁徽章數字 ---- */
+const bmTotal = ((DATA.big_moves || {}).mops || []).length + ((DATA.big_moves || {}).news || []).length;
+const giTotal = ((DATA.global_intel || {}).news || []).length;
 $('#tabPickCnt').textContent = `${(DATA.limit_up || []).length} 漲停・${(DATA.hot_groups || []).length} 族群`;
-$('#tabIntelCnt').textContent = `EBC ${(DATA.ebc || []).length} 則`;
+$('#tabIntelCnt').textContent = `全球 ${giTotal}・動靜 ${bmTotal}`;
 </script>
 </body>
 </html>

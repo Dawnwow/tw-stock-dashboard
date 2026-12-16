@@ -689,6 +689,279 @@ for e in picked:
     e['above_ma60'] = ma.get('above_ma60')
     e['trend_ok'] = ma.get('trend_ok')
 
+# ---------- 9. 第二波模組 A：早盤全球大事（美股風向球＋國際焦點新聞） ----------
+US_BELLWETHERS = [
+    ('NVDA', '輝達', 'AI晶片'),
+    ('TSM', '台積ADR', '晶圓代工'),
+    ('AVGO', '博通', 'ASIC/網通'),
+    ('MU', '美光', '記憶體/HBM'),
+    ('AMD', '超微', 'AI/CPU'),
+    ('TSLA', '特斯拉', '機器人/自駕'),
+    ('LITE', 'Lumentum', '矽光子/CPO'),
+    ('COHR', 'Coherent', '光通訊'),
+    ('AAPL', '蘋果', '消費電子'),
+    ('MSFT', '微軟', '雲端AI'),
+    ('GOOGL', 'Google', 'AI模型'),
+    ('META', 'Meta', 'AI算力'),
+]
+
+GLOBAL_KW = [
+    'AI', '輝達', 'NVIDIA', '台積電', '蘋果', 'Apple', '微軟', 'Google', '谷歌', 'Meta',
+    '亞馬遜', 'Amazon', '特斯拉', 'Tesla', 'OpenAI', '博通', '美光', '超微', 'AMD',
+    'Intel', '英特爾', 'SpaceX', '衛星', '光通訊', '矽光子', 'CPO', 'HBM', '記憶體',
+    '半導體', '晶片', '伺服器', '機器人', '訂單', '大單', '擴產', '漲價', '缺貨',
+    '關稅', '聯準會', 'Fed', '降息', '升息', '油價', '甲骨文', 'Oracle', '資料中心', '液冷', '散熱'
+]
+
+def fetch_us_quote(sym, zh_name, theme):
+    url = f'https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=5d&interval=1d'
+    try:
+        data = json.loads(fetch(url, timeout=10))
+        res = (data.get('chart') or {}).get('result') or []
+        if not res:
+            return None
+        raw_closes = (res[0].get('indicators') or {}).get('quote', [{}])[0].get('close') or []
+        closes = [c for c in raw_closes if c is not None and c > 0]
+        if len(closes) < 2:
+            return None
+        cur, prev = closes[-1], closes[-2]
+        pct = round((cur - prev) / prev * 100, 2)
+        return {'sym': sym, 'name': zh_name, 'theme': theme, 'close': round(cur, 2), 'pct': pct}
+    except Exception:
+        return None
+
+def fetch_global_news(days=3):
+    cutoff_ts = (NOW - timedelta(days=days)).timestamp()
+    items = []
+    try:
+        url = 'https://api.cnyes.com/media/api/v1/newslist/category/us_stock?limit=45&page=1'
+        data = json.loads(fetch(url, timeout=15))
+        rows = (data.get('items') or {}).get('data') or []
+        for r in rows:
+            ts = r.get('publishAt') or 0
+            if ts < cutoff_ts:
+                continue
+            title = html_lib.unescape((r.get('title') or '').strip())
+            summary = html_lib.unescape(re.sub(r'<[^>]+>', '', r.get('summary') or '')).strip()[:180]
+            blob = title + ' ' + summary
+            if not any(kw.lower() in blob.lower() for kw in GLOBAL_KW):
+                continue
+            dt = datetime.fromtimestamp(ts, tz=TPE)
+            items.append({
+                'title': title,
+                'link': f"https://news.cnyes.com/news/id/{r.get('newsId')}",
+                'pubDate': dt.isoformat(),
+                'src': '鉅亨美股',
+                'sectors': sorted(set(find_sectors(blob))),
+            })
+    except Exception as e:
+        print('鉅亨美股新聞抓取失敗:', e)
+    return items[:12]
+
+us_bellwethers = []
+with ThreadPoolExecutor(max_workers=8) as ex:
+    futs = [ex.submit(fetch_us_quote, sym, nm, th) for sym, nm, th in US_BELLWETHERS]
+    for f in as_completed(futs):
+        r = f.result()
+        if r:
+            us_bellwethers.append(r)
+us_bellwethers.sort(key=lambda x: -(x['pct']))
+global_news = fetch_global_news(days=3)
+print(f'早盤全球大事: 美股風向球 {len(us_bellwethers)} 檔｜焦點新聞 {len(global_news)} 則')
+
+# ---------- 10. 第二波模組 B：公司大動靜（MOPS 重訊＋近 7 天買地／擴廠新聞） ----------
+BIG_MOVE_KW = [
+    '取得不動產', '購買土地', '買地', '購地', '擴廠', '建廠', '新建廠房', '廠房工程',
+    '資本支出', '重大契約', '簽訂契約', '策略聯盟', '合作協議', '併購', '轉型', '新廠'
+]
+BIG_MOVE_EXCLUDE = ('使用權資產', '租賃', '續租', '承租', '展延租期', '解除租約')
+
+mops_all = []
+try:
+    for row in json.loads(fetch('https://openapi.twse.com.tw/v1/opendata/t187ap04_L', timeout=15)):
+        mops_all.append({
+            'code': (row.get('公司代號') or '').strip(),
+            'name': (row.get('公司名稱') or '').strip(),
+            'market': '上市',
+            'date': roc_to_iso(row.get('發言日期')) or today_iso,
+            'event_date': roc_to_iso(row.get('事實發生日')),
+            'title': re.sub(r'\s+', ' ', (row.get('主旨 ') or row.get('主旨') or '').strip()),
+            'desc': re.sub(r'\s+', ' ', (row.get('說明') or '').strip()),
+        })
+except Exception as e:
+    print('MOPS 上市重訊抓取失敗:', e)
+
+try:
+    for row in json.loads(fetch('https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O', timeout=15)):
+        mops_all.append({
+            'code': (row.get('SecuritiesCompanyCode') or '').strip(),
+            'name': (row.get('CompanyName') or '').strip(),
+            'market': '上櫃',
+            'date': roc_to_iso(row.get('發言日期')) or today_iso,
+            'event_date': roc_to_iso(row.get('事實發生日')),
+            'title': re.sub(r'\s+', ' ', (row.get('主旨') or row.get('主旨 ') or '').strip()),
+            'desc': re.sub(r'\s+', ' ', (row.get('說明') or '').strip()),
+        })
+except Exception as e:
+    print('MOPS 上櫃重訊抓取失敗:', e)
+
+big_moves_mops = []
+seen_mops = set()
+for m in mops_all:
+    blob = m['title'] + ' ' + m['desc'][:250]
+    tags = [kw for kw in BIG_MOVE_KW if kw in blob]
+    if not tags:
+        continue
+    # 排除單純辦公室／廠房續租（除非同時提到購買土地／建廠／擴廠）
+    if any(ex_kw in m['title'] for ex_kw in BIG_MOVE_EXCLUDE) and not any(k in blob for k in ('購買土地', '買地', '購地', '建廠', '擴廠')):
+        continue
+    key = (m['code'], norm_key(m['title'][:25]))
+    if key in seen_mops:
+        continue
+    seen_mops.add(key)
+    q = quotes.get(m['code'], {})
+    big_moves_mops.append({
+        'kind': 'MOPS',
+        'code': m['code'],
+        'name': m['name'] or q.get('name', ''),
+        'market': m['market'],
+        'date': m['date'],
+        'title': m['title'],
+        'tags': tags[:4],
+        'close': q.get('close'),
+        'pct': q.get('pct'),
+        'vol': q.get('vol'),
+        'link': f"https://www.google.com/search?q={quote(m['code'] + ' ' + m['name'] + ' ' + m['title'][:20])}",
+        'src': 'MOPS 重訊',
+    })
+
+big_moves_news = []
+try:
+    q_bm = '("買地" OR "購地" OR "取得不動產" OR "擴廠" OR "建廠") ("台股" OR "上市" OR "上櫃" OR "億元" OR "重訊") when:7d'
+    raw_bm = fetch(f'https://news.google.com/rss/search?q={quote(q_bm)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant', timeout=15)
+    seen_bm_news = set()
+    for item in ET.fromstring(raw_bm).iter('item'):
+        source = (item.findtext('source') or '').strip()
+        raw_title = html_lib.unescape(item.findtext('title') or '')
+        if source in ('CMoney', '591新聞', '好房網News', '住展房屋網') or any(
+            bad in raw_title for bad in ('房市', '房價', '預售屋', '房貸', '購屋', '股市爆料同學會', '重劃區', '建案', '建商')
+        ):
+            continue
+        title = clean_title(raw_title, source)
+        desc = html_lib.unescape(re.sub(r'<[^>]+>', '', item.findtext('description') or '')).strip()[:180]
+        blob = title + ' ' + desc
+        stks = find_stocks(blob)
+        secs = sorted(set(find_sectors(blob)))
+        tags = [kw for kw in BIG_MOVE_KW if kw in blob]
+        if not (stks or secs) or not tags:
+            continue
+        nk = norm_key(title)
+        if nk in seen_bm_news:
+            continue
+        seen_bm_news.add(nk)
+        try:
+            dt = parsedate_to_datetime((item.findtext('pubDate') or '').strip())
+            dt = dt.replace(tzinfo=TPE) if dt.tzinfo is None else dt.astimezone(TPE)
+        except Exception:
+            dt = NOW
+        big_moves_news.append({
+            'kind': 'NEWS',
+            'date': dt.strftime('%Y-%m-%d'),
+            'pubDate': dt.isoformat(),
+            'title': title,
+            'tags': tags[:4],
+            'stocks': [{'code': c, 'name': quotes.get(c, {}).get('name', ''), 'pct': quotes.get(c, {}).get('pct')} for c in stks[:4]],
+            'sectors': secs[:3],
+            'link': (item.findtext('link') or '').strip(),
+            'src': source or '財經新聞',
+        })
+except Exception as e:
+    print('公司大動靜新聞抓取失敗:', e)
+
+big_moves_news.sort(key=lambda x: x.get('pubDate', ''), reverse=True)
+big_moves = {
+    'mops': big_moves_mops[:10],
+    'news': big_moves_news[:8],
+    'mops_total_scanned': len(mops_all),
+}
+print(f"公司大動靜: MOPS 命中 {len(big_moves['mops'])} 則（掃描 {len(mops_all)} 則）｜近 7 天新聞 {len(big_moves['news'])} 則")
+
+# ---------- 11. 第二波模組 C：龍頭法說會追蹤（台積電 2330、大立光 3008） ----------
+LEADERS = [
+    ('2330', '台積電'),
+    ('3008', '大立光'),
+]
+
+def fetch_leader_earnings(code, name):
+    # 1. 檢查 MOPS 有無即將召開法說會公告
+    upcoming = None
+    for m in mops_all:
+        if m['code'] == code and '法人說明會' in m['title']:
+            upcoming = {'date': m.get('event_date') or m.get('date'), 'title': m['title']}
+            break
+    # 2. 抓標題同時含公司名＋「法說」的近 90 天新聞（涵蓋最新一季法說會；若 intitle 空回則降級一般查詢）
+    items = []
+    seen_l = set()
+    queries = [f'intitle:"{name}" intitle:"法說" when:90d', f'"{name}" "法說會" when:90d']
+    for q_l in queries:
+        if items:
+            break
+        try:
+            raw_l = fetch(f'https://news.google.com/rss/search?q={quote(q_l)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant', timeout=15)
+            for item in ET.fromstring(raw_l).iter('item'):
+                source = (item.findtext('source') or '').strip()
+                raw_title = html_lib.unescape(item.findtext('title') or '')
+                if source in ('CMoney',) or any(bad in raw_title for bad in ('股市爆料同學會', '歡迎訂閱', '討論牆')):
+                    continue
+                title = clean_title(raw_title, source)
+                if not re.search(rf'{re.escape(name)}.{{0,4}}法說', title):
+                    continue
+                nk = norm_key(title)
+                if nk in seen_l:
+                    continue
+                seen_l.add(nk)
+                desc = html_lib.unescape(re.sub(r'<[^>]+>', '', item.findtext('description') or '')).strip()[:200]
+                blob = title + ' ' + desc
+                try:
+                    dt = parsedate_to_datetime((item.findtext('pubDate') or '').strip())
+                    dt = dt.replace(tzinfo=TPE) if dt.tzinfo is None else dt.astimezone(TPE)
+                except Exception:
+                    dt = NOW
+                mentioned_codes = [c for c in find_stocks(blob) if c != code]
+                items.append({
+                    'title': title,
+                    'link': (item.findtext('link') or '').strip(),
+                    'pubDate': dt.isoformat(),
+                    'src': source or '財經新聞',
+                    'sectors': sorted(set(find_sectors(blob))),
+                    'stocks': [{'code': c, 'name': quotes.get(c, {}).get('name', ''), 'pct': quotes.get(c, {}).get('pct')} for c in mentioned_codes[:5]],
+                })
+        except Exception as e:
+            print(f'{name} 法說會新聞抓取失敗:', e)
+
+    items.sort(key=lambda x: x['pubDate'], reverse=True)
+    items = items[:5]
+    all_secs = sorted({s for it in items for s in it['sectors']})
+    seen_st = {}
+    for it in items:
+        for st in it['stocks']:
+            seen_st.setdefault(st['code'], st)
+    q = quotes.get(code, {})
+    return {
+        'code': code,
+        'name': name,
+        'close': q.get('close'),
+        'pct': q.get('pct'),
+        'vol': q.get('vol'),
+        'upcoming': upcoming,
+        'sectors': all_secs,
+        'stocks': list(seen_st.values())[:8],
+        'news': items,
+    }
+
+leader_earnings = [fetch_leader_earnings(c, nm) for c, nm in LEADERS]
+print('龍頭法說會:', ', '.join(f"{x['name']}({len(x['news'])}則)" for x in leader_earnings))
+
 for n in news:
     n.pop('_dt', None)
     n.pop('q', None)
@@ -703,6 +976,12 @@ OUT = {
     'hot_groups': hot_groups,
     'sectors': sectors_out,
     'news': news[:200],
+    'global_intel': {
+        'bellwethers': us_bellwethers,
+        'news': global_news,
+    },
+    'big_moves': big_moves,
+    'leader_earnings': leader_earnings,
     'ebc': [
         {
             'ts': r.get('ts'),
