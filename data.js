@@ -1,31 +1,245 @@
 const DATA = {
- "generated_at": "2026-12-31 18:30",
- "quote_date": "上市 12-30・上櫃 12-31",
+ "generated_at": "2027-01-01 08:00",
+ "quote_date": "2026-12-31",
  "weather": {
   "top_n": 100,
   "up": 50,
-  "down": 48,
-  "flat": 2,
+  "down": 47,
+  "flat": 3,
   "level": "stop",
   "label": "盤差防守",
   "desc": "成值前 100 檔未達 60 檔上漲，建議防守降水位、減少開新倉。",
   "inverse_etf_up": [],
-  "limit_up_all": 48,
-  "limit_up_vol": 2,
-  "quote_date": "上市 12-30・上櫃 12-31",
-  "mixed_dates": true
+  "limit_up_all": 55,
+  "limit_up_vol": 8,
+  "quote_date": "2026-12-31",
+  "mixed_dates": false
  },
  "limit_up": [
+  {
+   "code": "6112",
+   "name": "邁達特",
+   "market": "上市",
+   "close": 53.7,
+   "pct": 9.82,
+   "vol": 13845,
+   "val_yi": 7.35,
+   "ma5": 47.36,
+   "dist_ma5_pct": 11.8,
+   "ma60": 48.13,
+   "ma60_up": true,
+   "above_ma60": true,
+   "trend_ok": true,
+   "watch_kinds": [],
+   "story_tags": [
+    "漲價"
+   ],
+   "sectors": [],
+   "in_ebc": false,
+   "news": [
+    {
+     "title": "【10:17 即時新聞】邁達特(6112) 亮燈漲停，AI雲端算力題材帶動買氣",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNkhkMUhCYjFnNWRIX0FWN3drVE9odS1OWWxWcmxtUDl6VkpzS0R3Z2NUNW1tRGhMUFVkaWRxTVJFVUUtV2ZyckxQSmFSQTlaTmdZb3dwTE9CR0tzVm0yRWkzT1pQRERWRFRSMlNweGJDMTgzQU1qb1N5V1hYbzR6ckN3ZHlDX2RIa1VoSXZB?oc=5",
+     "pubDate": "2026-12-31T10:17:23+08:00",
+     "src": "CMoney投資網誌"
+    },
+    {
+     "title": "《外資買超17-6》邁達特(842)、健鼎(828)、瑞昱(823)",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdlBFamx4WnpQdm9DUk1NcTV2LXN2ay1wLXVzSkhmQU42ZWdjaWVHZ3RxM3VsN0dmWmdaNkdXRkRZeFNhN19UZmlXRVltdjBBVWFWenlFZ2JlSUlodzhCVy0wcTN5cFYycVlwYUJHNW5IZXF2TDBoYnV2NmRBNWxjZFVSN3BoREQ5?oc=5",
+     "pubDate": "2026-12-31T07:37:00+08:00",
+     "src": "富聯網"
+    },
+    {
+     "title": "亞馬遜算力漲價 伊雲谷、零壹、邁達特迎商機",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01Y19KSVNoaUdkdllUUlRueF9JWXlqNEp5NWptZTlWb3ZsQk9BcnpxWldoY2J0cEdDcnhMWE4wVl9xMmZPLWJMZDNtY3U5aUlfNXZtQjQ4bzJEd9IBX0FVX3lxTFBMUk82LXFUQVFIaG1FWVVyNF9XNkl2LVpySFEtWWx1ejdjZkMzaUhqWjZGd3BxZURIV2VKbjBhTWZ0WnVjMHVDanl1VWhoT09pWW9FemdnS2plWGFBeVow?oc=5",
+     "pubDate": "2026-12-30T16:00:00+08:00",
+     "src": "經濟日報"
+    }
+   ]
+  },
+  {
+   "code": "3022",
+   "name": "威強電",
+   "market": "上市",
+   "close": 111.0,
+   "pct": 9.9,
+   "vol": 11271,
+   "val_yi": 12.31,
+   "ma5": 100.6,
+   "dist_ma5_pct": 9.4,
+   "ma60": 82.07,
+   "ma60_up": true,
+   "above_ma60": true,
+   "trend_ok": true,
+   "watch_kinds": [],
+   "story_tags": [
+    "認證",
+    "布局"
+   ],
+   "sectors": [
+    "機器人",
+    "資安"
+   ],
+   "in_ebc": true,
+   "news": [
+    {
+     "title": "《自營商買超36-36》文 曄(13)、威強電(11)、友 達(27)",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWXltUE5HYnh3dTFucEtiNlRxSVBCVUFrQTlQcGU4V2ktNVJPVm05aWxtY1Bxd1huZjI0RHpaTkFhVGFUajVpOEZxVnFFWkl2YkJPdU9ZQV96VDdlb1pNOTFraUhTQTFWamItbjRYcDY2V0lGTGg2d2dMenBvV0xuai1vREZMNlRH?oc=5",
+     "pubDate": "2026-12-31T16:39:00+08:00",
+     "src": "富聯網"
+    },
+    {
+     "title": "威強電布局400G防火牆，機器人明年拚送樣",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOX1pBSDM2clhzVEJBRzhkamh5ODNGU2xxTzNvclhmd1lKLVcxZVQ2ZVJrWmp6Ni1ibXN0NU9xQjBXVVllWVlMRXZVWW42elBBVGZjdEwwRlBkOXhrYmVHT0s5VkpfbkF3c0pDYWVlZldjSHJHdUNQWXBJNUpVT19kdkdrRG5LdlRMd3pzc3c4NXF1X21CZjVCZExJb0o?oc=5",
+     "pubDate": "2026-12-31T11:51:18+08:00",
+     "src": "台視全球資訊網"
+    },
+    {
+     "title": "歐盟資安新規倒數計時 威強電取得IEC 62443-4-1認證、股價攻漲停",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5MbGp4OHRnUWlrMmpGSHc1ZjZDMTZ3OVhxeUtDYUJwS1RpM2ZUdnY2M0x4TjZSd09rTTlzeFRMb3hFc0pGTHFqODFjRHUwRmFXcHI0TTllb3Q4UmNWNzhUVEQ0SkJaME9lQzlrRVRleW03N2pKNjF2ZXpB?oc=5",
+     "pubDate": "2026-12-31T10:55:00+08:00",
+     "src": "BigGo 財經"
+    }
+   ]
+  },
+  {
+   "code": "4540",
+   "name": "全球傳動",
+   "market": "上市",
+   "close": 81.1,
+   "pct": 9.89,
+   "vol": 31825,
+   "val_yi": 25.25,
+   "ma5": 74.0,
+   "dist_ma5_pct": 8.8,
+   "ma60": 55.77,
+   "ma60_up": true,
+   "above_ma60": true,
+   "trend_ok": true,
+   "watch_kinds": [],
+   "story_tags": [],
+   "sectors": [
+    "機器人",
+    "證券",
+    "資安"
+   ],
+   "in_ebc": true,
+   "news": [
+    {
+     "title": "今日漲停股｜資安與機器人雙主軸，全球傳動、和大、敦陽科領軍亮燈1231｜豐雲學堂2026 年 12 月",
+     "link": "https://news.google.com/rss/articles/CBMi0gNBVV95cUxQZkxDUWFoSWdiVHBGVkN2WmRTZ1NjcjNQdUFHUWpkb1NlZGYzX21ZUFNXT3FxbUxZM0h0VWxfbXg2WkRaak42NzdYX0tmbVdWR0l0MUhGekozbjRWU3dxclNZbm5VOHd4Z3RCWUZkakJCd1NoOEloU0ExaTRoT2tIMXVTY1JFT3RiR1YtZGdVaUFOY25NSi1oeGFfUjFHb19PWXMya1hWa29GWkZmNjNnLWVoaG9FMXFMM3F1bEI0QU1aUmlJTVRRcmpMSDNOSk1hMjZSMFBLb19YUmY3WmJXcURfM3ZiTklVeDFMVS1tSjR4a1EtYUEzYUpCcWE5cTlxYnFkcXZyRXMxT2w0SzJnZGJGNnJzQW4wMlgyZzQwdVB5cVdoVFVVZ1dJMHBkVmk3cHlMcjBuaEM4QWd3bXplWjdQMFZMR3VKbm01X2pRYXRISWMydEJtV0RZQ3VVajZVNmZKMjE2aTRqYkwxNTBBTVdBRFM1N2ZodG9xRVpBUTFPR2IydTdVWmI0WkxHV2lCV19naDJ4UE9jUkVlRUl1Z05mTDFDZ1I5WXF0bmtyX09RUl9iR2Z1RTF3bUU5MDhKQ19nWDg3X0RuaVJlTXF1Q013?oc=5",
+     "pubDate": "2027-01-01T04:28:26+08:00",
+     "src": "永豐金證券"
+    },
+    {
+     "title": "熱門股－全球傳動 機器人題材旺",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oWTRZTDVudjVYc3BEWFlWTlFyMzE1Rm9vbENCMEFhNjhtNWJKNmVCYThrd1RON2U2SU9mdk90Y2hYcDF1bkxFd0ZnUFBBdHg5ZVVjR0VsenZhWWNnYlhhOExrYzFFeHBNM2ln?oc=5",
+     "pubDate": "2027-01-01T04:10:00+08:00",
+     "src": "中時新聞網"
+    },
+    {
+     "title": "【台股盤後】全球傳動亮燈漲停，加權收跌240點-CMoney研究員發文",
+     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQcVJqSGxURkdGYU1xMkkyaWVmRF9iTUdObUVyRTlEa1d3RDVSazZRYTZpUGYwWlhDOEsxQXJuWjBpMnhYeloyQnhnUmVLWEtkMkxZQ05WRnhHU3NTMGhvUFQ2UHVPS3Q2Z1Q2WEx3S0M1bmljTjRoSEt5QkFsQUw3YmxvaEFuNHVZUUE?oc=5",
+     "pubDate": "2026-12-31T17:00:08+08:00",
+     "src": "CMoney投資網誌"
+    }
+   ]
+  },
+  {
+   "code": "1536",
+   "name": "和大",
+   "market": "上市",
+   "close": 51.3,
+   "pct": 9.97,
+   "vol": 22213,
+   "val_yi": 11.21,
+   "ma5": 46.74,
+   "dist_ma5_pct": 8.9,
+   "ma60": 39.24,
+   "ma60_up": true,
+   "above_ma60": true,
+   "trend_ok": true,
+   "watch_kinds": [
+    "注意"
+   ],
+   "story_tags": [],
+   "sectors": [
+    "機器人",
+    "證券"
+   ],
+   "in_ebc": true,
+   "news": [
+    {
+     "title": "熱門股－和大 買盤追捧股價上揚",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBoaVhQR000UHpadzRGQThlX2tYTzFhY0xMdHZWcEVpWFAyM3pSajRiM0J6V2d5WXhLMk1SUnVUMEs1b2hlaENXenNXSWRfNHFpX2hYTWhmZ1Fpa0RpRVpzc2Jlb2NLTkp3U2Nn?oc=5",
+     "pubDate": "2027-01-01T04:10:00+08:00",
+     "src": "中時新聞網"
+    },
+    {
+     "title": "12／31台股雷達｜台股封關智邦、和大、全球傳動強勢亮燈漲停",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0zdS0tX1Yyc0F5OEg3dlhkU282elc5Wmw5Qk5TcDIwREpXYzlTVW43NkdvOVRqRENTNjEtSW93SE41aUttOXdselg0azJreWtoTWNKcFY2M1ExU0FPdkd3?oc=5",
+     "pubDate": "2026-12-31T19:21:00+08:00",
+     "src": "工商時報"
+    },
+    {
+     "title": "【即時新聞】中國管制機器人出口帶動題材發酵，和大(1536)爆量逾2萬張強攻漲停！",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOUGRESkQ2TXhERDhNeWtORWd0TjJUSjY4WmM4ekpjRlloQlYxM2RMMUY2RERFWUhoZ19oLTNBSGJuWDJPMWt6YWNrNjV4dmJGaU96dUpSUV95cm4zcDBhMF9xYmREcF9ZeDktbDBZUUNIeWNFTkRtVG1rNHF0SnFTVlQzd2ZRMXdPeUxBbFAzTEs?oc=5",
+     "pubDate": "2026-12-31T17:43:17+08:00",
+     "src": "CMoney投資網誌"
+    }
+   ]
+  },
+  {
+   "code": "2480",
+   "name": "敦陽科",
+   "market": "上市",
+   "close": 255.5,
+   "pct": 9.89,
+   "vol": 16472,
+   "val_yi": 40.37,
+   "ma5": 220.7,
+   "dist_ma5_pct": 13.6,
+   "ma60": 186.59,
+   "ma60_up": true,
+   "above_ma60": true,
+   "trend_ok": true,
+   "watch_kinds": [],
+   "story_tags": [],
+   "sectors": [
+    "資安"
+   ],
+   "in_ebc": false,
+   "news": [
+    {
+     "title": "【即時新聞】敦陽科受惠美國後量子遷移政策！資安買盤湧入，強勢攻上漲停價255.5元",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxObjIxR3dHWnRaUzRQUzg3cm5EMFdsZzlBaW80anB4WVhWdzhPNE93SlNlTzM4VmdrT3pVS3pNUnVEem9KaDUwLU9iaEVQMmh1ajhXRW55WXUtWEVVQnJZdGdjQlNBeDhIQXpscmdTTlloTWVDd2dWODhNcG55LWZGSWZ6X0xEcmk5V2poMW1GS2s?oc=5",
+     "pubDate": "2026-12-31T16:48:53+08:00",
+     "src": "CMoney投資網誌"
+    },
+    {
+     "title": "【10:33 即時新聞】敦陽科(2480) 股價續強逼近高檔 聚焦資安與AI系統整合需求",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNelcxRjE1ZGZmV1h2bUs4Q1VJdXZnRjdwWUFCa3ZpeXRnUVBFcEo4cmRkUXlBQ2RSRXFHWkNmWmt4UEFXWVgybW9tZ2F1SE5CYnM1Q2pmMUJOT2ticTFrMTZsRGFmUzRsT0dsZS1RWGxiWW0zRXpIMUxubGxZUGF0T25MVlc1UldkWkJJbFZR?oc=5",
+     "pubDate": "2026-12-31T10:34:05+08:00",
+     "src": "CMoney投資網誌"
+    },
+    {
+     "title": "敦陽科 | 2480.TW 股價走勢與即時報價",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5vVXdaMmlsQ2xvMjl0cmdrTm1SSTZZa1hKXzJXTGh6SmtqRnFYNWl2X1htYTMxQzhsMUJSd0k2SFAwR0lGN1RnTU1OQVFqTGQ3cmxJcA?oc=5",
+     "pubDate": "2026-12-31T01:06:17+08:00",
+     "src": "BigGo 財經"
+    }
+   ]
+  },
   {
    "code": "2471",
    "name": "資通",
    "market": "上市",
-   "close": 100.5,
-   "pct": 9.48,
-   "vol": 20870,
-   "val_yi": 20.59,
+   "close": 110.5,
+   "pct": 9.95,
+   "vol": 13057,
+   "val_yi": 14.14,
    "ma5": 96.4,
-   "dist_ma5_pct": 4.1,
+   "dist_ma5_pct": 12.8,
    "ma60": 68.22,
    "ma60_up": true,
    "above_ma60": true,
@@ -58,6 +272,47 @@ const DATA = {
    ]
   },
   {
+   "code": "3596",
+   "name": "智易",
+   "market": "上市",
+   "close": 226.0,
+   "pct": 9.98,
+   "vol": 11155,
+   "val_yi": 24.58,
+   "ma5": 212.8,
+   "dist_ma5_pct": 5.8,
+   "ma60": 152.85,
+   "ma60_up": true,
+   "above_ma60": true,
+   "trend_ok": true,
+   "watch_kinds": [],
+   "story_tags": [],
+   "sectors": [
+    "網通"
+   ],
+   "in_ebc": true,
+   "news": [
+    {
+     "title": "AI網通盤中雙雄亮燈！智邦、智易搶攻封關行情",
+     "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9kSi1WNmUxU0dCTnBjdTRlbFpXR0JoSTAxZW1Td0lZMkJLb2hPLVBtR1Q3cm5jRUhucm05dWp6UklNN2JCRXNSUHNFcGU?oc=5",
+     "pubDate": "2026-12-31T12:26:17+08:00",
+     "src": "聚財網"
+    },
+    {
+     "title": "【10:00 即時新聞】智易(3596)亮燈漲停，法人買盤延續成焦點",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQWURhbjJNbDZHMjVpeFpaYVZndy0xRjFzeUJ5OXlGR0twR2I0UV90OHhPSjMxalZ4czNGNVl5MHBPQ3dUVTFLYzliTmxOWFN6eGRUQklrMF9YYkV2dk54ZENUeWw1cG1ndjB0Wm5rUGlOelBpMWdhSUcxXzlQLVRud3hNVU9qeUdvV0ZoRk1B?oc=5",
+     "pubDate": "2026-12-31T10:00:40+08:00",
+     "src": "CMoney投資網誌"
+    },
+    {
+     "title": "盤中速報 - 智易(3596)股價拉至漲停，漲停價226.0元，成交5,735張",
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0wcjlUMmFxOHNfOEMwanhraTBnLWtYcTBkbGhLeVFWMFBLM1RNblZQdWpETGhSNUlfYmNwMFU3M1hOd2hoTG5RY1REMlFLUE9jTE5hVE1Nd0pMeWVmSVFCbzY0Rk8?oc=5",
+     "pubDate": "2026-12-31T09:54:16+08:00",
+     "src": "TradingView"
+    }
+   ]
+  },
+  {
    "code": "8099",
    "name": "大世科",
    "market": "上櫃",
@@ -81,6 +336,12 @@ const DATA = {
    "in_ebc": true,
    "news": [
     {
+     "title": "【最新消息】Google資安題材延燒，大世科、精誠、宏碁資訊創高-起漲K線",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVVpqcC1tNXFNb1ZjOVp6NDZ4UUVveTFGS3hJZ0FiUjBjWDl2d2dhaktvdm8xekp4WF9CZEZNclRJX0FkYUI0dzJtUlZzYXBVdTlGQ2NaMDFKaF9QdUNoSFdUdU5hcjhja09aOFpOT2o4SzlMUnhySENMdF9yd2QyZzVNNFg?oc=5",
+     "pubDate": "2026-12-31T19:27:30+08:00",
+     "src": "CMoney投資網誌"
+    },
+    {
      "title": "莫比綠數據攜大世科、冠西電搶攻北美 首期訂單規劃8.26億美元",
      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1yMjV3RVlzdk1aOGtUNWlKaDJoZTdiQ0h5alhTVTNpQTJlOG9BQXRYaEtXNkFTVWxuaG5kUkJMQlpqbHdqTFBwQktqNzBRU1h2Mm5RVEVYaTZMN0hyOEV3SWJZbkNBMzFVMG05UkZCNzVOX0FEeWNpdVI4MA?oc=5",
      "pubDate": "2026-12-31T16:23:38+08:00",
@@ -90,12 +351,6 @@ const DATA = {
      "title": "【11:13 即時新聞】大世科(8099)勁揚逾7% 資安題材持續成盤中焦點",
      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxONEZOSWRKa054QXFKOEpmclgzZXRCOVdudFM4RDl2N1FnSlNOTU5FWUpTaF9FcEY2MndsenB0Z2drSlBRTzlUMkFtbHkxVjVZS1RZcGZOUmVrbnFqNjZmWnVMOHUzZWc3LVZ4OEYxTzhxLVg3bnl3Wk1SalZCS25OZFRwRXZ1ZTQ1NEZ2UlNn?oc=5",
      "pubDate": "2026-12-31T11:14:10+08:00",
-     "src": "CMoney投資網誌"
-    },
-    {
-     "title": "【12:25 即時新聞】大世科(8099) 股價走強，資安與資訊服務題材續受青睞",
-     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNmNHRGNySW9GZFR1SEhJR05YNU9pQUltTkdVam1DZ2F1Q3pZUUVCcEtKdzAyNEd2bjROOHhhVEs2RnFxeExsUUttX2JFb29qRW1GOUdsWlF3NnM0Q1pvUjBSekRnRDZKY0hlRHBWVkNlenZxNWpvZGlobGxKS0hzOURYeVBXTVN4SWVWRTNR?oc=5",
-     "pubDate": "2026-12-30T12:25:25+08:00",
      "src": "CMoney投資網誌"
     }
    ]
@@ -118,9 +373,9 @@ const DATA = {
     {
      "code": "3037",
      "name": "欣興",
-     "close": 631.0,
-     "pct": 3.78,
-     "vol": 42998,
+     "close": 627.0,
+     "pct": -0.63,
+     "vol": 31285,
      "watch": []
     }
    ],
@@ -132,14 +387,14 @@ const DATA = {
      "src": "富聯網"
     },
     {
-     "title": "《熱門族群》玻纖布、PCB全面反攻載板三雄強攻漲停",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4zVzlJSWFCOFBmMUtNTGp2YmZTaW5NcmVKMmQwVUNJN0ZlWlBxMHJaSS1qY3FjRWQ0M0tGU3czNHJxZDBmWEdOS19rV3ZhZGhkNlRtcHZfQlRJVnhpRFBWX1lNOEVnTHRXM2c?oc=5",
-     "pubDate": "2026-12-29T11:06:51+08:00",
-     "src": "旺得富理財網"
+     "title": "《熱門族群》玻纖布、PCB全面反攻 載板三雄強攻漲停",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPclR4RVd5WlJmajVTMlVYaDF5VHdydnFCRXJ1TVFFdVhkblQ5QUU2dFF2aDU4c0h3aGRlalZuT0ZVb2x4SENwN3RhUGduMHpsREdYaDRXTXNVSEMtdzFET3VHWjFPZFJXR3BIRWFSWVlwRlB3bVU1emxQckhpZjIwYVR2S3Qxbnlh?oc=5",
+     "pubDate": "2026-12-29T10:57:00+08:00",
+     "src": "富聯網"
     },
     {
      "title": "《熱門族群》欣興領跌、載板四雄全翻黑！日龍頭擴產不及轉單利多落空",
-     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWFhPMlp5WVVObVZzVEJjRGU0NXcyYjUxemhRNW4wX0duWGg2R3ljaExFdTZCMjZfUVBqZlRmbE5wQzFzdXlTNTJyaldBdVNBOWZudlNtcGRZRnFVUm5HdUFqZmZObzhvOUtGM0Q0WmMxSnJkcjNWc0hXTFFRdndWZ1hqb1QzXzl0?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTWI5SG92SzRmTnFNOFZvV0ZQUVk1STF1aDNod3RSLWxxaWVtM3J4OTFtTGRFc1gzWGRUYWNqTTZKMUdvZjdyc2dPVUhucWhpVldVSjhseWVVcnNIQmp5ZG13a3ctSFBHWk92RGs0a1FoVmJzcXdNRkpucUNWTU91N0ZLMlJWd0VQ?oc=5",
      "pubDate": "2026-12-28T12:51:00+08:00",
      "src": "富聯網"
     }
@@ -167,22 +422,22 @@ const DATA = {
      ]
     },
     {
+     "code": "3450",
+     "name": "聯鈞",
+     "close": 287.5,
+     "pct": 4.74,
+     "vol": 7473,
+     "watch": [
+      "注意"
+     ]
+    },
+    {
      "code": "3163",
      "name": "波若威",
      "close": 404.5,
      "pct": 3.59,
      "vol": 14287,
      "watch": []
-    },
-    {
-     "code": "3450",
-     "name": "聯鈞",
-     "close": 274.5,
-     "pct": 0.55,
-     "vol": 10470,
-     "watch": [
-      "注意"
-     ]
     }
    ],
    "news": [
@@ -199,10 +454,10 @@ const DATA = {
      "src": "富聯網"
     },
     {
-     "title": "《熱門族群》玻纖布、PCB全面反攻載板三雄強攻漲停",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4zVzlJSWFCOFBmMUtNTGp2YmZTaW5NcmVKMmQwVUNJN0ZlWlBxMHJaSS1qY3FjRWQ0M0tGU3czNHJxZDBmWEdOS19rV3ZhZGhkNlRtcHZfQlRJVnhpRFBWX1lNOEVnTHRXM2c?oc=5",
-     "pubDate": "2026-12-29T11:06:51+08:00",
-     "src": "旺得富理財網"
+     "title": "《熱門族群》玻纖布、PCB全面反攻 載板三雄強攻漲停",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPclR4RVd5WlJmajVTMlVYaDF5VHdydnFCRXJ1TVFFdVhkblQ5QUU2dFF2aDU4c0h3aGRlalZuT0ZVb2x4SENwN3RhUGduMHpsREdYaDRXTXNVSEMtdzFET3VHWjFPZFJXR3BIRWFSWVlwRlB3bVU1emxQckhpZjIwYVR2S3Qxbnlh?oc=5",
+     "pubDate": "2026-12-29T10:57:00+08:00",
+     "src": "富聯網"
     }
    ]
   },
@@ -224,10 +479,10 @@ const DATA = {
      "src": "富聯網"
     },
     {
-     "title": "《熱門族群》封關日慘綠資安軍團紅燈亮不停",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5RWm04bXJ2eFFMX3JBUHZGQ1R4STV5VHRDRTdqNjllLTNrZnl0RlRySWpFYjdDNlJ6R2RHQ2k5b0F6UzBGV2ZLTVRUd1hJa2p5ODdpYTlNckQ4bVdaWFRDcXNiZGVHNDB3Wnc?oc=5",
-     "pubDate": "2026-12-31T10:28:58+08:00",
-     "src": "旺得富理財網"
+     "title": "《熱門族群》封關日慘綠 資安軍團紅燈亮不停",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYmdGLXdNZ0tWOWpMMUlEcjhScU1RaERUaGh4aVlPN3NESDA2a3dqVWdKZ2NWdG9YRTd1TXNZamxPM1dpU0RvY29FeEpuSjQxbTJMTFZrX2tpVWlFVFBkRnFzbE1ZM1ZZc2RfdThDMGdqNExNanM2dzZmXzdHcS1hX3pJaVZndHhR?oc=5",
+     "pubDate": "2026-12-31T10:19:00+08:00",
+     "src": "富聯網"
     },
     {
      "title": "《熱門族群》台灣資安業 迎三成長動能",
@@ -236,16 +491,16 @@ const DATA = {
      "src": "富聯網"
     },
     {
-     "title": "《熱門族群》資安風險連環爆概念股刷一排紅燈",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8tVVVNVnRuYXpIYlYwbmZKZnhHVlVTeWJLTDl2cVVXNWpFS1NLTmU1REJ2bDlNSVVJM3c2THRkQ0k3bFVVWWZlMVY3cXVNYW9xRjdKYURpak5YTUx1LWpRcG9rLThGN1M0UVE?oc=5",
-     "pubDate": "2026-12-30T13:42:48+08:00",
-     "src": "旺得富理財網"
+     "title": "《熱門族群》資安風險連環爆 概念股刷一排紅燈",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPS3luY1JNd0V2VXRyVUNEY3F2WkVOaGllWEh0eFVHWFgxQzJWbzFmdWxwSVA3VW1WNnhTNjBKLVFyd3F5Z2pzSXh0SndBaE5zMnhBeXhpMUwzaXlraWswM0sycm5TU0k0NzhtaE85d0JyYkVHX1U4bXMtalFlc0xjT1NmWndMZmw0?oc=5",
+     "pubDate": "2026-12-30T12:39:00+08:00",
+     "src": "富聯網"
     },
     {
      "title": "《熱門族群》資安紅燈股大排長龍！大哥被關照飛天、黑馬月噴2倍",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5DbkRHbFdLX28wUlcyOU1HUWlCTEtCTWhpVlF6VkdtVDRienZoUjNlNzVCOXpZMWpXZEtKaFNXNkFBVlo5eU1oWDc5M0RuSWRKdnliQU1wY3FSZ3JWRjM1N1RTWmhnNUxoR0E?oc=5",
-     "pubDate": "2026-12-30T11:17:24+08:00",
-     "src": "旺得富理財網"
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNG5MdjhQUG1LcHllY3lKb0diVXhNb0o0VElEemF1Wkp3Y3VQUG5fb0xxSVhSTktYZ0V2cXZzTy0yaFlFUFIwOFd6b2FEN1VYcDF1UjZpNEhtUlg0eld2MVFPdElDOGxIdjdlemtnYUdIZ01RM2ZOWlJfcXZxSUhXdkFleGkzZmg0?oc=5",
+     "pubDate": "2026-12-30T12:27:00+08:00",
+     "src": "富聯網"
     },
     {
      "title": "《熱門族群》Google再爆AI資安危機 資安族群掀漲停潮",
@@ -274,15 +529,15 @@ const DATA = {
     },
     {
      "title": "《熱門族群》SpaceX劍指月球、太空資料中心！台網通五雄搶搭太空商機",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBaZmsySXFQU1B4MEtSaWxTLV9NMERfVW5UR3RxaG83a3EycmVSNktrZm04OVRWNVdRSXdQRmU0Z25fZk5FSUdPb1E2SThNNGdnbkNTQkhnMkd0U3lsaG44MXNhSGlMQ1FjVFE?oc=5",
-     "pubDate": "2026-12-30T13:55:11+08:00",
-     "src": "旺得富理財網"
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWjBnOElfbU5DWDFwdFV3MmdtU2FfRGlHaldnUC1pVC1lcnlmMUctQ1NEOXNOLU1uYWY2TkEtN0NuWTUtSnRNbFRzYUZEUUhnUnNWVEkyYTdqUjNEWkxKV3NnNUNvMERYcFNkMkI5MDVWSUFRRU5lZjBMWEdnbEl4SkpjVUVrTkJh?oc=5",
+     "pubDate": "2026-12-30T13:11:00+08:00",
+     "src": "富聯網"
     },
     {
-     "title": "《熱門族群》網通搭PQC、矽光子特快車9顆紅燈齊閃、1檔飆天價",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5WQ05lTUZQRldNX3lSRkFlZHZXbUZOWUJaX1I0Q1Q5cmlydmZqT01tUzZtWUlLSlVjVlpLTXlVS1RKSHlhTjd4N2N4SmstNUx2aF80X2tfWmNRMHZpWkZtUE5xUnRFNDZKVkE?oc=5",
-     "pubDate": "2026-12-30T12:51:25+08:00",
-     "src": "旺得富理財網"
+     "title": "《熱門族群》網通搭PQC、矽光子特快車 9顆紅燈齊閃、1檔飆天價",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQU09famNJZjZvSGhjaGtHWkFQRndmRzZoWXlGX1NXVnNTOWwwc0c5akR4WlVPMnVhSGtNYVNUdnY1aGxQV2E2dFIxRTNiYjk5MEtJVjM1V0x2MnpyN21ENDRtbXdwMmU5WG9JQzlIMHNpX3M4M2FHRnk0WjRILXFJS2RiSU9fOEdV?oc=5",
+     "pubDate": "2026-12-30T12:39:00+08:00",
+     "src": "富聯網"
     }
    ]
   }
@@ -460,11 +715,11 @@ const DATA = {
  ],
  "news": [
   {
-   "title": "《熱門族群》台電263.8億元電纜採購案決標10家廠商分食",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jOUk2MERLZUU1ZUlSTmpEUmhhN3RJclIzdjZleHRIVlZ6UUNkWWVReExyNnU4OXlFa1JaeE51Z3FsV3EwbWdQcVp3aVE3RzlESmc1U3ZPSVhLWVNKNjRsQ2E4NS1RUGNWQ3c?oc=5",
-   "pubDate": "2026-12-31T13:56:06+08:00",
-   "desc": "《熱門族群》台電263.8億元電纜採購案決標10家廠商分食- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "title": "《熱門族群》台電263.8億元電纜採購案決標 10家廠商分食",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNX3RORE54Z052WlVjbHRfcjN1cE5VQ3Z1Y0xWR3Fua2tRWmE2V21QSzR4a2dsWHRyUW9MQjlhaG1lRXdBWnZOUEtEYXk4UDdKb0lKd0RSZVhtdDBwUWdYbko4NllGUnBSV1pncFpwRHhyU3RZZFgwQkF1UDlwN3dRWTFNVjQ2TUZR?oc=5",
+   "pubDate": "2026-12-31T13:29:00+08:00",
+   "desc": "《熱門族群》台電263.8億元電纜採購案決標 10家廠商分食  富聯網",
+   "src": "富聯網",
    "sectors": [],
    "stocks": []
   },
@@ -496,11 +751,11 @@ const DATA = {
    "stocks": []
   },
   {
-   "title": "《熱門族群》封關日慘綠資安軍團紅燈亮不停",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5RWm04bXJ2eFFMX3JBUHZGQ1R4STV5VHRDRTdqNjllLTNrZnl0RlRySWpFYjdDNlJ6R2RHQ2k5b0F6UzBGV2ZLTVRUd1hJa2p5ODdpYTlNckQ4bVdaWFRDcXNiZGVHNDB3Wnc?oc=5",
-   "pubDate": "2026-12-31T10:28:58+08:00",
-   "desc": "《熱門族群》封關日慘綠資安軍團紅燈亮不停- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "title": "《熱門族群》封關日慘綠 資安軍團紅燈亮不停",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYmdGLXdNZ0tWOWpMMUlEcjhScU1RaERUaGh4aVlPN3NESDA2a3dqVWdKZ2NWdG9YRTd1TXNZamxPM1dpU0RvY29FeEpuSjQxbTJMTFZrX2tpVWlFVFBkRnFzbE1ZM1ZZc2RfdThDMGdqNExNanM2dzZmXzdHcS1hX3pJaVZndHhR?oc=5",
+   "pubDate": "2026-12-31T10:19:00+08:00",
+   "desc": "《熱門族群》封關日慘綠 資安軍團紅燈亮不停  富聯網",
+   "src": "富聯網",
    "sectors": [
     "資安"
    ],
@@ -533,10 +788,10 @@ const DATA = {
   },
   {
    "title": "《熱門族群》兩題材加持！電信三雄齊漲、中華電追平歷史高價",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBEVGYta2hVWjEyekRxWDhrS2prSTg2QUNrZEp5NWptazFpOW8zaDdxMjhxNWtKb0Y2Z3l3Z1dQOTVfeHNWbWp0bmVYVHAxOEJqNVVrZ3l4Q3BNTjNScHNWRnZ1MXo5VEFJQXc?oc=5",
-   "pubDate": "2026-12-30T13:56:26+08:00",
-   "desc": "《熱門族群》兩題材加持！電信三雄齊漲、中華電追平歷史高價- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQm8wVmE4VFI0UndyY0lKb3BPZW5JRnlsR2lIU01HR0EwZGdiWlhPdmZIREhjQklwQWd4bTE0eHl6SEdqLWFRQlB5aTNMN3I1a1NxN09SLTJ0RVd2eFFscTdCRzlKTGswc1FaMkJwQmxlM0pWV0x0WElCTllfOElid0phLTlRbWFi?oc=5",
+   "pubDate": "2026-12-30T13:20:00+08:00",
+   "desc": "《熱門族群》兩題材加持！電信三雄齊漲、中華電追平歷史高價  富聯網",
+   "src": "富聯網",
    "sectors": [
     "電信"
    ],
@@ -546,32 +801,32 @@ const DATA = {
   },
   {
    "title": "《熱門族群》SpaceX劍指月球、太空資料中心！台網通五雄搶搭太空商機",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBaZmsySXFQU1B4MEtSaWxTLV9NMERfVW5UR3RxaG83a3EycmVSNktrZm04OVRWNVdRSXdQRmU0Z25fZk5FSUdPb1E2SThNNGdnbkNTQkhnMkd0U3lsaG44MXNhSGlMQ1FjVFE?oc=5",
-   "pubDate": "2026-12-30T13:55:11+08:00",
-   "desc": "《熱門族群》SpaceX劍指月球、太空資料中心！台網通五雄搶搭太空商機- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWjBnOElfbU5DWDFwdFV3MmdtU2FfRGlHaldnUC1pVC1lcnlmMUctQ1NEOXNOLU1uYWY2TkEtN0NuWTUtSnRNbFRzYUZEUUhnUnNWVEkyYTdqUjNEWkxKV3NnNUNvMERYcFNkMkI5MDVWSUFRRU5lZjBMWEdnbEl4SkpjVUVrTkJh?oc=5",
+   "pubDate": "2026-12-30T13:11:00+08:00",
+   "desc": "《熱門族群》SpaceX劍指月球、太空資料中心！台網通五雄搶搭太空商機  富聯網",
+   "src": "富聯網",
    "sectors": [
     "網通"
    ],
    "stocks": []
   },
   {
-   "title": "《熱門族群》資安風險連環爆概念股刷一排紅燈",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8tVVVNVnRuYXpIYlYwbmZKZnhHVlVTeWJLTDl2cVVXNWpFS1NLTmU1REJ2bDlNSVVJM3c2THRkQ0k3bFVVWWZlMVY3cXVNYW9xRjdKYURpak5YTUx1LWpRcG9rLThGN1M0UVE?oc=5",
-   "pubDate": "2026-12-30T13:42:48+08:00",
-   "desc": "《熱門族群》資安風險連環爆概念股刷一排紅燈- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "title": "《熱門族群》資安風險連環爆 概念股刷一排紅燈",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPS3luY1JNd0V2VXRyVUNEY3F2WkVOaGllWEh0eFVHWFgxQzJWbzFmdWxwSVA3VW1WNnhTNjBKLVFyd3F5Z2pzSXh0SndBaE5zMnhBeXhpMUwzaXlraWswM0sycm5TU0k0NzhtaE85d0JyYkVHX1U4bXMtalFlc0xjT1NmWndMZmw0?oc=5",
+   "pubDate": "2026-12-30T12:39:00+08:00",
+   "desc": "《熱門族群》資安風險連環爆 概念股刷一排紅燈  富聯網",
+   "src": "富聯網",
    "sectors": [
     "資安"
    ],
    "stocks": []
   },
   {
-   "title": "《熱門族群》網通搭PQC、矽光子特快車9顆紅燈齊閃、1檔飆天價",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5WQ05lTUZQRldNX3lSRkFlZHZXbUZOWUJaX1I0Q1Q5cmlydmZqT01tUzZtWUlLSlVjVlpLTXlVS1RKSHlhTjd4N2N4SmstNUx2aF80X2tfWmNRMHZpWkZtUE5xUnRFNDZKVkE?oc=5",
-   "pubDate": "2026-12-30T12:51:25+08:00",
-   "desc": "《熱門族群》網通搭PQC、矽光子特快車9顆紅燈齊閃、1檔飆天價- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "title": "《熱門族群》網通搭PQC、矽光子特快車 9顆紅燈齊閃、1檔飆天價",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQU09famNJZjZvSGhjaGtHWkFQRndmRzZoWXlGX1NXVnNTOWwwc0c5akR4WlVPMnVhSGtNYVNUdnY1aGxQV2E2dFIxRTNiYjk5MEtJVjM1V0x2MnpyN21ENDRtbXdwMmU5WG9JQzlIMHNpX3M4M2FHRnk0WjRILXFJS2RiSU9fOEdV?oc=5",
+   "pubDate": "2026-12-30T12:39:00+08:00",
+   "desc": "《熱門族群》網通搭PQC、矽光子特快車 9顆紅燈齊閃、1檔飆天價  富聯網",
+   "src": "富聯網",
    "sectors": [
     "PQC",
     "矽光子",
@@ -580,11 +835,22 @@ const DATA = {
    "stocks": []
   },
   {
-   "title": "《熱門族群》DRAM報價續漲支撐股價南亞科明年1月13日法說聚焦",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5ZcDNKb05XTFpSMVJsSUItc0FpYnBteFdxdlBFN0plQzBfRjNYOVJPdlJmeUZMYjJzaTJKOE9NWXpLZko4YnZ3NndKQnNuSmxCOXRnQm1uR0tCS3NHbXFmM1ZQcGs5SUpSWWc?oc=5",
-   "pubDate": "2026-12-30T11:42:27+08:00",
-   "desc": "《熱門族群》DRAM報價續漲支撐股價南亞科明年1月13日法說聚焦- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "title": "《熱門族群》資安紅燈股大排長龍！大哥被關照飛天、黑馬月噴2倍",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNG5MdjhQUG1LcHllY3lKb0diVXhNb0o0VElEemF1Wkp3Y3VQUG5fb0xxSVhSTktYZ0V2cXZzTy0yaFlFUFIwOFd6b2FEN1VYcDF1UjZpNEhtUlg0eld2MVFPdElDOGxIdjdlemtnYUdIZ01RM2ZOWlJfcXZxSUhXdkFleGkzZmg0?oc=5",
+   "pubDate": "2026-12-30T12:27:00+08:00",
+   "desc": "《熱門族群》資安紅燈股大排長龍！大哥被關照飛天、黑馬月噴2倍  富聯網",
+   "src": "富聯網",
+   "sectors": [
+    "資安"
+   ],
+   "stocks": []
+  },
+  {
+   "title": "《熱門族群》DRAM報價續漲支撐股價 南亞科明年1月13日法說聚焦",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRm0yemdYb3F2cHNNWVl5RVJ3NkZJeUxUTHB2YzBNdS1kN3ZOMkgzUldkM2J3c0pPRVc0ZWxNVTZrOThEbHItSTR5T3FJTGlKUEhrZ0JCd3RoeVBTSDFud0N6b1hFV2lZenF5bl9jVFE2ZGZZQ2M1RTFOd19vcmZLcFBjUDBVdHpl?oc=5",
+   "pubDate": "2026-12-30T11:27:00+08:00",
+   "desc": "《熱門族群》DRAM報價續漲支撐股價 南亞科明年1月13日法說聚焦  富聯網",
+   "src": "富聯網",
    "sectors": [
     "DRAM"
    ],
@@ -593,22 +859,11 @@ const DATA = {
    ]
   },
   {
-   "title": "《熱門族群》資安紅燈股大排長龍！大哥被關照飛天、黑馬月噴2倍",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5DbkRHbFdLX28wUlcyOU1HUWlCTEtCTWhpVlF6VkdtVDRienZoUjNlNzVCOXpZMWpXZEtKaFNXNkFBVlo5eU1oWDc5M0RuSWRKdnliQU1wY3FSZ3JWRjM1N1RTWmhnNUxoR0E?oc=5",
-   "pubDate": "2026-12-30T11:17:24+08:00",
-   "desc": "《熱門族群》資安紅燈股大排長龍！大哥被關照飛天、黑馬月噴2倍  旺得富理財網",
-   "src": "旺得富理財網",
-   "sectors": [
-    "資安"
-   ],
-   "stocks": []
-  },
-  {
    "title": "《熱門族群》矽晶圓吸金 合晶爆量衝高、環球晶挑戰600元",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4yWkppM2gyQkhjQlNULW1LX1Nfb3ZPdXlYV2djLWNOTkJnakJGT2lTMlludU5BYmxNX3o2ekNKWFpGeWpCZHRWS2hVdzZHN1FGbTNmVjh3MTRSVGZSZzhPMUU1cjVFV3BDeFE?oc=5",
-   "pubDate": "2026-12-30T10:52:19+08:00",
-   "desc": "《熱門族群》矽晶圓吸金 合晶爆量衝高、環球晶挑戰600元  旺得富理財網",
-   "src": "旺得富理財網",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOLWZ6dmlFbWlYWG91T3IxZlJadnExaGxQUjMzSHJTTC10UWpybmpGenB6Y0tKZC1Gb05pN1lnUzY2cXdNMVlJOFRyMDZaYlV4UE9jWmNkdmYxLXdiSzdNb3J0SjJfaGw1UmlsMW40cm96Y1VRS3B4dVlKYXhQTjFubWlIT1FkcDdN?oc=5",
+   "pubDate": "2026-12-30T10:41:00+08:00",
+   "desc": "《熱門族群》矽晶圓吸金 合晶爆量衝高、環球晶挑戰600元  富聯網",
+   "src": "富聯網",
    "sectors": [],
    "stocks": [
     "6488",
@@ -639,11 +894,11 @@ const DATA = {
    "stocks": []
   },
   {
-   "title": "《熱門族群》台股狂噴千點！矽光子迎大利多穩懋帶隊刷一排紅燈",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1aQkpheHVRR0FfWWQ1WW9hRk9DVFhySDA5U3I4SUFzM19hWEtEZmJXMUZ0UzJGQk5fVDR5dmxIaFUzTmtqSjV6SXd2Zlh5RW42VVAtVmZXa25WdEVuZ2lzcF9HbmtDQXFjenc?oc=5",
-   "pubDate": "2026-12-29T11:35:09+08:00",
-   "desc": "《熱門族群》台股狂噴千點！矽光子迎大利多穩懋帶隊刷一排紅燈- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "title": "《熱門族群》台股狂噴千點！矽光子迎大利多 穩懋帶隊刷一排紅燈",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWHJvOTFRMFZQWUtpb055VzQtV2V2N1locFRibkJNbFRRVGtNWmJTNURHY3NCdXViRF9PMEZiZXFlMFdWMTN2LVlPR0g2M3lhRTVkMGczdkcwYlQzOENpQmhaM0pRTkVBUEdnLXlITjJRMnlNWGNLSjhtV3dIdmlPXzlYdWZjckdY?oc=5",
+   "pubDate": "2026-12-29T11:24:00+08:00",
+   "desc": "《熱門族群》台股狂噴千點！矽光子迎大利多 穩懋帶隊刷一排紅燈  富聯網",
+   "src": "富聯網",
    "sectors": [
     "矽光子"
    ],
@@ -652,23 +907,11 @@ const DATA = {
    ]
   },
   {
-   "title": "《熱門族群》股王萬元得而復失！創意、川湖股后寶座大激戰",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1rZkFveTBtQlJvdUh6ZkdKYnQydUlhZXdheE5KeXh5LVFrQlhCYzRtcUFtQ2RlN0JtNkFkSGE2aldMd1VoUEM0RUhaNzlrQ2hwSmxoZ3lYaUZCeDduS1BPTW9YOWxBal93TkE?oc=5",
-   "pubDate": "2026-12-29T11:08:53+08:00",
-   "desc": "《熱門族群》股王萬元得而復失！創意、川湖股后寶座大激戰- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
-   "sectors": [],
-   "stocks": [
-    "2059",
-    "3443"
-   ]
-  },
-  {
-   "title": "《熱門族群》玻纖布、PCB全面反攻載板三雄強攻漲停",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4zVzlJSWFCOFBmMUtNTGp2YmZTaW5NcmVKMmQwVUNJN0ZlWlBxMHJaSS1qY3FjRWQ0M0tGU3czNHJxZDBmWEdOS19rV3ZhZGhkNlRtcHZfQlRJVnhpRFBWX1lNOEVnTHRXM2c?oc=5",
-   "pubDate": "2026-12-29T11:06:51+08:00",
-   "desc": "《熱門族群》玻纖布、PCB全面反攻載板三雄強攻漲停- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "title": "《熱門族群》玻纖布、PCB全面反攻 載板三雄強攻漲停",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPclR4RVd5WlJmajVTMlVYaDF5VHdydnFCRXJ1TVFFdVhkblQ5QUU2dFF2aDU4c0h3aGRlalZuT0ZVb2x4SENwN3RhUGduMHpsREdYaDRXTXNVSEMtdzFET3VHWjFPZFJXR3BIRWFSWVlwRlB3bVU1emxQckhpZjIwYVR2S3Qxbnlh?oc=5",
+   "pubDate": "2026-12-29T10:57:00+08:00",
+   "desc": "《熱門族群》玻纖布、PCB全面反攻 載板三雄強攻漲停  富聯網",
+   "src": "富聯網",
    "sectors": [
     "PCB",
     "玻纖布",
@@ -677,11 +920,23 @@ const DATA = {
    "stocks": []
   },
   {
-   "title": "《熱門族群》台塑軍團整齊大反攻台勝科攻頂、5檔飆半根",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1KZ25HSU5BdUx6RnpvUjhzbXB4VWRjSEFyYnJpajUwSEtyZnhvY1RhZ1hwUmZJWk1hUDc5NkdFdmFHc0tZelBXS0VpRUpqem91TTFGcllNMEJxTFpUSXU2SzRkQ3B5eU0zakE?oc=5",
-   "pubDate": "2026-12-29T10:35:07+08:00",
-   "desc": "《熱門族群》台塑軍團整齊大反攻台勝科攻頂、5檔飆半根- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "title": "《熱門族群》股王萬元得而復失！創意、川湖股后寶座大激戰",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOODlBeWlzNFdtU1llMGdhZ1pjSllGb0l3cHdmSjdjbEpTX3Q5TjFNdmVWZlAzTjQ2RmdLQ0tDcFJEYnJLTHJmMmluY2d3aHJJYWc0bkpYRmRXby1PeU9tN0VQQ0tjZmpjTGd3RXBwMDRrZXFQNlpWc0RmLURteVFlemg2aFZ2TjVO?oc=5",
+   "pubDate": "2026-12-29T10:51:00+08:00",
+   "desc": "《熱門族群》股王萬元得而復失！創意、川湖股后寶座大激戰  富聯網",
+   "src": "富聯網",
+   "sectors": [],
+   "stocks": [
+    "2059",
+    "3443"
+   ]
+  },
+  {
+   "title": "《熱門族群》台塑軍團整齊大反攻 台勝科攻頂、5檔飆半根",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMmRWV3E0RW9sbWpUV1Fac0pFWndyRHdtUXJhRTFpTXl1WmR1Ui1mSE5fS0lPdjZ0b0M2MXhJZmc5QzJ3SHd0VWR1ZDgwa3FPWHozemJiMU9nLThPRmZqTmZiVzgxWHBwRUtyX2VKQ2EzSXJ1d01KVk1IWVBSV0tPbnpscXh1S1JH?oc=5",
+   "pubDate": "2026-12-29T10:25:00+08:00",
+   "desc": "《熱門族群》台塑軍團整齊大反攻 台勝科攻頂、5檔飆半根  富聯網",
+   "src": "富聯網",
    "sectors": [],
    "stocks": [
     "3532",
@@ -689,29 +944,15 @@ const DATA = {
    ]
   },
   {
-   "title": "《熱門族群》矽晶圓強勢反攻環球晶、合晶領軍飆漲停",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9aNVhyOUJIbkNoc25tUkdJTzVGaHZPMUx2ZHMzWkU0WUJCN014RUM0Z20xLWNEaG9kNW1WTEo1UjI2WkJJQlVaOWxKMTg4SXoxa3hCSTExTkRuX1R4VHVLaHkxMzJvTFFnQmc?oc=5",
-   "pubDate": "2026-12-29T09:51:40+08:00",
-   "desc": "《熱門族群》矽晶圓強勢反攻環球晶、合晶領軍飆漲停- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "title": "《熱門族群》矽晶圓強勢反攻 環球晶、合晶領軍飆漲停",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcVREUkJ6SnkzLXk5emk0UW1sSm5GTVU1TGJIN3NRRkNXLXRQejV2ZkhQVmJZWW42bmpJTHJLRDVPVFNPSWtxcHQ5OHJXSEtBbWhyY1BPaGZiUlM2UE1NcHcwQ2FCZkw2ZmNkdVg3Y2FVaENmVkFJZHJvaGxsaVJCZS1DNGdfU05i?oc=5",
+   "pubDate": "2026-12-29T09:40:00+08:00",
+   "desc": "《熱門族群》矽晶圓強勢反攻 環球晶、合晶領軍飆漲停  富聯網",
+   "src": "富聯網",
    "sectors": [],
    "stocks": [
     "6488",
     "6182"
-   ]
-  },
-  {
-   "title": "《熱門族群》賣壓狂襲記憶體商丞、創見逆勢硬撐",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBjbUJXckNnMEpnSTNWYWZTX3JMOFNhNGRXVjhINFlSSlIyQTZQWWs2cGR4MmFYSEg4anpzckczNFoxRFN2N0xKRGZsODN1VTFFYkdJMWdISTNJdVl3TERmcHFub0tlbmc0V1E?oc=5",
-   "pubDate": "2026-12-28T13:34:42+08:00",
-   "desc": "《熱門族群》賣壓狂襲記憶體商丞、創見逆勢硬撐- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
-   "sectors": [
-    "記憶體"
-   ],
-   "stocks": [
-    "2451",
-    "8277"
    ]
   },
   {
@@ -727,7 +968,7 @@ const DATA = {
   },
   {
    "title": "《熱門族群》欣興領跌、載板四雄全翻黑！日龍頭擴產不及轉單利多落空",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWFhPMlp5WVVObVZzVEJjRGU0NXcyYjUxemhRNW4wX0duWGg2R3ljaExFdTZCMjZfUVBqZlRmbE5wQzFzdXlTNTJyaldBdVNBOWZudlNtcGRZRnFVUm5HdUFqZmZObzhvOUtGM0Q0WmMxSnJkcjNWc0hXTFFRdndWZ1hqb1QzXzl0?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTWI5SG92SzRmTnFNOFZvV0ZQUVk1STF1aDNod3RSLWxxaWVtM3J4OTFtTGRFc1gzWGRUYWNqTTZKMUdvZjdyc2dPVUhucWhpVldVSjhseWVVcnNIQmp5ZG13a3ctSFBHWk92RGs0a1FoVmJzcXdNRkpucUNWTU91N0ZLMlJWd0VQ?oc=5",
    "pubDate": "2026-12-28T12:51:00+08:00",
    "desc": "《熱門族群》欣興領跌、載板四雄全翻黑！日龍頭擴產不及轉單利多落空  富聯網",
    "src": "富聯網",
@@ -740,15 +981,29 @@ const DATA = {
   },
   {
    "title": "《熱門族群》人形機器人量產題材續旺！盟立喊衝掀漲停潮",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9mS2xUQV9FRWxUSENPeEFzZzZtbGtUeDVERHhJR3loc1JuQmFVeEViU2xMejViX245MGt2Yk9JdmZjRFdmaFBqWTZpZUdYSkVQV1Q5V0JlLU1qUlJ6dk81Q2dtZVgwU1ZfWmc?oc=5",
-   "pubDate": "2026-12-28T11:04:22+08:00",
-   "desc": "《熱門族群》人形機器人量產題材續旺！盟立喊衝掀漲停潮- 上市櫃  旺得富理財網",
-   "src": "旺得富理財網",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNDNMcVlIaFgxSkEyTWFEa2VfUFloYXZlSGJnX05NSUpTcktwWVM0NFVpbXpWR29GcFFyTFJxYmJqaW94LW5DcG1wOW9YaDA3ay1yR1lnN1NhSk5OWG1NQmhtRUJVZXpZaFFPZ0xzc01zUkJhOGFVQy1kMElwWDhhUmNsX0ltN0dC?oc=5",
+   "pubDate": "2026-12-28T10:53:00+08:00",
+   "desc": "《熱門族群》人形機器人量產題材續旺！盟立喊衝掀漲停潮  富聯網",
+   "src": "富聯網",
    "sectors": [
     "機器人"
    ],
    "stocks": [
     "2464"
+   ]
+  },
+  {
+   "title": "《熱門族群》賣壓狂襲記憶體 商丞、創見逆勢硬撐",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQSHl5N3lyZF83dXZBRDFrMnFhQm9pblpEVEdlNFVJT3p3NEFiaDd6bnVCTDR1Q1otb0tQdFlsVkpwcTc3amkxM01fVDlkT1JoQXQtUVpyajhpLXNUdnlHVEFic3p3eWFTdjUxMjJrNTdReTFNX0g2dGRhRHFmNTMwemlxWW1Hd2xY?oc=5",
+   "pubDate": "2026-12-28T10:36:00+08:00",
+   "desc": "《熱門族群》賣壓狂襲記憶體 商丞、創見逆勢硬撐  富聯網",
+   "src": "富聯網",
+   "sectors": [
+    "記憶體"
+   ],
+   "stocks": [
+    "2451",
+    "8277"
    ]
   },
   {
@@ -799,17 +1054,6 @@ const DATA = {
     "製藥"
    ],
    "stocks": []
-  },
-  {
-   "title": "〈焦點股〉智邦美國出口管制警報解除 股價跳空大漲重返1800元",
-   "link": "https://news.cnyes.com/news/id/6709967",
-   "pubDate": "2026-12-31T09:37:40+08:00",
-   "desc": "美國BIS同意更正誤植，確認智邦不適用華運國際物流的出口管制措施。\n消息激勵智邦股價一度衝上1850元、重返1800元，成交量超越昨日全日。",
-   "src": "鉅亨網",
-   "sectors": [],
-   "stocks": [
-    "2345"
-   ]
   }
  ],
  "global_intel": {
@@ -818,173 +1062,182 @@ const DATA = {
     "sym": "TSLA",
     "name": "特斯拉",
     "theme": "機器人/自駕",
-    "close": 387.54,
-    "pct": 0.86
-   },
-   {
-    "sym": "MSFT",
-    "name": "微軟",
-    "theme": "雲端AI",
-    "close": 462.17,
-    "pct": 0.07
-   },
-   {
-    "sym": "TSM",
-    "name": "台積ADR",
-    "theme": "晶圓代工",
-    "close": 341.38,
-    "pct": -0.35
-   },
-   {
-    "sym": "AMD",
-    "name": "超微",
-    "theme": "AI/CPU",
-    "close": 473.05,
-    "pct": -0.82
-   },
-   {
-    "sym": "AAPL",
-    "name": "蘋果",
-    "theme": "消費電子",
-    "close": 339.98,
-    "pct": -1.0
-   },
-   {
-    "sym": "LITE",
-    "name": "Lumentum",
-    "theme": "矽光子/CPO",
-    "close": 620.41,
-    "pct": -1.04
-   },
-   {
-    "sym": "AVGO",
-    "name": "博通",
-    "theme": "ASIC/網通",
-    "close": 393.69,
-    "pct": -1.08
+    "close": 389.99,
+    "pct": 0.63
    },
    {
     "sym": "GOOGL",
     "name": "Google",
     "theme": "AI模型",
-    "close": 282.05,
-    "pct": -1.23
-   },
-   {
-    "sym": "COHR",
-    "name": "Coherent",
-    "theme": "光通訊",
-    "close": 244.52,
-    "pct": -1.48
-   },
-   {
-    "sym": "MU",
-    "name": "美光",
-    "theme": "記憶體/HBM",
-    "close": 698.22,
-    "pct": -1.98
+    "close": 281.25,
+    "pct": -0.28
    },
    {
     "sym": "META",
     "name": "Meta",
     "theme": "AI算力",
-    "close": 705.19,
-    "pct": -2.34
+    "close": 703.13,
+    "pct": -0.29
+   },
+   {
+    "sym": "TSM",
+    "name": "台積ADR",
+    "theme": "晶圓代工",
+    "close": 339.09,
+    "pct": -0.67
+   },
+   {
+    "sym": "AAPL",
+    "name": "蘋果",
+    "theme": "消費電子",
+    "close": 337.33,
+    "pct": -0.78
+   },
+   {
+    "sym": "MSFT",
+    "name": "微軟",
+    "theme": "雲端AI",
+    "close": 457.31,
+    "pct": -1.05
    },
    {
     "sym": "NVDA",
     "name": "輝達",
     "theme": "AI晶片",
-    "close": 136.67,
-    "pct": -2.46
+    "close": 134.85,
+    "pct": -1.33
+   },
+   {
+    "sym": "AMD",
+    "name": "超微",
+    "theme": "AI/CPU",
+    "close": 466.37,
+    "pct": -1.41
+   },
+   {
+    "sym": "AVGO",
+    "name": "博通",
+    "theme": "ASIC/網通",
+    "close": 386.85,
+    "pct": -1.74
+   },
+   {
+    "sym": "COHR",
+    "name": "Coherent",
+    "theme": "光通訊",
+    "close": 239.46,
+    "pct": -2.07
+   },
+   {
+    "sym": "LITE",
+    "name": "Lumentum",
+    "theme": "矽光子/CPO",
+    "close": 605.44,
+    "pct": -2.41
+   },
+   {
+    "sym": "MU",
+    "name": "美光",
+    "theme": "記憶體/HBM",
+    "close": 680.03,
+    "pct": -2.61
    }
   ],
   "news": [
    {
-    "title": "高盛預測亞馬遜AI營收2028年達1370億美元 超AWS 2025年總和",
-    "link": "https://news.cnyes.com/news/id/6710491",
-    "pubDate": "2026-12-31T18:30:03+08:00",
+    "title": "美債拉響5%警報！Fed 2027年恐升息3次 經濟學家：遲早會出事",
+    "link": "https://news.cnyes.com/news/id/6710490",
+    "pubDate": "2027-01-01T07:20:03+08:00",
     "src": "鉅亨美股",
-    "sectors": []
+    "sectors": [
+     "油價",
+     "金融"
+    ]
    },
    {
-    "title": "美國晶片管制瞄準設備維修！《路透》揭中國晶片廠仍仰賴外商 零件得拆二手機",
-    "link": "https://news.cnyes.com/news/id/6710280",
-    "pubDate": "2026-12-31T16:01:44+08:00",
+    "title": "美光連跌9個交易日 庫藏股買回利多熱度已快速消退",
+    "link": "https://news.cnyes.com/news/id/6710932",
+    "pubDate": "2027-01-01T07:10:03+08:00",
     "src": "鉅亨美股",
-    "sectors": []
+    "sectors": [
+     "記憶體"
+    ]
    },
    {
-    "title": "五個月吐回逾三成收益！晶片股崩盤引連鎖減倉　避險基金恐創2022年來最差年度表現",
-    "link": "https://news.cnyes.com/news/id/6710237",
-    "pubDate": "2026-12-31T15:50:04+08:00",
-    "src": "鉅亨美股",
-    "sectors": []
-   },
-   {
-    "title": "華爾街12家機構2027年標普預測一次看！德銀喊9000點、美銀最保守",
-    "link": "https://news.cnyes.com/news/id/6709349",
-    "pubDate": "2026-12-31T13:52:58+08:00",
+    "title": "〈美股盤後〉三大指數連四黑封關！標普寫85年罕見紀錄 美光慘吞九連跌",
+    "link": "https://news.cnyes.com/news/id/6710487",
+    "pubDate": "2027-01-01T06:11:49+08:00",
     "src": "鉅亨美股",
     "sectors": [
      "油價"
     ]
    },
    {
-    "title": "iPhone遭2,000個網站惡意攻擊 竊取手機保存密碼",
-    "link": "https://news.cnyes.com/news/id/6710163",
-    "pubDate": "2026-12-31T13:35:40+08:00",
-    "src": "鉅亨美股",
-    "sectors": []
-   },
-   {
-    "title": "桑德斯邀六大AI執行長赴參議院作證 罵他們一邊開發AI一邊準備末日",
-    "link": "https://news.cnyes.com/news/id/6710026",
-    "pubDate": "2026-12-31T12:30:11+08:00",
-    "src": "鉅亨美股",
-    "sectors": []
-   },
-   {
-    "title": "上看萬點！華爾街2027年標普500目標創史上最樂觀",
-    "link": "https://news.cnyes.com/news/id/6709797",
-    "pubDate": "2026-12-31T12:10:03+08:00",
-    "src": "鉅亨美股",
-    "sectors": []
-   },
-   {
-    "title": "AI恐慌讓「末世地堡」成富豪剛需！傳祖克柏、奧特曼都有 SpaceX高層砸500萬美元買 蓋茲竟有11座！",
-    "link": "https://news.cnyes.com/news/id/6709974",
-    "pubDate": "2026-12-31T12:00:07+08:00",
-    "src": "鉅亨美股",
-    "sectors": []
-   },
-   {
-    "title": "美光慘吞八連跌！創逾11年最長連跌紀錄 股價跌破700美元",
-    "link": "https://news.cnyes.com/news/id/6709748",
-    "pubDate": "2026-12-31T11:50:30+08:00",
+    "title": "AI下一個戰場是CPU？SemiAnalysis看好超微2027年稱霸 力壓輝達、英特爾",
+    "link": "https://news.cnyes.com/news/id/6710858",
+    "pubDate": "2027-01-01T06:00:04+08:00",
     "src": "鉅亨美股",
     "sectors": [
-     "證券"
+     "伺服器"
     ]
    },
    {
-    "title": "美議員籲祖克柏撤換Meta AI主管Alexandr Wang 為爭議言論道歉",
-    "link": "https://news.cnyes.com/news/id/6710058",
-    "pubDate": "2026-12-31T11:30:05+08:00",
+    "title": "〈紐約匯市〉美元創10多年來最佳年度表現 市場評估升息次數",
+    "link": "https://news.cnyes.com/news/id/6710704",
+    "pubDate": "2027-01-01T05:48:09+08:00",
     "src": "鉅亨美股",
     "sectors": []
    },
    {
-    "title": "2027三大變數襲來！政治干預、政府停擺與預算緊縮夾擊  美經濟數據還能信嗎？",
-    "link": "https://news.cnyes.com/news/id/6709890",
-    "pubDate": "2026-12-31T10:50:03+08:00",
+    "title": "iPhone快更新！駭客盯上3.5億支舊版iOS 不用點連結也可能中招",
+    "link": "https://news.cnyes.com/news/id/6710861",
+    "pubDate": "2027-01-01T04:50:05+08:00",
     "src": "鉅亨美股",
     "sectors": []
    },
    {
-    "title": "Palantir深化美國國防合作 2027五角大廈AI相關營收料翻倍",
-    "link": "https://news.cnyes.com/news/id/6709765",
-    "pubDate": "2026-12-31T10:30:03+08:00",
+    "title": "川普銅關稅讓誰笑、讓誰哭？美銅暴漲10% 2027年還有3大變數",
+    "link": "https://news.cnyes.com/news/id/6710801",
+    "pubDate": "2027-01-01T03:17:39+08:00",
+    "src": "鉅亨美股",
+    "sectors": [
+     "營建"
+    ]
+   },
+   {
+    "title": "輝達2027年新武器？專家看好自家免費AI模型叫板OpenAI、Anthropic",
+    "link": "https://news.cnyes.com/news/id/6710859",
+    "pubDate": "2027-01-01T03:00:05+08:00",
+    "src": "鉅亨美股",
+    "sectors": []
+   },
+   {
+    "title": "AI五巨頭2月赴美國會作證！安全規範愈嚴 為何可能更有利科技巨頭？",
+    "link": "https://news.cnyes.com/news/id/6708585",
+    "pubDate": "2026-12-31T23:30:06+08:00",
+    "src": "鉅亨美股",
+    "sectors": []
+   },
+   {
+    "title": "明明是營利公司 裝什麼實驗室？馬斯克開砲：別再自稱研究員",
+    "link": "https://news.cnyes.com/news/id/6710736",
+    "pubDate": "2026-12-31T23:15:25+08:00",
+    "src": "鉅亨美股",
+    "sectors": []
+   },
+   {
+    "title": "〈美股早盤〉伊朗戰火恐再起！油價、銅價大漲 美股封關日四大指數齊跌",
+    "link": "https://news.cnyes.com/news/id/6710673",
+    "pubDate": "2026-12-31T22:48:24+08:00",
+    "src": "鉅亨美股",
+    "sectors": [
+     "油價"
+    ]
+   },
+   {
+    "title": "AI搶走科技業工作？2026年職缺不減反增19% 硬體工程師需求翻倍",
+    "link": "https://news.cnyes.com/news/id/6710709",
+    "pubDate": "2026-12-31T21:35:41+08:00",
     "src": "鉅亨美股",
     "sectors": []
    }
@@ -992,6 +1245,89 @@ const DATA = {
  },
  "big_moves": {
   "mops": [
+   {
+    "kind": "MOPS",
+    "code": "3665",
+    "name": "貿聯-KY",
+    "market": "上市",
+    "date": "2026-12-31",
+    "title": "代子公司BizLink Technology, Inc. 公告合併OptiWorks, Inc. (補充115年11月13日公告)",
+    "tags": [
+     "併購"
+    ],
+    "close": 1200.0,
+    "pct": -0.41,
+    "vol": 1452,
+    "link": "https://www.google.com/search?q=3665%20%E8%B2%BF%E8%81%AF-KY%20%E4%BB%A3%E5%AD%90%E5%85%AC%E5%8F%B8BizLink%20Technolo",
+    "src": "MOPS 重訊"
+   },
+   {
+    "kind": "MOPS",
+    "code": "7799",
+    "name": "禾榮科",
+    "market": "上市",
+    "date": "2026-12-31",
+    "title": "公告本公司董事會決議通過加速器廠房新建工程之資本支出 暨苗栗後龍廠建築設計費預算案",
+    "tags": [
+     "建廠",
+     "資本支出"
+    ],
+    "close": 473.0,
+    "pct": -0.63,
+    "vol": 261,
+    "link": "https://www.google.com/search?q=7799%20%E7%A6%BE%E6%A6%AE%E7%A7%91%20%E5%85%AC%E5%91%8A%E6%9C%AC%E5%85%AC%E5%8F%B8%E8%91%A3%E4%BA%8B%E6%9C%83%E6%B1%BA%E8%AD%B0%E9%80%9A%E9%81%8E%E5%8A%A0%E9%80%9F%E5%99%A8%E5%BB%A0%E6%88%BF%E6%96%B0%E5%BB%BA%E5%B7%A5",
+    "src": "MOPS 重訊"
+   },
+   {
+    "kind": "MOPS",
+    "code": "3711",
+    "name": "日月光投控",
+    "market": "上市",
+    "date": "2026-12-31",
+    "title": "代子公司環電(股)公司公告董事會決議授權洽購新竹縣湖口 鄉不動產案",
+    "tags": [
+     "取得不動產",
+     "資本支出"
+    ],
+    "close": 511.0,
+    "pct": -0.58,
+    "vol": 6570,
+    "link": "https://www.google.com/search?q=3711%20%E6%97%A5%E6%9C%88%E5%85%89%E6%8A%95%E6%8E%A7%20%E4%BB%A3%E5%AD%90%E5%85%AC%E5%8F%B8%E7%92%B0%E9%9B%BB%28%E8%82%A1%29%E5%85%AC%E5%8F%B8%E5%85%AC%E5%91%8A%E8%91%A3%E4%BA%8B%E6%9C%83%E6%B1%BA%E8%AD%B0%E6%8E%88%E6%AC%8A",
+    "src": "MOPS 重訊"
+   },
+   {
+    "kind": "MOPS",
+    "code": "3711",
+    "name": "日月光投控",
+    "market": "上市",
+    "date": "2026-12-31",
+    "title": "代子公司環電(股)公司公告董事會決議授權洽購南投市南崗 工業區土地案",
+    "tags": [
+     "取得不動產",
+     "資本支出"
+    ],
+    "close": 511.0,
+    "pct": -0.58,
+    "vol": 6570,
+    "link": "https://www.google.com/search?q=3711%20%E6%97%A5%E6%9C%88%E5%85%89%E6%8A%95%E6%8E%A7%20%E4%BB%A3%E5%AD%90%E5%85%AC%E5%8F%B8%E7%92%B0%E9%9B%BB%28%E8%82%A1%29%E5%85%AC%E5%8F%B8%E5%85%AC%E5%91%8A%E8%91%A3%E4%BA%8B%E6%9C%83%E6%B1%BA%E8%AD%B0%E6%8E%88%E6%AC%8A",
+    "src": "MOPS 重訊"
+   },
+   {
+    "kind": "MOPS",
+    "code": "1907",
+    "name": "永豐餘",
+    "market": "上市",
+    "date": "2026-12-31",
+    "title": "公告二家子公司「Yuen Foong Yu Paper Enterprise (Vietnam) Binh Chanh Co., Ltd.」與「Yuen Foong Yu Paper Enterprise (Vietnam) Co., Ltd.」合併事宜",
+    "tags": [
+     "併購"
+    ],
+    "close": 24.2,
+    "pct": -0.21,
+    "vol": 726,
+    "link": "https://www.google.com/search?q=1907%20%E6%B0%B8%E8%B1%90%E9%A4%98%20%E5%85%AC%E5%91%8A%E4%BA%8C%E5%AE%B6%E5%AD%90%E5%85%AC%E5%8F%B8%E3%80%8CYuen%20Foong%20Y",
+    "src": "MOPS 重訊"
+   },
    {
     "kind": "MOPS",
     "code": "6584",
@@ -1012,6 +1348,45 @@ const DATA = {
   "news": [
    {
     "kind": "NEWS",
+    "date": "2027-01-01",
+    "pubDate": "2027-01-01T03:00:00+08:00",
+    "title": "正新羅家水湳購地 每坪115萬",
+    "tags": [
+     "購地"
+    ],
+    "stocks": [
+     {
+      "code": "2105",
+      "name": "正新",
+      "pct": 0.18
+     }
+    ],
+    "sectors": [],
+    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1Ud2h4TEVQeWpvTXItOTNiNU1hMm5xNkFKTVBtVEdPSVhUd2VxYlZEZEF3ZDh2ejgteVdiX3pGVkhXOFBpNzVCMGNJMGZjYjUyMDlPRHQwRjFHTzMwVmUw?oc=5",
+    "src": "工商時報"
+   },
+   {
+    "kind": "NEWS",
+    "date": "2026-12-31",
+    "pubDate": "2026-12-31T22:22:21+08:00",
+    "title": "台積電海外擴廠掀「空洞化」爭議 年資本支出逾600億美元破除疑慮",
+    "tags": [
+     "擴廠",
+     "資本支出"
+    ],
+    "stocks": [
+     {
+      "code": "2330",
+      "name": "台積電",
+      "pct": -1.15
+     }
+    ],
+    "sectors": [],
+    "link": "https://news.google.com/rss/articles/CBMimwNBVV95cUxPYUxTdUE0Zm1BM0Z3UE9XcXBBN2FoMFJTOThHdkhxcnhVX1hQZ2pnT3NCc2VMUWlrTVJ1QVZZUWYtdHk4aXVsY2FUbnQydmxUTzRrMkFMTnNoRlFqVVNKTmU5QUt0dm5NTWZHUFJPOFNhdHh1WnY3dkNHMnV4RXhuVm80OVRwemRsSFRERlVqSDB0NFdpZHZMdmhIN1ZNUmdISFc4aGpFRERFQmN6Tk9TMG1ZTXZyNUtOZ0tKc2s3enRuUGZPM05nb29sRjJpNVZxcGIxdlpicURGMkdOMmtjM1ZKS0ZjWDZuMHNhSjQwTUFoZ1paYm83UlExMUQwd1hLVDdNZWYzX012ZXdObkRCOE5vY1BCSVhFeDZyaDFudVBwaEhFVFF6UUhGRnRwdUNEbjlRLTVaYmpNYlpVelB1MmhiTU92SlNZT3VxU3RYNi1vczh5N1ZyeTFFX1h0akdmZHVIblMyLWNoWDdNZVp6RWhZQTdZQlM2Z3pxZUlVbnRCUkFzcHI1djFZakFlUFpoUHVIZWd6bkx3bnM?oc=5",
+    "src": "Yahoo股市"
+   },
+   {
+    "kind": "NEWS",
     "date": "2026-12-31",
     "pubDate": "2026-12-31T12:03:00+08:00",
     "title": "科工廠上線、七股新廠2027投產！東陽1319擴廠藍圖解析",
@@ -1023,7 +1398,7 @@ const DATA = {
      {
       "code": "1319",
       "name": "東陽",
-      "pct": 0.8
+      "pct": 5.28
      }
     ],
     "sectors": [],
@@ -1080,7 +1455,7 @@ const DATA = {
      {
       "code": "2059",
       "name": "川湖",
-      "pct": -3.18
+      "pct": -0.8
      }
     ],
     "sectors": [],
@@ -1114,57 +1489,23 @@ const DATA = {
      {
       "code": "2408",
       "name": "南亞科",
-      "pct": -1.39
+      "pct": -3.88
      }
     ],
     "sectors": [],
     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE40UUN4bDh4Rk1sT2x4MU9YX3pralFvM0h1RnV2elBOOFJPQnNFTzc0eFhZTlpnUmxZS3BKY2tWS3NfSEM0NEQ3ZmdWb1l6VDhxOUJVWnIzYVVWaFRVRGow?oc=5",
     "src": "工商時報"
-   },
-   {
-    "kind": "NEWS",
-    "date": "2026-12-29",
-    "pubDate": "2026-12-29T18:32:42+08:00",
-    "title": "南茂以租地委建方式取得不動產，預計參與投入約16.8億元",
-    "tags": [
-     "取得不動產"
-    ],
-    "stocks": [
-     {
-      "code": "8150",
-      "name": "南茂",
-      "pct": -0.32
-     }
-    ],
-    "sectors": [],
-    "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcHp4UFdFOXRMUDMyZWNsWXMyaVkzUVpfRUNvbldELVVuTGxpX1hTS3RESG14bWpCNmI5bWtxYWV1Z2VRX1BJV1pWaVZUQjJEcnRuNURoN2ZuVDJuTUJNTGdESm96SHE1T1NQcWNkUHBYdXh6ekhjT1J6LVR0LTlQQVNacVh0dmd4LWZmM0xBY2Rtdw?oc=5",
-    "src": "台視全球資訊網"
-   },
-   {
-    "kind": "NEWS",
-    "date": "2026-12-29",
-    "pubDate": "2026-12-29T16:00:00+08:00",
-    "title": "明年本益比10.9倍，這檔實體AI+半導體擴廠雙成長股，Q3營業利益增80％逢低能布局？",
-    "tags": [
-     "擴廠"
-    ],
-    "stocks": [],
-    "sectors": [
-     "半導體"
-    ],
-    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1qQjRlWWQxM01mRTZLLVlIdDctTm5rU19yOTNsZzJaM1pfdmN2UzcwT3BHQXA3WF96ZkgwakZ0UUVLRGFUSC1jeVl2TldqTU5SU1dkMlgzRVUyQdIBX0FVX3lxTFAzUDE3SFZYYld2OHBqWmtVVnVkSnh0TXp1OUJDZzgzcmRkNm5UR0dwV240ZmpXYTJPbnBBbXRwUVp3cy1HdS1pTzhrS1FaMElpMV9ZVFJleVE2RXctMGV3?oc=5",
-    "src": "經濟日報"
    }
   ],
-  "mops_total_scanned": 168
+  "mops_total_scanned": 208
  },
  "leader_earnings": [
   {
    "code": "2330",
    "name": "台積電",
-   "close": 2175.0,
-   "pct": 1.64,
-   "vol": 17018,
+   "close": 2150.0,
+   "pct": -1.15,
+   "vol": 18205,
    "upcoming": null,
    "sectors": [
     "AI伺服器",
@@ -1178,17 +1519,17 @@ const DATA = {
     {
      "code": "2308",
      "name": "台達電",
-     "pct": -0.91
+     "pct": 2.29
     },
     {
      "code": "3017",
      "name": "奇鋐",
-     "pct": -2.79
+     "pct": -2.25
     },
     {
      "code": "6669",
      "name": "緯穎",
-     "pct": 0.61
+     "pct": -4.24
     },
     {
      "code": "3324",
@@ -1228,17 +1569,17 @@ const DATA = {
       {
        "code": "2308",
        "name": "台達電",
-       "pct": -0.91
+       "pct": 2.29
       },
       {
        "code": "3017",
        "name": "奇鋐",
-       "pct": -2.79
+       "pct": -2.25
       },
       {
        "code": "6669",
        "name": "緯穎",
-       "pct": 0.61
+       "pct": -4.24
       },
       {
        "code": "3324",
@@ -1271,13 +1612,10 @@ const DATA = {
   {
    "code": "3008",
    "name": "大立光",
-   "close": 4210.0,
-   "pct": -1.06,
-   "vol": 943,
-   "upcoming": {
-    "date": "2027-01-07",
-    "title": "公司召開法人說明會事宜"
-   },
+   "close": 4355.0,
+   "pct": 3.44,
+   "vol": 1466,
+   "upcoming": null,
    "sectors": [
     "千金股"
    ],
@@ -1291,7 +1629,7 @@ const DATA = {
    "news": [
     {
      "title": "大立光法說下週四登場 FAU、毛利率與擴產成焦點",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1OTXdTYXc1ckZzalJrNjBjQTJGSzNZQmdMYWxjR3J0V1dBcllDakZpU2VPWTFOcmJUV08tM3VwZGRKY3I4ZGJjMk8xWFp0TFUyclI5UlZ4aVZQRXlqWkF5RERja3VPYm15Ui1J?oc=5",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPR1NrOUM1V1R5SmdkaDlFZUg0LWRjMmYtRHBLRzhKRTJlYTFHOHdNSzA4dXp5ckVLUzRDTHU4MXhlX2N4U0dmcmI1NVY0cW1mVVlkQ25VSkJHd0p1a1VlaDUyM2dLUHQ5enZ2cXdJSk85bGttcjVUUGR3MExGeXdPbjZBblZNNTlFVzdjSTNB?oc=5",
      "pubDate": "2026-12-31T15:02:00+08:00",
      "src": "DIGITIMES",
      "sectors": [],
@@ -1314,6 +1652,14 @@ const DATA = {
      ]
     },
     {
+     "title": "大立光1/7法說聚焦FAU量產| 產經",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE01T3dTdncyeDB1TzhMM0R0OFlheVNuY08zMW9BU25LMDlIUWw0aHBfdnFhWFZyS1RNUUVwcThmT0d5WUplNk9DSFVMRkFoY1N0TnBYZzQyNnVOTVhxWnRkc3oxNjZLYmRVQWVuRm1rZjNVcXFsVGFpMTNQYk5ZcW8?oc=5",
+     "pubDate": "2026-12-31T10:17:58+08:00",
+     "src": "非凡新聞台",
+     "sectors": [],
+     "stocks": []
+    },
+    {
      "title": "大立光1／7法說聚焦FAU量產- 財經要聞",
      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBHRkppN0hJd1ZORUZqTXNKUXl0RlVuYmdWbTJSeWRjeUlIbkpVcmtqT1YtaFJlbTg1clNGdDBRV1NrQUFtbnlfMkdnenlBcFJZbmpFZDJnMUlWR2ptYWY3V2QyNzZSTmJIdUFv?oc=5",
      "pubDate": "2026-12-31T04:10:00+08:00",
@@ -1326,14 +1672,6 @@ const DATA = {
      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0wVHJnc044X0YwUzZrTlJ3dmdpeE5nMGR3d180dUFIR2M3M1h5eUxscFJRdmRzZzBRVWJoU2tWUWVlUi1MdTE1bnRLcTQ1UkQ5WkpSeEJCOFJYdWhYRW5J?oc=5",
      "pubDate": "2026-12-31T03:00:00+08:00",
      "src": "工商時報",
-     "sectors": [],
-     "stocks": []
-    },
-    {
-     "title": "大立光法說會明年1/7召開　市場關注毛利率與展望",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNQ2M2RGpRWFRJWXozek51MzI1ZGVfaGNaUm8wdDFiM0tiM0Z1cmNDZ0FOOWt2SmQ0azFHaEZuVG5hTk1nMlo5OTVUSWR5Q3JoRU9wSV9Yb0pNbXhGU1dBQjc5c0FONzh3cS1LcUx0Vy1RT1FhanRHa0dmZ3E5TUVSUtIBX0FVX3lxTFA3ckpvZU8zWkFNTW1rNzdDdk1XMHhZeVdpbWNzbGxLazhuQzRtREdGYU51dmdxeEVHdHF2N2daQmstWm9UT0dEYlQ3SUF1VnZXQXJib2Q0VkxNWTVsZktB?oc=5",
-     "pubDate": "2026-12-30T18:13:35+08:00",
-     "src": "經濟日報",
      "sectors": [],
      "stocks": []
     }
@@ -2120,6 +2458,30 @@ const DATA = {
  ],
  "picked": [
   {
+   "code": "1536",
+   "name": "和大",
+   "market": "上市",
+   "kinds": [
+    "注意"
+   ],
+   "details": [
+    "注意 累計1次（12-31）"
+   ],
+   "close": 51.3,
+   "pct": 9.97,
+   "vol": 22213,
+   "hit": "EBC",
+   "news": [],
+   "sectors": [],
+   "exempt": false,
+   "ma5": 46.74,
+   "dist_ma5_pct": 8.9,
+   "ma60": 39.24,
+   "ma60_up": true,
+   "above_ma60": true,
+   "trend_ok": true
+  },
+  {
    "code": "8099",
    "name": "大世科",
    "market": "上櫃",
@@ -2144,25 +2506,25 @@ const DATA = {
    "trend_ok": true
   },
   {
-   "code": "3029",
-   "name": "零壹",
+   "code": "3014",
+   "name": "聯陽",
    "market": "上市",
    "kinds": [
     "注意"
    ],
    "details": [
-    "注意 累計2次（12-31）"
+    "注意 累計1次（12-31）"
    ],
-   "close": 184.5,
-   "pct": 8.21,
-   "vol": 28278,
+   "close": 158.5,
+   "pct": 6.73,
+   "vol": 23161,
    "hit": "EBC",
    "news": [],
    "sectors": [],
    "exempt": false,
-   "ma5": 175.7,
-   "dist_ma5_pct": 4.8,
-   "ma60": 133.5,
+   "ma5": 137.7,
+   "dist_ma5_pct": 13.1,
+   "ma60": 131.05,
    "ma60_up": true,
    "above_ma60": true,
    "trend_ok": true
@@ -2225,6 +2587,63 @@ const DATA = {
    "trend_ok": false
   },
   {
+   "code": "3029",
+   "name": "零壹",
+   "market": "上市",
+   "kinds": [
+    "注意"
+   ],
+   "details": [
+    "注意 累計2次（12-31）"
+   ],
+   "close": 194.0,
+   "pct": 5.15,
+   "vol": 37920,
+   "hit": "EBC",
+   "news": [],
+   "sectors": [],
+   "exempt": false,
+   "ma5": 175.7,
+   "dist_ma5_pct": 9.4,
+   "ma60": 133.5,
+   "ma60_up": true,
+   "above_ma60": true,
+   "trend_ok": true
+  },
+  {
+   "code": "3450",
+   "name": "聯鈞",
+   "market": "上市",
+   "kinds": [
+    "注意"
+   ],
+   "details": [
+    "注意 累計1次（12-31）"
+   ],
+   "close": 287.5,
+   "pct": 4.74,
+   "vol": 7473,
+   "hit": "新聞＋EBC",
+   "news": [
+    {
+     "title": "〈焦點股〉中國光通訊模組2027報價喊漲！ 波若威、東典聯袂飆漲逾8%",
+     "link": "https://news.cnyes.com/news/id/6710162"
+    }
+   ],
+   "sectors": [
+    "PCB",
+    "光通",
+    "光通訊"
+   ],
+   "exempt": true,
+   "ma5": 266.4,
+   "dist_ma5_pct": 7.3,
+   "ma60": 346.39,
+   "ma60_up": false,
+   "above_ma60": false,
+   "trend_ok": false
+  },
+  {
    "code": "6416",
    "name": "瑞祺電通",
    "market": "上市",
@@ -2234,40 +2653,16 @@ const DATA = {
    "details": [
     "注意 累計4次（12-31）"
    ],
-   "close": 220.5,
-   "pct": 5.76,
-   "vol": 24703,
+   "close": 227.0,
+   "pct": 2.95,
+   "vol": 21286,
    "hit": "EBC",
    "news": [],
    "sectors": [],
    "exempt": false,
    "ma5": 205.5,
-   "dist_ma5_pct": 6.8,
+   "dist_ma5_pct": 9.5,
    "ma60": 128.19,
-   "ma60_up": true,
-   "above_ma60": true,
-   "trend_ok": true
-  },
-  {
-   "code": "3704",
-   "name": "合勤控",
-   "market": "上市",
-   "kinds": [
-    "注意"
-   ],
-   "details": [
-    "注意 累計2次（12-31）"
-   ],
-   "close": 58.8,
-   "pct": 5.0,
-   "vol": 72474,
-   "hit": "EBC",
-   "news": [],
-   "sectors": [],
-   "exempt": false,
-   "ma5": 55.86,
-   "dist_ma5_pct": 5.0,
-   "ma60": 40.38,
    "ma60_up": true,
    "above_ma60": true,
    "trend_ok": true
@@ -2289,11 +2684,11 @@ const DATA = {
    "news": [
     {
      "title": "《熱門族群》矽晶圓吸金 合晶爆量衝高、環球晶挑戰600元",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4yWkppM2gyQkhjQlNULW1LX1Nfb3ZPdXlYV2djLWNOTkJnakJGT2lTMlludU5BYmxNX3o2ekNKWFpGeWpCZHRWS2hVdzZHN1FGbTNmVjh3MTRSVGZSZzhPMUU1cjVFV3BDeFE?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOLWZ6dmlFbWlYWG91T3IxZlJadnExaGxQUjMzSHJTTC10UWpybmpGenB6Y0tKZC1Gb05pN1lnUzY2cXdNMVlJOFRyMDZaYlV4UE9jWmNkdmYxLXdiSzdNb3J0SjJfaGw1UmlsMW40cm96Y1VRS3B4dVlKYXhQTjFubWlIT1FkcDdN?oc=5"
     },
     {
-     "title": "《熱門族群》矽晶圓強勢反攻環球晶、合晶領軍飆漲停",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9aNVhyOUJIbkNoc25tUkdJTzVGaHZPMUx2ZHMzWkU0WUJCN014RUM0Z20xLWNEaG9kNW1WTEo1UjI2WkJJQlVaOWxKMTg4SXoxa3hCSTExTkRuX1R4VHVLaHkxMzJvTFFnQmc?oc=5"
+     "title": "《熱門族群》矽晶圓強勢反攻 環球晶、合晶領軍飆漲停",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcVREUkJ6SnkzLXk5emk0UW1sSm5GTVU1TGJIN3NRRkNXLXRQejV2ZkhQVmJZWW42bmpJTHJLRDVPVFNPSWtxcHQ5OHJXSEtBbWhyY1BPaGZiUlM2UE1NcHcwQ2FCZkw2ZmNkdVg3Y2FVaENmVkFJZHJvaGxsaVJCZS1DNGdfU05i?oc=5"
     }
    ],
    "sectors": [],
@@ -2301,39 +2696,6 @@ const DATA = {
    "ma5": 59.48,
    "dist_ma5_pct": 5.4,
    "ma60": 79.98,
-   "ma60_up": false,
-   "above_ma60": false,
-   "trend_ok": false
-  },
-  {
-   "code": "3450",
-   "name": "聯鈞",
-   "market": "上市",
-   "kinds": [
-    "注意"
-   ],
-   "details": [
-    "注意 累計1次（12-31）"
-   ],
-   "close": 274.5,
-   "pct": 0.55,
-   "vol": 10470,
-   "hit": "新聞＋EBC",
-   "news": [
-    {
-     "title": "〈焦點股〉中國光通訊模組2027報價喊漲！ 波若威、東典聯袂飆漲逾8%",
-     "link": "https://news.cnyes.com/news/id/6710162"
-    }
-   ],
-   "sectors": [
-    "PCB",
-    "光通",
-    "光通訊"
-   ],
-   "exempt": false,
-   "ma5": 266.4,
-   "dist_ma5_pct": 3.0,
-   "ma60": 346.39,
    "ma60_up": false,
    "above_ma60": false,
    "trend_ok": false
@@ -2348,23 +2710,23 @@ const DATA = {
    "details": [
     "注意 累計1次（12-31）"
    ],
-   "close": 77.7,
-   "pct": -0.89,
-   "vol": 15320,
+   "close": 78.3,
+   "pct": 0.77,
+   "vol": 16163,
    "hit": "EBC",
    "news": [],
    "sectors": [],
    "exempt": false,
    "ma5": 75.66,
-   "dist_ma5_pct": 2.6,
+   "dist_ma5_pct": 3.4,
    "ma60": 111.12,
    "ma60_up": false,
    "above_ma60": false,
    "trend_ok": false
   },
   {
-   "code": "4977",
-   "name": "眾達-KY",
+   "code": "3704",
+   "name": "合勤控",
    "market": "上市",
    "kinds": [
     "注意"
@@ -2372,19 +2734,19 @@ const DATA = {
    "details": [
     "注意 累計1次（12-31）"
    ],
-   "close": 139.0,
-   "pct": -1.77,
-   "vol": 13030,
+   "close": 57.3,
+   "pct": -2.55,
+   "vol": 61245,
    "hit": "EBC",
    "news": [],
    "sectors": [],
    "exempt": false,
-   "ma5": 135.3,
-   "dist_ma5_pct": 2.7,
-   "ma60": 157.21,
-   "ma60_up": false,
-   "above_ma60": false,
-   "trend_ok": false
+   "ma5": 55.86,
+   "dist_ma5_pct": 2.5,
+   "ma60": 40.38,
+   "ma60_up": true,
+   "above_ma60": true,
+   "trend_ok": true
   }
  ],
  "dropped": [
@@ -2469,7 +2831,7 @@ const DATA = {
     "處置"
    ],
    "details": [
-    "注意 累計5次（12-31）",
+    "注意 累計4次（12-31）",
     "第一次處置 12-30~01-06"
    ],
    "close": null,
@@ -2508,31 +2870,13 @@ const DATA = {
    "details": [
     "注意 累計1次（12-31）"
    ],
-   "close": 11.0,
-   "pct": 10.0,
-   "vol": 1472,
+   "close": 11.6,
+   "pct": 5.45,
+   "vol": 7514,
    "hit": "",
    "news": [],
    "sectors": [],
    "drop_reason": "未上族群新聞"
-  },
-  {
-   "code": "1536",
-   "name": "和大",
-   "market": "上市",
-   "kinds": [
-    "注意"
-   ],
-   "details": [
-    "注意 累計1次（12-31）"
-   ],
-   "close": 46.65,
-   "pct": -1.27,
-   "vol": 6322,
-   "hit": "EBC",
-   "news": [],
-   "sectors": [],
-   "drop_reason": "量<1萬張 "
   },
   {
    "code": "2033",
@@ -2542,11 +2886,11 @@ const DATA = {
     "注意"
    ],
    "details": [
-    "注意 累計4次（12-31）"
+    "注意 累計3次（12-31）"
    ],
-   "close": 79.2,
-   "pct": -7.8,
-   "vol": 5624,
+   "close": 79.6,
+   "pct": 0.51,
+   "vol": 1832,
    "hit": "",
    "news": [],
    "sectors": [],
@@ -2562,16 +2906,11 @@ const DATA = {
    "details": [
     "注意 累計1次（12-31）"
    ],
-   "close": 1705.0,
-   "pct": -0.29,
-   "vol": 2230,
-   "hit": "新聞＋EBC",
-   "news": [
-    {
-     "title": "〈焦點股〉智邦美國出口管制警報解除 股價跳空大漲重返1800元",
-     "link": "https://news.cnyes.com/news/id/6709967"
-    }
-   ],
+   "close": 1875.0,
+   "pct": 9.97,
+   "vol": 5858,
+   "hit": "EBC",
+   "news": [],
    "sectors": [],
    "drop_reason": "量<1萬張 "
   },
@@ -2585,31 +2924,13 @@ const DATA = {
    "details": [
     "注意 累計1次（12-31）"
    ],
-   "close": 14.4,
-   "pct": 7.06,
-   "vol": 430,
+   "close": 14.65,
+   "pct": 1.74,
+   "vol": 389,
    "hit": "",
    "news": [],
    "sectors": [],
    "drop_reason": "未上族群新聞"
-  },
-  {
-   "code": "3014",
-   "name": "聯陽",
-   "market": "上市",
-   "kinds": [
-    "注意"
-   ],
-   "details": [
-    "注意 累計1次（12-31）"
-   ],
-   "close": 148.5,
-   "pct": 10.0,
-   "vol": 8394,
-   "hit": "EBC",
-   "news": [],
-   "sectors": [],
-   "drop_reason": "量<1萬張 "
   },
   {
    "code": "4178",
@@ -2621,9 +2942,9 @@ const DATA = {
    "details": [
     "注意 累計1次（12-31）"
    ],
-   "close": 17.5,
-   "pct": 4.48,
-   "vol": 1094,
+   "close": 19.0,
+   "pct": 8.57,
+   "vol": 926,
    "hit": "",
    "news": [],
    "sectors": [],
@@ -2640,12 +2961,30 @@ const DATA = {
     "注意 累計1次（12-31）"
    ],
    "close": 94.7,
-   "pct": -0.21,
-   "vol": 8266,
+   "pct": 0.0,
+   "vol": 4809,
    "hit": "",
    "news": [],
    "sectors": [],
    "drop_reason": "未上族群新聞"
+  },
+  {
+   "code": "4977",
+   "name": "眾達-KY",
+   "market": "上市",
+   "kinds": [
+    "注意"
+   ],
+   "details": [
+    "注意 累計1次（12-31）"
+   ],
+   "close": 139.5,
+   "pct": 0.36,
+   "vol": 4512,
+   "hit": "EBC",
+   "news": [],
+   "sectors": [],
+   "drop_reason": "量<1萬張 "
   },
   {
    "code": "6541",
@@ -2657,9 +2996,9 @@ const DATA = {
    "details": [
     "注意 累計3次（12-31）"
    ],
-   "close": 40.3,
-   "pct": 9.96,
-   "vol": 5569,
+   "close": 40.95,
+   "pct": 1.61,
+   "vol": 6002,
    "hit": "",
    "news": [],
    "sectors": [],
@@ -2675,9 +3014,9 @@ const DATA = {
    "details": [
     "注意 累計2次（12-31）"
    ],
-   "close": 177.0,
-   "pct": 9.94,
-   "vol": 2365,
+   "close": 194.5,
+   "pct": 9.89,
+   "vol": 4471,
    "hit": "",
    "news": [],
    "sectors": [],
@@ -2693,9 +3032,9 @@ const DATA = {
    "details": [
     "注意 累計1次（12-31）"
    ],
-   "close": 18.2,
-   "pct": 9.97,
-   "vol": 646,
+   "close": 20.0,
+   "pct": 9.89,
+   "vol": 513,
    "hit": "",
    "news": [],
    "sectors": [],
@@ -2711,9 +3050,9 @@ const DATA = {
    "details": [
     "注意 累計1次（12-31）"
    ],
-   "close": 33.6,
+   "close": 33.7,
    "pct": 0.3,
-   "vol": 758,
+   "vol": 1257,
    "hit": "",
    "news": [],
    "sectors": [],
@@ -2728,12 +3067,12 @@ const DATA = {
     "處置"
    ],
    "details": [
-    "注意 累計4次（12-31）",
+    "注意 累計3次（12-31）",
     "第一次處置 12-30~01-06"
    ],
-   "close": 777.0,
-   "pct": 9.9,
-   "vol": 1547,
+   "close": 854.0,
+   "pct": 9.91,
+   "vol": 1994,
    "hit": "EBC",
    "news": [],
    "sectors": [],
@@ -2748,12 +3087,12 @@ const DATA = {
     "處置"
    ],
    "details": [
-    "注意 累計5次（12-31）",
+    "注意 累計4次（12-31）",
     "第一次處置 12-30~01-06"
    ],
-   "close": 164.0,
-   "pct": 9.7,
-   "vol": 525,
+   "close": 180.0,
+   "pct": 9.76,
+   "vol": 1340,
    "hit": "",
    "news": [],
    "sectors": [],
@@ -2769,9 +3108,9 @@ const DATA = {
    "details": [
     "注意 累計2次（12-31）"
    ],
-   "close": 2.57,
-   "pct": 0.0,
-   "vol": 27,
+   "close": 2.69,
+   "pct": 4.67,
+   "vol": 26,
    "hit": "",
    "news": [],
    "sectors": [],
@@ -2787,9 +3126,9 @@ const DATA = {
    "details": [
     "注意 累計2次（12-31）"
    ],
-   "close": 0.84,
-   "pct": 9.09,
-   "vol": 2850,
+   "close": 0.92,
+   "pct": 9.52,
+   "vol": 844,
    "hit": "",
    "news": [],
    "sectors": [],
@@ -2805,8 +3144,7 @@ const DATA = {
    ],
    "details": [
     "注意 累計23次（12-31）",
-    "第4次處置 12-30~01-06",
-    "第2次處置 12-24~12-31"
+    "第4次處置 12-30~01-06"
    ],
    "close": 15.6,
    "pct": 9.86,
@@ -3115,12 +3453,10 @@ const DATA = {
    "name": "精誠金融",
    "market": "上櫃",
    "kinds": [
-    "注意",
-    "處置"
+    "注意"
    ],
    "details": [
-    "注意 累計23次（12-31）",
-    "第2次處置 12-24~12-31"
+    "注意 累計23次（12-31）"
    ],
    "close": 72.0,
    "pct": 9.92,
@@ -3232,9 +3568,9 @@ const DATA = {
    "details": [
     "第一次處置 12-30~01-08"
    ],
-   "close": 112.5,
-   "pct": -0.44,
-   "vol": 5634,
+   "close": 120.0,
+   "pct": 6.67,
+   "vol": 9824,
    "hit": "EBC",
    "news": [],
    "sectors": [],
@@ -3250,9 +3586,9 @@ const DATA = {
    "details": [
     "第二次處置 12-30~01-06"
    ],
-   "close": 5.03,
-   "pct": -1.76,
-   "vol": 308,
+   "close": 5.0,
+   "pct": -0.6,
+   "vol": 420,
    "hit": "",
    "news": [],
    "sectors": [],
